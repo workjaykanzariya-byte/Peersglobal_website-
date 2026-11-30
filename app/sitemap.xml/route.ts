@@ -5,6 +5,7 @@ const STATIC_ROUTES = [
   '/about',
   '/our-story',
   '/the-idea',
+  '/who-is-a-peer',
   '/founder',
   '/1-million-mission',
   '/foundation-social-impact',

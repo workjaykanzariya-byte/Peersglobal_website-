@@ -198,7 +198,9 @@ export default function TheCitizensPage() {
               {/* CTAs */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <GalaxyButton
-                  href="/membership"
+                  href="https://peersunity.com/share?type=verify_and_enter"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   variant="white-gradient"
                   size="default"
                   className="font-semibold"
@@ -384,12 +386,24 @@ export default function TheCitizensPage() {
               </div>
 
               <div>
-                <p className="font-serif italic text-sm text-slate-800 font-medium mb-6 pt-4 border-t border-slate-100">
+                <p className="font-serif italic text-sm text-slate-800 font-medium mb-4 pt-4 border-t border-slate-100">
                   &ldquo;Peers are Partners in Business and Friends in Life.&rdquo;
                 </p>
 
+                <div className="mb-4 text-center">
+                  <Link
+                    href="/who-is-a-peer"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0062D2] hover:text-[#E11D48] transition-colors underline underline-offset-4"
+                  >
+                    <span>Read: Who Is a Peer?</span>
+                    <ArrowRight className="size-3.5" />
+                  </Link>
+                </div>
+
                 <Link
-                  href="/membership"
+                  href="https://peersunity.com/share?type=verify_and_enter"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full rounded-full bg-[#0062D2] hover:bg-[#0052B4] text-white py-3 text-sm font-semibold shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2"
                 >
                   <span>Become a Peer</span>
@@ -740,7 +754,7 @@ export default function TheCitizensPage() {
                     {/* Signature Animated Glow Card Structure */}
                     <div className="animated-glow-card group w-full" tabIndex={0} role="article">
                       {/* SVG Animated Tracing Border */}
-                      <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                      <svg className="animated-border-svg" aria-hidden="true">
                         <defs>
                           <linearGradient id={`citizenCardGrad${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stopColor="#1D4ED8" />
@@ -748,11 +762,7 @@ export default function TheCitizensPage() {
                             <stop offset="100%" stopColor="#E11D48" />
                           </linearGradient>
                         </defs>
-                        <path
-                          className="animated-border-path"
-                          style={{ stroke: `url(#citizenCardGrad${idx})` }}
-                          d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                        />
+                        <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#citizenCardGrad${idx})` }} />
                       </svg>
 
                       {/* Card Content Interior */}
@@ -908,7 +918,7 @@ export default function TheCitizensPage() {
                     role="article"
                   >
                     {/* SVG Animated Tracing Border */}
-                    <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <svg className="animated-border-svg" aria-hidden="true">
                       <defs>
                         <linearGradient id={`standardCardGrad${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                           <stop offset="0%" stopColor="#1D4ED8" />
@@ -916,11 +926,7 @@ export default function TheCitizensPage() {
                           <stop offset="100%" stopColor="#E11D48" />
                         </linearGradient>
                       </defs>
-                      <path
-                        className="animated-border-path"
-                        style={{ stroke: `url(#standardCardGrad${idx})` }}
-                        d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                      />
+                      <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#standardCardGrad${idx})` }} />
                     </svg>
 
                     {/* Card Content Interior */}
@@ -1006,7 +1012,7 @@ export default function TheCitizensPage() {
         subtitle="Build Your Business. Build Your Relationships. Build Your Circle."
         description="Peers Global — World's First Community of Collaboration. Peers are Partners in Business and Friends in Life."
         primaryButtonText="BECOME A PEER"
-        primaryButtonHref="/membership"
+        primaryButtonHref="https://peersunity.com/share?type=verify_and_enter"
         secondaryButtonText="START A CIRCLE"
         secondaryButtonHref="/leadership"
       />

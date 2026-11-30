@@ -79,6 +79,7 @@ export const HEADER_NAV: NavItem[] = [
     },
     children: [
       { label: 'The Idea', href: '/the-idea', desc: 'The founding manifesto & core belief', phase: 1 },
+      { label: 'Who Is a Peer?', href: '/who-is-a-peer', desc: 'The character, discipline and promise of a Peer', phase: 1 },
       { label: '10 Ways of Collaboration', href: '/10-ways-of-collaboration', desc: '10 powerful forms of peer collaboration', phase: 1 },
       { label: 'The Territory', href: '/the-territory', desc: 'Local to global: Circle to the world', phase: 1 },
       { label: 'The Citizens', href: '/the-citizens', desc: 'The entrepreneurs who build this community', phase: 1 },

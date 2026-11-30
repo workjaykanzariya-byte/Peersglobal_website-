@@ -391,18 +391,14 @@ export function TheIdeaClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14 text-left">
             {/* 1. Advice */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradProb1" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradProb1)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb1)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -421,18 +417,14 @@ export function TheIdeaClient() {
 
             {/* 2. Experience */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradProb2" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradProb2)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb2)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -451,18 +443,14 @@ export function TheIdeaClient() {
 
             {/* 3. An Introduction */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradProb3" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradProb3)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb3)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -481,18 +469,14 @@ export function TheIdeaClient() {
 
             {/* 4. "I have been there." */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradProb4" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradProb4)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb4)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -705,18 +689,14 @@ export function TheIdeaClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 text-left">
             {/* Principle 01 */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradBelief1" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradBelief1)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief1)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -740,18 +720,14 @@ export function TheIdeaClient() {
 
             {/* Principle 02 */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradBelief2" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradBelief2)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief2)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -775,18 +751,14 @@ export function TheIdeaClient() {
 
             {/* Principle 03 */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradBelief3" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradBelief3)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief3)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -810,18 +782,14 @@ export function TheIdeaClient() {
 
             {/* Principle 04 */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradBelief4" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradBelief4)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief4)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -1027,18 +995,14 @@ export function TheIdeaClient() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14 text-left">
             {/* Card 1: Learning */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradDim1" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradDim1)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradDim1)' }} />
               </svg>
               <div className="p-8 flex flex-col justify-between space-y-4">
                 <div>
@@ -1060,18 +1024,14 @@ export function TheIdeaClient() {
 
             {/* Card 2: Sharing */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradDim2" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradDim2)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradDim2)' }} />
               </svg>
               <div className="p-8 flex flex-col justify-between space-y-4">
                 <div>
@@ -1093,18 +1053,14 @@ export function TheIdeaClient() {
 
             {/* Card 3: Relationships */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradDim3" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradDim3)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradDim3)' }} />
               </svg>
               <div className="p-8 flex flex-col justify-between space-y-4">
                 <div>
@@ -1247,18 +1203,14 @@ export function TheIdeaClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto mb-14 text-left">
             {/* Card 01 */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradCollab1" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradCollab1)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab1)' }} />
               </svg>
               <div className="p-6 flex flex-col justify-between space-y-4">
                 <div>
@@ -1277,18 +1229,14 @@ export function TheIdeaClient() {
 
             {/* Card 02 */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradCollab2" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradCollab2)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab2)' }} />
               </svg>
               <div className="p-6 flex flex-col justify-between space-y-4">
                 <div>
@@ -1307,18 +1255,14 @@ export function TheIdeaClient() {
 
             {/* Card 03 */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradCollab3" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradCollab3)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab3)' }} />
               </svg>
               <div className="p-6 flex flex-col justify-between space-y-4">
                 <div>
@@ -1337,18 +1281,14 @@ export function TheIdeaClient() {
 
             {/* Card 04 */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradCollab4" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradCollab4)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab4)' }} />
               </svg>
               <div className="p-6 flex flex-col justify-between space-y-4">
                 <div>
@@ -1367,18 +1307,14 @@ export function TheIdeaClient() {
 
             {/* Card 05 */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="brandCardGradCollab5" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#brandCardGradCollab5)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab5)' }} />
               </svg>
               <div className="p-6 flex flex-col justify-between space-y-4">
                 <div>
@@ -1551,18 +1487,14 @@ export function TheIdeaClient() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 text-left">
               {/* Card 1 */}
               <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="brandCardGradSent1" x1="0%" y1="50%" x2="100%" y2="50%">
                       <stop offset="0%" stopColor="#1D4ED8" />
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#brandCardGradSent1)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent1)' }} />
                 </svg>
                 <div className="p-6 flex flex-col justify-between space-y-3">
                   <div>
@@ -1581,18 +1513,14 @@ export function TheIdeaClient() {
 
               {/* Card 2 */}
               <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="brandCardGradSent2" x1="0%" y1="50%" x2="100%" y2="50%">
                       <stop offset="0%" stopColor="#1D4ED8" />
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#brandCardGradSent2)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent2)' }} />
                 </svg>
                 <div className="p-6 flex flex-col justify-between space-y-3">
                   <div>
@@ -1611,18 +1539,14 @@ export function TheIdeaClient() {
 
               {/* Card 3 */}
               <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="brandCardGradSent3" x1="0%" y1="50%" x2="100%" y2="50%">
                       <stop offset="0%" stopColor="#1D4ED8" />
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#brandCardGradSent3)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent3)' }} />
                 </svg>
                 <div className="p-6 flex flex-col justify-between space-y-3">
                   <div>
@@ -1641,18 +1565,14 @@ export function TheIdeaClient() {
 
               {/* Card 4 */}
               <div className="animated-glow-card group !rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="brandCardGradSent4" x1="0%" y1="50%" x2="100%" y2="50%">
                       <stop offset="0%" stopColor="#1D4ED8" />
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#brandCardGradSent4)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent4)' }} />
                 </svg>
                 <div className="p-6 flex flex-col justify-between space-y-3">
                   <div>

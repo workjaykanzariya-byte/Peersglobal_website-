@@ -462,19 +462,15 @@ export function PartnerPageClient() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
+                  <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                       <linearGradient id={`partnerCardGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stopColor="#1D4ED8" />
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}
-                      style={{ stroke: `url(#partnerCardGrad-${idx})` }}
-                      d="M 12,0 H 88 Q 100,0 100,12 V 88 Q 100,100 88,100 H 12 Q 0,100 0,88 V 12 Q 0,0 12,0 Z"
-                    />
-                  </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
+</svg>
 
                   <div className="p-7 rounded-2xl bg-white flex flex-col justify-between space-y-4">
                     <div className="space-y-4">
@@ -546,19 +542,15 @@ export function PartnerPageClient() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
+                  <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                       <linearGradient id={`formCardGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stopColor="#1D4ED8" />
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}
-                      style={{ stroke: `url(#formCardGrad-${idx})` }}
-                      d="M 12,0 H 88 Q 100,0 100,12 V 88 Q 100,100 88,100 H 12 Q 0,100 0,88 V 12 Q 0,0 12,0 Z"
-                    />
-                  </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
+</svg>
 
                   <div className="p-7 rounded-2xl bg-white flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
@@ -701,19 +693,15 @@ export function PartnerPageClient() {
                 tabIndex={0}
                 role="article"
               >
-                <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <defs>
+                <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                     <linearGradient id={`brandPartnerGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#1D4ED8" />
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}
-                    style={{ stroke: `url(#brandPartnerGrad-${idx})` }}
-                    d="M 12,0 H 88 Q 100,0 100,12 V 88 Q 100,100 88,100 H 12 Q 0,100 0,88 V 12 Q 0,0 12,0 Z"
-                  />
-                </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
+</svg>
 
                 <div className="p-7 rounded-2xl bg-white flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
@@ -873,19 +861,15 @@ export function PartnerPageClient() {
               tabIndex={0}
               role="article"
             >
-              <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
+              <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                   <linearGradient id="diffGrad-1" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#diffGrad-1)' }}
-                  d="M 12,0 H 88 Q 100,0 100,12 V 88 Q 100,100 88,100 H 12 Q 0,100 0,88 V 12 Q 0,0 12,0 Z"
-                />
-              </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#diffGrad-1)' }} />
+</svg>
 
               <div className="p-8 rounded-2xl bg-white space-y-4 relative overflow-hidden">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-rose-50 border border-slate-200 flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform">
@@ -912,19 +896,15 @@ export function PartnerPageClient() {
               tabIndex={0}
               role="article"
             >
-              <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
+              <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                   <linearGradient id="diffGrad-2" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path animated-border-path-2"
-                  style={{ stroke: 'url(#diffGrad-2)' }}
-                  d="M 12,0 H 88 Q 100,0 100,12 V 88 Q 100,100 88,100 H 12 Q 0,100 0,88 V 12 Q 0,0 12,0 Z"
-                />
-              </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className="animated-border-path animated-border-path-2" style={{ stroke: 'url(#diffGrad-2)' }} />
+</svg>
 
               <div className="p-8 rounded-2xl bg-white space-y-4 relative overflow-hidden">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-rose-50 border border-slate-200 flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform">
@@ -951,19 +931,15 @@ export function PartnerPageClient() {
               tabIndex={0}
               role="article"
             >
-              <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
+              <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                   <linearGradient id="diffGrad-3" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path animated-border-path-3"
-                  style={{ stroke: 'url(#diffGrad-3)' }}
-                  d="M 12,0 H 88 Q 100,0 100,12 V 88 Q 100,100 88,100 H 12 Q 0,100 0,88 V 12 Q 0,0 12,0 Z"
-                />
-              </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className="animated-border-path animated-border-path-3" style={{ stroke: 'url(#diffGrad-3)' }} />
+</svg>
 
               <div className="p-8 rounded-2xl bg-white space-y-4 relative overflow-hidden">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-rose-50 border border-slate-200 flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform">

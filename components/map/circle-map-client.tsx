@@ -421,20 +421,16 @@ export function CircleMapClient() {
                 tabIndex={0}
                 role="article"
               >
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <defs>
+                <svg className="animated-border-svg" aria-hidden="true">
+  <defs>
                     <linearGradient id={`cityGrad${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
                       <stop offset="50%" stopColor="#6366F1" />
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: `url(#cityGrad${idx})` }}
-                    d="M 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 L 0.8 6 Q 0.8 0.8 6 0.8 Z"
-                  />
-                </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path"  />
+</svg>
 
                 <div className="p-5 sm:p-6 rounded-[calc(1.5rem-1.5px)] bg-[#FAFBFD] group-hover:bg-white transition-colors flex flex-col justify-between h-full min-h-[160px]">
                   <div>

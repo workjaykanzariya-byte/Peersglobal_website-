@@ -656,9 +656,9 @@ export default function TheTerritoryPage() {
             <div className="lg:col-span-6 flex flex-col justify-center">
 
               {/* Badge 02 THE CITY */}
-              <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/80 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#0062D2] mb-5 shadow-2xs w-fit">
-                <span>THE CITY</span>
-              </div>
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+                THE CITY
+              </p>
 
               {/* Headline with Blue Gradient Accent on 'network.' */}
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#0B1A38] tracking-tight leading-[1.12] mb-5">
@@ -971,9 +971,9 @@ export default function TheTerritoryPage() {
             {/* Left Column: Text & Features */}
             <div className="lg:col-span-6">
               {/* Badge 06 GLOBAL */}
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-400 mb-5 backdrop-blur-md shadow-2xs">
-                <span>GLOBAL</span>
-              </div>
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+                GLOBAL
+              </p>
 
               {/* Headline with Blue Gradient Accent on 'Global' */}
               <h2 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.08] mb-5">

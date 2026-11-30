@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useId } from 'react'
+import React, { useId, useRef, useEffect } from 'react'
 import { cn } from '@/lib/utils'
 
 export interface GlowCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -8,6 +8,7 @@ export interface GlowCardProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string
   innerClassName?: string
   gradientId?: string
+  borderRadius?: number
   as?: React.ElementType
   tabIndex?: number
   role?: string
@@ -17,6 +18,8 @@ export interface GlowCardProps extends React.HTMLAttributes<HTMLDivElement> {
  * GlowCard Component
  * Reusable card with dynamic animated SVG border trace and brand glow elevation on hover.
  * Inspired by the Peers Global brand gradient: #1D4ED8 (Blue) -> #6366F1 (Indigo) -> #E11D48 (Rose/Pink).
+ * Uses SVG rect with exact pixel border-radius so the moving beam perfectly hugs the container border without detaching.
+ * Automatically synchronizes stroke dash length and keyframe loop offset to ensure seamless continuous motion without stopping.
  */
 export const GlowCard = React.forwardRef<HTMLDivElement, GlowCardProps>(
   function GlowCard(
@@ -25,21 +28,68 @@ export const GlowCard = React.forwardRef<HTMLDivElement, GlowCardProps>(
       className,
       innerClassName,
       gradientId: customGradientId,
+      borderRadius = 24,
       as: Component = 'div',
       tabIndex = 0,
       role = 'article',
       style,
       ...rest
     },
-    ref
+    forwardedRef
   ) {
+    const internalRef = useRef<HTMLDivElement>(null)
+    const cardEl = (forwardedRef as React.RefObject<HTMLDivElement>) || internalRef
+    const rectRef = useRef<SVGRectElement>(null)
     const rawId = useId()
     const safeId = rawId.replace(/[^a-zA-Z0-9-_]/g, '')
     const gradientId = customGradientId || `glowCardStroke-${safeId}`
 
+    useEffect(() => {
+      const card = cardEl.current
+      if (!card) return
+
+      const measureAndSync = () => {
+        let p = 0
+        const rect = rectRef.current
+        if (rect && typeof rect.getTotalLength === 'function') {
+          try {
+            p = Math.round(rect.getTotalLength())
+          } catch (e) {
+            // fallback below
+          }
+        }
+
+        if (!p) {
+          const w = card.offsetWidth
+          const h = card.offsetHeight
+          if (!w || !h) return
+          // Exact perimeter for rounded rect with corner radius R:
+          // P = 2*(w + h) - (8 - 2*Math.PI)*R
+          p = Math.round(2 * (w + h) - (8 - 2 * Math.PI) * borderRadius)
+        }
+
+        if (p > 0) {
+          card.style.setProperty('--card-p', '1000')
+          card.style.setProperty('--card-dash', '280')
+          card.style.setProperty('--card-gap', '720')
+        }
+      }
+
+      measureAndSync()
+      const ro = new ResizeObserver(measureAndSync)
+      ro.observe(card)
+
+      return () => {
+        ro.disconnect()
+      }
+    }, [borderRadius, cardEl])
+
+    // Center the 2px stroke precisely on the card border (R - 1)
+    const rx = Math.max(0, borderRadius - 1)
+
     return (
       <Component
-        ref={ref}
+        ref={cardEl}
         className={cn('animated-glow-card group', className)}
         tabIndex={tabIndex}
         role={role}
@@ -48,8 +98,6 @@ export const GlowCard = React.forwardRef<HTMLDivElement, GlowCardProps>(
       >
         <svg
           className="animated-border-svg"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
           aria-hidden="true"
         >
           <defs>
@@ -59,10 +107,19 @@ export const GlowCard = React.forwardRef<HTMLDivElement, GlowCardProps>(
               <stop offset="100%" stopColor="#E11D48" />
             </linearGradient>
           </defs>
-          <path
+          <rect
+            ref={rectRef}
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+            rx={rx}
+            ry={rx}
+            pathLength="1000"
             className="animated-border-path"
-            style={{ stroke: `url(#${gradientId})` }}
-            d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
+            style={{
+              stroke: `url(#${gradientId})`,
+            }}
           />
         </svg>
         <div className={cn('animated-glow-card-inner', innerClassName)}>

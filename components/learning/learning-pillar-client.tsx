@@ -480,7 +480,7 @@ export function LearningPillarClient() {
                 tabIndex={0}
                 role="article"
               >
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id={`clsBorderGrad-${idx}`} x1="0%" y1="50%" x2="100%" y2="50%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -488,11 +488,7 @@ export function LearningPillarClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: `url(#clsBorderGrad-${idx})` }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#clsBorderGrad-${idx})` }} />
                 </svg>
                 <div className="!rounded-3xl p-6 sm:p-7 flex flex-col justify-between h-full bg-white border border-slate-200/90 shadow-2xs group-hover:border-blue-400/30 transition-colors">
                   <div className="space-y-4">

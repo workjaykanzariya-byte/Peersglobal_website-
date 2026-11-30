@@ -292,7 +292,9 @@ export default function TheLanguagePage() {
               {/* CTAs */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <GalaxyButton
-                  href="/membership"
+                  href="https://peersunity.com/share?type=verify_and_enter"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   variant="white-gradient"
                   size="default"
                   className="font-semibold"
@@ -1290,7 +1292,7 @@ export default function TheLanguagePage() {
         subtitle="Learn the language. Live the culture. Build without being alone."
         description="PEERS GLOBAL is the World's First Community of Collaboration. Discover Circles, build lasting trust, and achieve impact at scale."
         primaryButtonText="BECOME A PEER"
-        primaryButtonHref="/membership"
+        primaryButtonHref="https://peersunity.com/share?type=verify_and_enter"
         secondaryButtonText="EXPLORE CIRCLES"
         secondaryButtonHref="/circles"
       />

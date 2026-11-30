@@ -338,20 +338,16 @@ export function WhoBelongsClient() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
+                  <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                       <linearGradient id={`lookForGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
                         <stop offset="50%" stopColor="#6366F1" />
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#lookForGrad-${idx})` }}
-                      d="M 1.2 6 Q 1.2 1.2 6 1.2 L 94 1.2 Q 98.8 1.2 98.8 6 L 98.8 94 Q 98.8 98.8 94 98.8 L 6 98.8 Q 1.2 98.8 1.2 94 Z"
-                    />
-                  </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className="animated-border-path"  />
+</svg>
                   <div className="relative p-5 !rounded-[calc(1rem-1.5px)] bg-white h-full shadow-2xs flex flex-col justify-between space-y-3">
                     <div className="size-9 rounded-xl flex items-center justify-center bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 group-hover:scale-105 transition-transform duration-300 shadow-2xs">
                       <Icon className="size-4.5 stroke-[url(#brandIconGrad)] text-[#1D4ED8]" />
@@ -455,9 +451,18 @@ export function WhoBelongsClient() {
                 Alignment
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-slate-900 leading-snug">
-              You belong here if...
-            </h2>
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-slate-900 leading-snug">
+                You belong here if...
+              </h2>
+              <Link
+                href="/who-is-a-peer"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1D4ED8] hover:text-[#E11D48] transition-colors underline underline-offset-4"
+              >
+                <span>Read: Who Is a Peer?</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
@@ -470,20 +475,16 @@ export function WhoBelongsClient() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg !rounded-3xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
+                  <svg className="animated-border-svg !rounded-3xl" aria-hidden="true">
+  <defs>
                       <linearGradient id={`belongGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
                         <stop offset="50%" stopColor="#6366F1" />
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#belongGrad-${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
-                  </svg>
+
+</svg>
                   <div className="relative p-6 sm:p-7 !rounded-[calc(1.5rem-1.5px)] bg-white h-full shadow-2xs flex flex-col justify-between">
                     <div className="space-y-4">
                       {/* Header: Icon + Number Badge */}
@@ -766,20 +767,16 @@ export function WhoBelongsClient() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg !rounded-3xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
+                  <svg className="animated-border-svg !rounded-3xl" aria-hidden="true">
+  <defs>
                       <linearGradient id={`choiceCardGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
                         <stop offset="50%" stopColor="#818CF8" />
                         <stop offset="100%" stopColor="#FB7185" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className={`animated-border-path ${idx === 1 ? 'animated-border-path-2' : idx === 2 ? 'animated-border-path-3' : ''}`}
-                      style={{ stroke: `url(#choiceCardGrad-${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
-                  </svg>
+
+</svg>
                   <div className="relative p-6 sm:p-7 rounded-[calc(1.5rem-1.5px)] bg-white h-full shadow-2xs flex flex-col justify-between space-y-5">
                     {/* Top Bar: Icon + Number & Tag */}
                     <div className="flex items-center justify-between">

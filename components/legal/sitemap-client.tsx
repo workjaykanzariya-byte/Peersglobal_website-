@@ -36,6 +36,7 @@ const SITEMAP_CATEGORIES = [
     links: [
       { name: 'Home', href: '/', desc: 'Ecosystem overview & gateway' },
       { name: 'The Idea', href: '/the-idea', desc: 'Why PEERS GLOBAL exists' },
+      { name: 'Who Is a Peer?', href: '/who-is-a-peer', desc: 'Character, discipline & the 12 qualities' },
       { name: 'Our Story', href: '/our-story', desc: 'Journey & foundational roots' },
       { name: 'Dr. Pravin Parmar', href: '/founder', desc: 'Founder & Chairman vision' },
       { name: 'The Language', href: '/lexicon', desc: 'Community vocabulary & terms' },

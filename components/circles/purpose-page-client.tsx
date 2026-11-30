@@ -704,7 +704,7 @@ export function PurposePageClient() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <svg className="animated-border-svg" aria-hidden="true">
                     <defs>
                       <linearGradient id={`purpBenGrad1-${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
@@ -712,11 +712,7 @@ export function PurposePageClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#purpBenGrad1-${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#purpBenGrad1-${idx})` }} />
                   </svg>
                   <div className="p-6 rounded-[calc(1.5rem-1.5px)] bg-white h-full flex flex-col items-start transition-all duration-300">
                     <div className="size-12 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-rose-500/15 border border-blue-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-2xs">
@@ -740,7 +736,7 @@ export function PurposePageClient() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <svg className="animated-border-svg" aria-hidden="true">
                     <defs>
                       <linearGradient id={`purpBenGrad2-${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
@@ -748,11 +744,7 @@ export function PurposePageClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#purpBenGrad2-${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#purpBenGrad2-${idx})` }} />
                   </svg>
                   <div className="p-6 rounded-[calc(1.5rem-1.5px)] bg-white h-full flex flex-col items-start transition-all duration-300">
                     <div className="size-12 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-rose-500/15 border border-blue-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-2xs">

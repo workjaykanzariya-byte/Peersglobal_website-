@@ -4,7 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Smartphone } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { handleSmartAppDownload, getSmartAppUrl } from '@/lib/utils/app-link'
+import { handleSmartAppDownload, getSmartAppUrl, isMobileDevice, isAppDeepLink, getDesktopStoreUrl } from '@/lib/utils/app-link'
 import { SITE } from '@/lib/data/site'
 
 export interface GalaxyButtonProps
@@ -115,34 +115,55 @@ export const GalaxyButton = React.forwardRef<
           ? 'galaxy-btn--gradient'
           : 'galaxy-btn--gradient-white'
 
-  // Smart download link detection:
-  // If the button text mentions download unity/app/peers or links to /download,
-  // automatically wire it to the platform-specific App Store (iOS) or Play Store (Android),
-  // EXCEPT when an explicit store link (App Store or Google Play) was specifically provided.
+  // Smart download / app deep link detection:
+  // - On Mobile: preserves deep links (e.g. peersunity.com/share?...) so they launch the app screen directly.
+  // - On Desktop / Laptop: redirects to the Play Store / App Store so users are never sent to the web fallback page.
   const textContent = extractText(children)
   const isExplicitStoreLink =
     typeof href === 'string' &&
     (href.includes('apps.apple.com') || href.includes('play.google.com'))
 
-  const isSmartDownload =
-    !isExplicitStoreLink &&
-    ((/download/i.test(textContent) && /unity|app|peers/i.test(textContent)) ||
-      href === '/download' ||
-      Boolean((rest as any)['data-download']))
+  const isDeepLink = typeof href === 'string' && isAppDeepLink(href)
 
-  const resolvedHref = isSmartDownload && (!href || href === '/unity' || href === 'https://unity.peersglobal.com' || href === '/download')
-    ? (typeof window !== 'undefined' ? getSmartAppUrl(SITE.playStoreUrl) : SITE.playStoreUrl)
-    : href
+  const isDownloadIntent =
+    Boolean((rest as any)['data-download']) ||
+    href === '/download' ||
+    (/download/i.test(textContent) && /unity|app|peers/i.test(textContent))
 
-  const resolvedTarget = isSmartDownload || isExplicitStoreLink ? (target ?? '_blank') : target
-  const resolvedRel = isSmartDownload || isExplicitStoreLink ? (rel ?? 'noopener noreferrer') : rel
+  const isSmartAppButton = !isExplicitStoreLink && (isDeepLink || isDownloadIntent)
+
+  const [clientHref, setClientHref] = React.useState<string | undefined>(href)
+
+  React.useEffect(() => {
+    if (isSmartAppButton && href) {
+      if (!isMobileDevice()) {
+        // Desktop / Laptop: route to store download!
+        setClientHref(getDesktopStoreUrl())
+      } else {
+        // Mobile: keep app deep link!
+        setClientHref(href)
+      }
+    } else {
+      setClientHref(href)
+    }
+  }, [href, isSmartAppButton])
+
+  const resolvedHref = clientHref || href
+  const resolvedTarget = isSmartAppButton || isExplicitStoreLink ? (target ?? '_blank') : target
+  const resolvedRel = isSmartAppButton || isExplicitStoreLink ? (rel ?? 'noopener noreferrer') : rel
 
   const handleClick = (e: any) => {
     if (onClick) {
       onClick(e)
     }
-    if (isSmartDownload) {
-      handleSmartAppDownload(e)
+    if (isSmartAppButton) {
+      if (typeof window !== 'undefined' && !isMobileDevice()) {
+        // Desktop / Laptop: prevent opening web fallback page, open Store directly!
+        if (e && typeof e.preventDefault === 'function') {
+          e.preventDefault()
+        }
+        window.open(getDesktopStoreUrl(), '_blank', 'noopener,noreferrer')
+      }
     }
   }
 

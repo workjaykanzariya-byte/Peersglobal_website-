@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import '@/app/sections.css'
 import { HeroSection } from '@/components/home-sections/hero-section'
 import { WhatIsSection } from '@/components/home-sections/what-is-section'
+import { WhoIsAPeerHomeSection } from '@/components/home-sections/who-is-a-peer-section'
 import { LocalCirclesBanner } from '@/components/home-sections/local-circles-banner'
 import { HowItWorksSection } from '@/components/home-sections/how-it-works-section'
 import { PathwayCardsSection } from '@/components/home-sections/pathway-cards-section'
@@ -47,7 +48,10 @@ export default function HomePage() {
       {/* 2. What is Section & Live Stats Counter */}
       <WhatIsSection />
 
-      {/* 2b. Local CEO Groups / Circles Banner (Vistage-style) */}
+      {/* 3. WHO IS A PEER? (NEW) */}
+      <WhoIsAPeerHomeSection />
+
+      {/* 4. Partner logos / Local CEO Groups Banner */}
       <LocalCirclesBanner />
 
       {/* Who We Are Section */}
