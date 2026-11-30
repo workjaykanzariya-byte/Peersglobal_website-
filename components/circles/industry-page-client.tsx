@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -509,7 +509,7 @@ export function IndustryPageClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#whatGivesGrad-${idx})` }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#whatGivesGrad-${idx})` }} />
                 </svg>
                 <div className="rounded-[calc(1.5rem-1.5px)] bg-white p-7 h-full space-y-2.5 transition-all duration-300">
                   <h3 className="text-base sm:text-lg font-bold text-[#0F172A] group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:via-[#6366F1] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300">{item.title}</h3>
@@ -702,7 +702,7 @@ export function IndustryPageClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#crossGrad1)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#crossGrad1)' }} />
                 </svg>
                 <div className="rounded-[calc(1.5rem-1.5px)] bg-white p-5 sm:p-6 h-full space-y-2.5 transition-all duration-300">
                   <div className="size-11 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-rose-500/15 border border-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -727,7 +727,7 @@ export function IndustryPageClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#crossGrad2)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#crossGrad2)' }} />
                 </svg>
                 <div className="rounded-[calc(1.5rem-1.5px)] bg-white p-5 sm:p-6 h-full space-y-2.5 transition-all duration-300">
                   <div className="size-11 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-rose-500/15 border border-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -752,7 +752,7 @@ export function IndustryPageClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#crossGrad3)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#crossGrad3)' }} />
                 </svg>
                 <div className="rounded-[calc(1.5rem-1.5px)] bg-white p-5 sm:p-6 h-full space-y-2.5 transition-all duration-300">
                   <div className="size-11 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-rose-500/15 border border-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -777,7 +777,7 @@ export function IndustryPageClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#crossGrad4)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#crossGrad4)' }} />
                 </svg>
                 <div className="rounded-[calc(1.5rem-1.5px)] bg-white p-5 sm:p-6 h-full space-y-2.5 transition-all duration-300">
                   <div className="size-11 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-rose-500/15 border border-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">

@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -417,7 +417,7 @@ export function ImpactConfirmationClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#${st.id})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#${st.id})` }} />
                   </svg>
                   <div className="p-7 flex flex-col justify-between space-y-4">
                     <div>

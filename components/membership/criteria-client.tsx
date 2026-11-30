@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -296,7 +296,7 @@ export function CriteriaClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#critBorderGrad${idx})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#critBorderGrad${idx})` }} />
                   </svg>
                   <div className="relative flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-white h-full shadow-sm hover:shadow-xl transition-all duration-300">
                     <div className="space-y-4">
@@ -338,7 +338,7 @@ export function CriteriaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#critBorderGrad5)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#critBorderGrad5)' }} />
               </svg>
               <div className="relative flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-white h-full shadow-sm hover:shadow-xl transition-all duration-300">
                 <div className="space-y-4">
@@ -397,7 +397,7 @@ export function CriteriaClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#joinStepGrad1)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#joinStepGrad1)' }} />
                 </svg>
                 <div className="relative p-6 !rounded-[calc(1rem-1.5px)] bg-[#FAFBFD] hover:bg-white h-full space-y-3 shadow-2xs">
                   <div className="flex items-center justify-between">
@@ -424,7 +424,7 @@ export function CriteriaClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#joinStepGrad2)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#joinStepGrad2)' }} />
                 </svg>
                 <div className="relative p-6 !rounded-[calc(1rem-1.5px)] bg-[#FAFBFD] hover:bg-white h-full space-y-3 shadow-2xs">
                   <div className="flex items-center justify-between">
@@ -451,7 +451,7 @@ export function CriteriaClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#joinStepGrad3)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#joinStepGrad3)' }} />
                 </svg>
                 <div className="relative p-6 !rounded-[calc(1rem-1.5px)] bg-[#FAFBFD] hover:bg-white h-full space-y-3 shadow-2xs">
                   <div className="flex items-center justify-between">
@@ -508,7 +508,7 @@ export function CriteriaClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#circleStepGrad${idx})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#circleStepGrad${idx})` }} />
                   </svg>
                   <div className="relative flex flex-col justify-between p-7 sm:p-8 !rounded-[calc(1.5rem-1.5px)] bg-[#FAFBFD] hover:bg-white h-full shadow-2xs">
                     <div className="space-y-4">

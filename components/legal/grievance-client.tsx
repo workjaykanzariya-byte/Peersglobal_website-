@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -328,7 +328,7 @@ export function GrievanceClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
 </svg>
 
                   <div className="p-6 rounded-2xl bg-white space-y-3 flex flex-col justify-between h-full w-full">

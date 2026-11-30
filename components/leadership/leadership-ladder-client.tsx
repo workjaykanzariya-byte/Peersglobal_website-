@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -363,7 +363,7 @@ export function LeadershipLadderClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#devBorderGrad${idx})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#devBorderGrad${idx})` }} />
                   </svg>
                   <div className="flex flex-col justify-between p-6 sm:p-7 rounded-[calc(1.5rem-1.5px)] bg-white border border-slate-200/90 relative z-10 h-full">
                     <div className="space-y-4">
@@ -445,7 +445,7 @@ export function LeadershipLadderClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#stageBorderGrad${stage.num})` }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#stageBorderGrad${stage.num})` }} />
                 </svg>
                 <div className="flex flex-col justify-between p-7 sm:p-8 rounded-[calc(1.5rem-1.5px)] bg-white border border-slate-200/90 relative z-10 h-full">
                   <div className="space-y-4">
@@ -579,7 +579,7 @@ export function LeadershipLadderClient() {
                           <stop offset="100%" stopColor="#E11D48" />
                         </linearGradient>
                       </defs>
-                      <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#roleBorderGrad${idx})` }} />
+                      <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#roleBorderGrad${idx})` }} />
                     </svg>
                     <div className="flex flex-col justify-between p-7 sm:p-8 rounded-[calc(1.5rem-1.5px)] bg-white border border-slate-200/90 relative z-10 h-full">
                       <div className="space-y-4">
@@ -749,7 +749,7 @@ export function LeadershipLadderClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#infBorderGrad${idx})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#infBorderGrad${idx})` }} />
                   </svg>
                   <div className="flex flex-col justify-between p-6 sm:p-7 rounded-[calc(1.5rem-1.5px)] bg-white border border-slate-200/90 relative z-10 h-full">
                     <div className="space-y-4">

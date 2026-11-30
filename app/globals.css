@@ -1427,16 +1427,16 @@ pre, code {
 
 @keyframes traceBorderLoop {
   0% {
-    stroke-dashoffset: 0;
+    stroke-dashoffset: 0px;
   }
   100% {
-    stroke-dashoffset: calc(-1 * var(--card-p, 1000));
+    stroke-dashoffset: calc(-1 * var(--card-p, 1200px));
   }
 }
 
 @keyframes traceBorderOnce {
   0% {
-    stroke-dashoffset: 0;
+    stroke-dashoffset: 0px;
     opacity: 0;
   }
   3% {
@@ -1446,7 +1446,7 @@ pre, code {
     opacity: 1;
   }
   100% {
-    stroke-dashoffset: calc(-1 * var(--card-p, 1000));
+    stroke-dashoffset: calc(-1 * var(--card-p, 1200px));
     opacity: 0;
   }
 }
@@ -1483,8 +1483,8 @@ pre, code {
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: var(--card-dash, 280) var(--card-gap, 720);
-  stroke-dashoffset: 0;
+  stroke-dasharray: var(--card-dash, 300px) var(--card-gap, 900px);
+  stroke-dashoffset: 0px;
   opacity: 0;
   transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   filter: drop-shadow(0 0 6px rgba(29, 78, 216, 0.65)) drop-shadow(0 0 12px rgba(225, 29, 72, 0.55));

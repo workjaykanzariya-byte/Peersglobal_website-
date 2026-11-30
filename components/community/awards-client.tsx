@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -543,7 +543,7 @@ export function AwardsClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#stageCardGrad-${idx})` }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#stageCardGrad-${idx})` }} />
                 </svg>
 
                 <div className="relative z-10 flex flex-col justify-between p-6 sm:p-7 bg-white border border-slate-200/80 rounded-3xl h-full space-y-4 shadow-2xs">
@@ -629,7 +629,7 @@ export function AwardsClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#awardCatGrad-${idx})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#awardCatGrad-${idx})` }} />
                   </svg>
 
                   <div className="relative z-10 flex flex-col justify-between p-6 sm:p-7 bg-white border border-slate-200/80 !rounded-[calc(1.5rem-1.5px)] h-full space-y-4 shadow-2xs">

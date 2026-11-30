@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -411,7 +411,7 @@ export function SpeakClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#valueCardGrad-${idx})` }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#valueCardGrad-${idx})` }} />
                 </svg>
 
                 <div className="relative z-10 flex flex-col justify-between p-7 sm:p-8 bg-white !rounded-[calc(1.5rem-1.5px)] h-full">
@@ -472,7 +472,7 @@ export function SpeakClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className={`animated-border-path ${idx === 1 ? 'animated-border-path-2' : idx === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#notBookCardGrad-${idx})` }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className={`animated-border-path ${idx === 1 ? 'animated-border-path-2' : idx === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#notBookCardGrad-${idx})` }} />
                 </svg>
 
                 <div className="relative z-10 flex flex-col justify-between p-7 sm:p-8 bg-white border border-slate-200/80 !rounded-[calc(1.5rem-1.5px)] h-full space-y-6 shadow-2xs">

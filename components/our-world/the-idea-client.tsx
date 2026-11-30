@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Image from 'next/image'
@@ -398,7 +398,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb1)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb1)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -424,7 +424,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb2)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb2)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -450,7 +450,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb3)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb3)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -476,7 +476,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb4)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradProb4)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -696,7 +696,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief1)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief1)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -727,7 +727,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief2)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief2)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -758,7 +758,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief3)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief3)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -789,7 +789,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief4)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradBelief4)' }} />
               </svg>
               <div className="p-7 flex flex-col justify-between space-y-4">
                 <div>
@@ -1002,7 +1002,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradDim1)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradDim1)' }} />
               </svg>
               <div className="p-8 flex flex-col justify-between space-y-4">
                 <div>
@@ -1031,7 +1031,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradDim2)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradDim2)' }} />
               </svg>
               <div className="p-8 flex flex-col justify-between space-y-4">
                 <div>
@@ -1060,7 +1060,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradDim3)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradDim3)' }} />
               </svg>
               <div className="p-8 flex flex-col justify-between space-y-4">
                 <div>
@@ -1210,7 +1210,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab1)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab1)' }} />
               </svg>
               <div className="p-6 flex flex-col justify-between space-y-4">
                 <div>
@@ -1236,7 +1236,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab2)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab2)' }} />
               </svg>
               <div className="p-6 flex flex-col justify-between space-y-4">
                 <div>
@@ -1262,7 +1262,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab3)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab3)' }} />
               </svg>
               <div className="p-6 flex flex-col justify-between space-y-4">
                 <div>
@@ -1288,7 +1288,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab4)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab4)' }} />
               </svg>
               <div className="p-6 flex flex-col justify-between space-y-4">
                 <div>
@@ -1314,7 +1314,7 @@ export function TheIdeaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab5)' }} />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradCollab5)' }} />
               </svg>
               <div className="p-6 flex flex-col justify-between space-y-4">
                 <div>
@@ -1494,7 +1494,7 @@ export function TheIdeaClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent1)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent1)' }} />
                 </svg>
                 <div className="p-6 flex flex-col justify-between space-y-3">
                   <div>
@@ -1520,7 +1520,7 @@ export function TheIdeaClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent2)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent2)' }} />
                 </svg>
                 <div className="p-6 flex flex-col justify-between space-y-3">
                   <div>
@@ -1546,7 +1546,7 @@ export function TheIdeaClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent3)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent3)' }} />
                 </svg>
                 <div className="p-6 flex flex-col justify-between space-y-3">
                   <div>
@@ -1572,7 +1572,7 @@ export function TheIdeaClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent4)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#brandCardGradSent4)' }} />
                 </svg>
                 <div className="p-6 flex flex-col justify-between space-y-3">
                   <div>
