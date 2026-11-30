@@ -403,19 +403,15 @@ export function NewsroomPageClient() {
                 tabIndex={0}
                 role="article"
               >
-                <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <defs>
+                <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                     <linearGradient id={`newsStatGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#1D4ED8" />
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className={`animated-border-path ${idx % 2 === 1 ? 'animated-border-path-2' : ''}`}
-                    style={{ stroke: `url(#newsStatGrad-${idx})` }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
-                </svg>
+
+</svg>
 
                 <div className="relative z-10 p-3.5 sm:p-4 bg-white border border-slate-200/80 !rounded-[calc(1rem-1.5px)] h-full">
                   <div className="text-xl sm:text-2xl font-bold font-serif brand-gradient-text">
@@ -495,19 +491,15 @@ export function NewsroomPageClient() {
                     tabIndex={0}
                     role="article"
                   >
-                    <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                      <defs>
+                    <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                         <linearGradient id={`latestGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
                           <stop offset="0%" stopColor="#1D4ED8" />
                           <stop offset="100%" stopColor="#E11D48" />
                         </linearGradient>
                       </defs>
-                      <path
-                        className={`animated-border-path ${idx % 2 === 1 ? 'animated-border-path-2' : ''}`}
-                        style={{ stroke: `url(#latestGrad-${idx})` }}
-                        d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                      />
-                    </svg>
+
+</svg>
 
                     <div className="relative z-10 p-5 sm:p-6 bg-white border border-slate-200/80 rounded-2xl h-full flex flex-col justify-between space-y-3.5">
                       <div className="space-y-2">
@@ -671,19 +663,15 @@ export function NewsroomPageClient() {
                 tabIndex={0}
                 role="article"
               >
-                <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <defs>
+                <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                     <linearGradient id={`mediaGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#1D4ED8" />
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className={`animated-border-path ${idx % 2 === 1 ? 'animated-border-path-2' : ''}`}
-                    style={{ stroke: `url(#mediaGrad-${idx})` }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
-                </svg>
+
+</svg>
 
                 <div className="relative z-10 p-6 bg-white border border-slate-200/80 !rounded-[calc(1rem-1.5px)] h-full flex flex-col justify-between space-y-4">
                   <div className="space-y-2.5">
@@ -838,19 +826,15 @@ export function NewsroomPageClient() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
+                  <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                       <linearGradient id={`ecoGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stopColor="#1D4ED8" />
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className={`animated-border-path ${idx % 2 === 1 ? 'animated-border-path-2' : ''}`}
-                      style={{ stroke: `url(#ecoGrad-${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
-                  </svg>
+
+</svg>
 
                   <div className="relative z-10 p-6 bg-white border border-slate-200/80 !rounded-[calc(1rem-1.5px)] h-full flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
@@ -922,19 +906,15 @@ export function NewsroomPageClient() {
                 tabIndex={0}
                 role="article"
               >
-                <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <defs>
+                <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                     <linearGradient id={`kitGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#1D4ED8" />
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className={`animated-border-path ${idx % 2 === 1 ? 'animated-border-path-2' : ''}`}
-                    style={{ stroke: `url(#kitGrad-${idx})` }}
-                    d="M 12,0 H 88 Q 100,0 100,12 V 88 Q 100,100 88,100 H 12 Q 0,100 0,88 V 12 Q 0,0 12,0 Z"
-                  />
-                </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className={`animated-border-path ${idx % 2 === 1 ? 'animated-border-path-2' : ''}`}  />
+</svg>
 
                 <div className="relative z-10 p-6 bg-white border border-slate-200/80 rounded-2xl h-full flex flex-col justify-between space-y-4">
                   <div className="space-y-2.5">

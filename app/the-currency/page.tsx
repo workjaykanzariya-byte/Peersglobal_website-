@@ -655,7 +655,7 @@ export default function TheCurrencyPage() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <svg className="animated-border-svg" aria-hidden="true">
                     <defs>
                       <linearGradient id={`whereCardGrad${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
@@ -663,11 +663,7 @@ export default function TheCurrencyPage() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className={`animated-border-path ${borderAnimClass}`}
-                      style={{ stroke: `url(#whereCardGrad${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className={`animated-border-path ${borderAnimClass}`} style={{ stroke: `url(#whereCardGrad${idx})` }} />
                   </svg>
                   <div className="p-6 flex flex-col justify-between h-full bg-[#F8FAFC]">
                     <div>
@@ -789,7 +785,7 @@ export default function TheCurrencyPage() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <svg className="animated-border-svg" aria-hidden="true">
                     <defs>
                       <linearGradient id={`unlockCardGrad${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
@@ -797,11 +793,7 @@ export default function TheCurrencyPage() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className={`animated-border-path ${borderAnimClass}`}
-                      style={{ stroke: `url(#unlockCardGrad${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className={`animated-border-path ${borderAnimClass}`} style={{ stroke: `url(#unlockCardGrad${idx})` }} />
                   </svg>
                   <div className="p-7 flex flex-col items-center text-center justify-between h-full bg-white">
                     <div className="flex flex-col items-center">
@@ -1117,7 +1109,7 @@ export default function TheCurrencyPage() {
             
             {/* Card 1: Why Peers Coin exists */}
             <div className="animated-glow-card group" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="cardGradientStroke" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -1125,10 +1117,7 @@ export default function TheCurrencyPage() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" />
               </svg>
               <div className="p-7 sm:p-8 flex flex-col justify-between h-full bg-white">
                 <div>
@@ -1147,7 +1136,7 @@ export default function TheCurrencyPage() {
 
             {/* Card 2: What no subscription buys */}
             <div className="animated-glow-card group" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="cardGradientStroke2" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -1155,10 +1144,7 @@ export default function TheCurrencyPage() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path animated-border-path-2"
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path animated-border-path-2" />
               </svg>
               <div className="p-7 sm:p-8 flex flex-col justify-between h-full bg-white">
                 <div>
@@ -1194,7 +1180,7 @@ export default function TheCurrencyPage() {
 
             {/* Card 3: Why we measure it */}
             <div className="animated-glow-card group" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="cardGradientStroke3" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -1202,10 +1188,7 @@ export default function TheCurrencyPage() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path animated-border-path-3"
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path animated-border-path-3" />
               </svg>
               <div className="p-7 sm:p-8 flex flex-col justify-between h-full bg-white">
                 <div>

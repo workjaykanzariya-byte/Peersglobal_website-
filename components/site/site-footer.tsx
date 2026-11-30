@@ -44,6 +44,7 @@ export function SiteFooter() {
       title: 'Our World',
       links: [
         { label: 'The Idea', href: '/the-idea' },
+        { label: 'Who Is a Peer?', href: '/who-is-a-peer' },
         { label: '10 Forms of Collaboration', href: '/10-forms-of-collaboration' },
         { label: 'The Territory', href: '/the-territory' },
         { label: 'The Citizens', href: '/the-citizens' },

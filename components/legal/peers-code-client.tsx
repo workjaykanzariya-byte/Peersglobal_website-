@@ -3,6 +3,8 @@
 import React from 'react'
 import Link from 'next/link'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
+import { GlowCard } from '@/components/ui/glow-card'
+import { SITE } from '@/lib/data/site'
 import {
   ShieldCheck,
   ChevronRight,
@@ -178,12 +180,25 @@ export function PeersCodeClient() {
                 </GalaxyButton>
 
                 <GalaxyButton
-                  href="/membership"
+                  href="https://peersunity.com/share?type=verify_and_enter"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   variant="secondary"
                   size="md"
                 >
                   Become a Peer
                 </GalaxyButton>
+              </div>
+
+              {/* Text link: Read: Who Is a Peer? */}
+              <div className="pt-1">
+                <Link
+                  href="/who-is-a-peer"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-300 hover:text-white transition-colors underline underline-offset-4"
+                >
+                  <span>Read: Who Is a Peer?</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
 
               {/* Stat Band */}
@@ -265,63 +280,48 @@ export function PeersCodeClient() {
             {COMMITMENTS.map((item, idx) => {
               const IconComponent = item.icon
               return (
-                <div
+                <GlowCard
                   id={`code-${item.num}`}
                   key={item.title}
-                  className="animated-glow-card group !rounded-3xl cursor-pointer shadow-xs hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
-                  tabIndex={0}
-                  role="article"
+                  borderRadius={24}
+                  gradientId={`codeCardGrad-${idx}`}
+                  className="shadow-xs hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
+                  innerClassName="p-7 sm:p-8 rounded-3xl bg-white flex flex-col justify-between space-y-6 h-full w-full"
                 >
-                  <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id={`codeCardGrad-${idx}`} x1="0%" y1="50%" x2="100%" y2="50%">
-                        <stop offset="0%" stopColor="#1D4ED8" />
-                        <stop offset="100%" stopColor="#E11D48" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#codeCardGrad-${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
-                  </svg>
-
-                  <div className="p-7 sm:p-8 rounded-3xl bg-white flex flex-col justify-between space-y-6 h-full w-full">
-                    <div className="space-y-4">
-                      {/* Header: Icon & Oath Pill */}
-                      <div className="flex items-center justify-between">
-                        <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
-                          <IconComponent className="w-6 h-6 [stroke:url(#codeBrandGrad)]" />
-                        </div>
-                        <span className="text-xs font-mono font-bold brand-gradient-text px-3.5 py-1 rounded-full border border-slate-200/80 bg-white shadow-2xs">
-                          OATH {item.num}
-                        </span>
+                  <div className="space-y-4">
+                    {/* Header: Icon & Oath Pill */}
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+                        <IconComponent className="w-6 h-6 [stroke:url(#codeBrandGrad)]" />
                       </div>
-
-                      {/* Title & Tag */}
-                      <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                          {item.tag}
-                        </div>
-                        <h3 className="text-xl font-serif font-bold text-slate-950 tracking-tight mt-1 brand-gradient-hover-text transition-colors">
-                          {item.title}
-                        </h3>
-                      </div>
-
-                      {/* Description */}
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                        {item.desc}
-                      </p>
+                      <span className="text-xs font-mono font-bold brand-gradient-text px-3.5 py-1 rounded-full border border-slate-200/80 bg-white shadow-2xs">
+                        OATH {item.num}
+                      </span>
                     </div>
 
-                    {/* Highlight Quote Box */}
-                    <div className="pt-4 border-t border-slate-100">
-                      <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50/40 via-slate-50/50 to-rose-50/30 border border-slate-100 text-xs italic font-serif text-slate-800 leading-relaxed">
-                        {item.quote}
+                    {/* Title & Tag */}
+                    <div>
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        {item.tag}
                       </div>
+                      <h3 className="text-xl font-serif font-bold text-slate-950 tracking-tight mt-1 brand-gradient-hover-text transition-colors">
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  {/* Highlight Quote Box */}
+                  <div className="pt-4 border-t border-slate-100">
+                    <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50/40 via-slate-50/50 to-rose-50/30 border border-slate-100 text-xs italic font-serif text-slate-800 leading-relaxed">
+                      {item.quote}
                     </div>
                   </div>
-                </div>
+                </GlowCard>
               )
             })}
           </div>
@@ -480,9 +480,8 @@ export function PeersCodeClient() {
             {/* Right Column: Action Buttons */}
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end lg:items-end w-full">
               <GalaxyButton
-                href="https://peersunity.com/share?type=membership"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={SITE.playStoreUrl}
+                data-download
                 variant="primary"
                 size="md"
                 className="w-full sm:w-auto lg:w-full max-w-xs uppercase tracking-wider font-bold"

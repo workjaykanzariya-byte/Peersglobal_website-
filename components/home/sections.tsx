@@ -846,7 +846,9 @@ export function PhilosophySection() {
             {/* Bottom-Right CTA */}
             <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-6 z-10">
               <Link
-                href="/membership"
+                href="https://peersunity.com/share?type=verify_and_enter"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-[4px] bg-[#0078D4] hover:bg-[#006cbd] px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors shadow-md"
               >
                 <span>Become a Peer</span>

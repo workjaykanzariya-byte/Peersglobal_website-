@@ -306,18 +306,14 @@ export function SocialImpactClient() {
                 tabIndex={0}
                 role="article"
               >
-                <svg className="animated-border-svg !rounded-3xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg !rounded-3xl" aria-hidden="true">
                   <defs>
                     <linearGradient id={`sdgGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#1D4ED8" />
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}
-                    style={{ stroke: `url(#sdgGrad-${idx})` }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#sdgGrad-${idx})` }} />
                 </svg>
 
                 <div className="relative z-10 p-7 bg-[#FAFBFD] border border-slate-200/80 !rounded-[calc(1.5rem-1.5px)] h-full flex flex-col justify-between shadow-2xs">

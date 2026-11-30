@@ -152,7 +152,9 @@ export function CommunityGuidelinesClient() {
                 </GalaxyButton>
 
                 <GalaxyButton
-                  href="/membership"
+                  href="https://peersunity.com/share?type=verify_and_enter"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   variant="secondary"
                   size="md"
                 >

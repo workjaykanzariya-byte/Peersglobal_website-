@@ -634,7 +634,9 @@ export default function LexiconClientPage() {
               {/* CTA Buttons */}
               <div className="flex flex-wrap items-center gap-4 mb-10">
                 <Link
-                  href="/membership"
+                  href="https://peersunity.com/share?type=verify_and_enter"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-full bg-[#0062D2] hover:bg-[#0052B4] text-white px-7 py-3.5 text-sm font-semibold shadow-lg shadow-blue-600/30 transition-all hover:scale-105 inline-flex items-center gap-2"
                 >
                   <span>Become a Peer</span>
@@ -1557,7 +1559,9 @@ export default function LexiconClientPage() {
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="/membership"
+                href="https://peersunity.com/share?type=verify_and_enter"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="rounded-full bg-[#0062D2] hover:bg-[#0052B4] text-white px-8 py-3.5 text-sm font-semibold shadow-xl shadow-blue-600/30 transition-all hover:scale-105 inline-flex items-center gap-2"
               >
                 <span>Become a Peer</span>

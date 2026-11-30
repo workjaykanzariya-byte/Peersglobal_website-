@@ -46,17 +46,32 @@ export function DesignProvider({ children }: { children: React.ReactNode }) {
     if (typeof window === 'undefined') return
 
     const updateCard = (card: HTMLElement) => {
-      const w = card.offsetWidth
-      const h = card.offsetHeight
-      if (!w || !h) return
-      // Exact rounded rectangle perimeter for 24px (1.5rem) border radius:
-      // P = 2*(w + h) - (8 - 2*Math.PI)*24 ≈ 2*(w + h) - 41.2
-      const p = Math.round(2 * (w + h) - 41.2)
-      const dash = Math.round(p * 0.28)
-      const gap = p - dash
-      card.style.setProperty('--card-p', `${p}px`)
-      card.style.setProperty('--card-dash', `${dash}px`)
-      card.style.setProperty('--card-gap', `${gap}px`)
+      let p = 0
+      const pathEl = card.querySelector<SVGGeometryElement>('.animated-border-path')
+      if (pathEl && typeof pathEl.getTotalLength === 'function') {
+        try {
+          p = Math.round(pathEl.getTotalLength())
+        } catch (e) {
+          // fallback below
+        }
+      }
+
+      if (!p) {
+        const w = card.offsetWidth
+        const h = card.offsetHeight
+        if (!w || !h) return
+        // Exact rounded rectangle perimeter for 24px (1.5rem) border radius:
+        // P = 2*(w + h) - (8 - 2*Math.PI)*24 ≈ 2*(w + h) - 41.2
+        p = Math.round(2 * (w + h) - 41.2)
+      }
+
+      if (p > 0) {
+        const dash = Math.round(p * 0.28)
+        const gap = p - dash
+        card.style.setProperty('--card-p', `${p}px`)
+        card.style.setProperty('--card-dash', `${dash}px`)
+        card.style.setProperty('--card-gap', `${gap}px`)
+      }
     }
 
     const updateAll = () => {
@@ -66,19 +81,27 @@ export function DesignProvider({ children }: { children: React.ReactNode }) {
     updateAll()
     const rId = requestAnimationFrame(updateAll)
 
-    const handlePointerOver = (e: MouseEvent) => {
+    const handleInteraction = (e: Event) => {
       const target = e.target as HTMLElement | null
       const card = target?.closest?.('.animated-glow-card') as HTMLElement | null
       if (card) updateCard(card)
     }
 
     window.addEventListener('resize', updateAll, { passive: true })
-    document.addEventListener('pointerenter', handlePointerOver, { capture: true, passive: true })
+    document.addEventListener('pointerover', handleInteraction, { capture: true, passive: true })
+    document.addEventListener('focusin', handleInteraction, { capture: true, passive: true })
+
+    const observer = new MutationObserver(() => {
+      updateAll()
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
 
     return () => {
       cancelAnimationFrame(rId)
       window.removeEventListener('resize', updateAll)
-      document.removeEventListener('pointerenter', handlePointerOver, { capture: true })
+      document.removeEventListener('pointerover', handleInteraction, { capture: true })
+      document.removeEventListener('focusin', handleInteraction, { capture: true })
+      observer.disconnect()
     }
   }, [])
 

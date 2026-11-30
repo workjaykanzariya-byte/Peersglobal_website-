@@ -742,7 +742,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {/* Card 1 */}
             <div className="animated-glow-card group" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="exclusivityGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -750,11 +750,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#exclusivityGrad1)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#exclusivityGrad1)' }} />
               </svg>
               <div className="p-7 rounded-[calc(1rem-1.5px)] bg-white flex flex-col items-start h-full justify-between">
                 <div>
@@ -773,7 +769,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
             {/* Card 2 */}
             <div className="animated-glow-card group" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="exclusivityGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -781,11 +777,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#exclusivityGrad2)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#exclusivityGrad2)' }} />
               </svg>
               <div className="p-7 rounded-[calc(1rem-1.5px)] bg-white flex flex-col items-start h-full justify-between">
                 <div>
@@ -804,7 +796,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
             {/* Card 3 */}
             <div className="animated-glow-card group" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="exclusivityGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -812,11 +804,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#exclusivityGrad3)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#exclusivityGrad3)' }} />
               </svg>
               <div className="p-7 rounded-[calc(1rem-1.5px)] bg-white flex flex-col items-start h-full justify-between">
                 <div>
@@ -969,7 +957,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
               {/* ASK */}
               <div className="animated-glow-card group" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="shareGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -977,11 +965,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#shareGrad1)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#shareGrad1)' }} />
                 </svg>
                 <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white flex flex-col justify-between h-full">
                   <div>
@@ -1000,7 +984,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
               {/* GIVE */}
               <div className="animated-glow-card group" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="shareGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -1008,11 +992,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#shareGrad2)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#shareGrad2)' }} />
                 </svg>
                 <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white flex flex-col justify-between h-full">
                   <div>
@@ -1031,7 +1011,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
               {/* LEARN */}
               <div className="animated-glow-card group" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="shareGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -1039,11 +1019,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#shareGrad3)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#shareGrad3)' }} />
                 </svg>
                 <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white flex flex-col justify-between h-full">
                   <div>
@@ -1062,7 +1038,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
               {/* CONNECT */}
               <div className="animated-glow-card group" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="shareGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -1070,11 +1046,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#shareGrad4)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#shareGrad4)' }} />
                 </svg>
                 <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white flex flex-col justify-between h-full">
                   <div>
@@ -1093,7 +1065,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
               {/* RECOGNISE */}
               <div className="animated-glow-card group sm:col-span-2 lg:col-span-1" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="shareGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -1101,11 +1073,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#shareGrad5)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#shareGrad5)' }} />
                 </svg>
                 <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white flex flex-col justify-between h-full">
                   <div>
@@ -1250,7 +1218,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {/* Card 1 */}
               <div className="animated-glow-card group" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="engageGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -1258,11 +1226,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#engageGrad1)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#engageGrad1)' }} />
                 </svg>
                 <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white space-y-2 h-full flex flex-col justify-between">
                   <div>
@@ -1281,7 +1245,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
               {/* Card 2 */}
               <div className="animated-glow-card group" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="engageGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -1289,11 +1253,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#engageGrad2)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#engageGrad2)' }} />
                 </svg>
                 <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white space-y-2 h-full flex flex-col justify-between">
                   <div>
@@ -1312,7 +1272,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
               {/* Card 3 */}
               <div className="animated-glow-card group" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="engageGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -1320,11 +1280,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#engageGrad3)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#engageGrad3)' }} />
                 </svg>
                 <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white space-y-2 h-full flex flex-col justify-between">
                   <div>
@@ -1343,7 +1299,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
               {/* Card 4 */}
               <div className="animated-glow-card group" tabIndex={0} role="article">
-                <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="engageGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -1351,11 +1307,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#engageGrad4)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#engageGrad4)' }} />
                 </svg>
                 <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white space-y-2 h-full flex flex-col justify-between">
                   <div>
@@ -1699,7 +1651,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Card 1 */}
             <div className="animated-glow-card group" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="diffCardGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -1707,11 +1659,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#diffCardGrad1)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#diffCardGrad1)' }} />
               </svg>
               <div className="p-7 rounded-[calc(1.5rem-1.5px)] bg-white h-full flex flex-col items-start transition-all duration-300">
                 <div className="size-12 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-rose-500/15 border border-blue-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
@@ -1728,7 +1676,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
             {/* Card 2 */}
             <div className="animated-glow-card group" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="diffCardGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -1736,11 +1684,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#diffCardGrad2)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#diffCardGrad2)' }} />
               </svg>
               <div className="p-7 rounded-[calc(1.5rem-1.5px)] bg-white h-full flex flex-col items-start transition-all duration-300">
                 <div className="size-12 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-rose-500/15 border border-blue-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
@@ -1757,7 +1701,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
             {/* Card 3 */}
             <div className="animated-glow-card group" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="diffCardGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -1765,11 +1709,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#diffCardGrad3)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#diffCardGrad3)' }} />
               </svg>
               <div className="p-7 rounded-[calc(1.5rem-1.5px)] bg-white h-full flex flex-col items-start transition-all duration-300">
                 <div className="size-12 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-rose-500/15 border border-blue-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
@@ -1786,7 +1726,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
 
             {/* Card 4 */}
             <div className="animated-glow-card group" tabIndex={0} role="article">
-              <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="diffCardGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -1794,11 +1734,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#diffCardGrad4)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#diffCardGrad4)' }} />
               </svg>
               <div className="p-7 rounded-[calc(1.5rem-1.5px)] bg-white h-full flex flex-col items-start transition-all duration-300">
                 <div className="size-12 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-rose-500/15 border border-blue-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">

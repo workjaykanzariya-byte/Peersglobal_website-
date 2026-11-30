@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { FloatingWhatsApp } from '@/components/site/FloatingWhatsApp'
+import { GlobalAppLinkInterceptor } from '@/components/site/global-app-link-interceptor'
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -13,6 +14,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   if (isCandidatePortal) {
     return (
       <main id="main" className="min-h-screen bg-slate-50 text-slate-900">
+        <GlobalAppLinkInterceptor />
         {children}
       </main>
     )
@@ -20,6 +22,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <GlobalAppLinkInterceptor />
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />

@@ -492,8 +492,6 @@ export default function TenWaysOfCollaborationPage() {
                 >
                   <svg
                     className="animated-border-svg"
-                    viewBox="0 0 100 100"
-                    preserveAspectRatio="none"
                     aria-hidden="true"
                   >
                     <defs>
@@ -508,11 +506,7 @@ export default function TenWaysOfCollaborationPage() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#brandCardGradCollab${way.number})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#brandCardGradCollab${way.number})` }} />
                   </svg>
 
                   <div className="p-5 sm:p-6 flex flex-col justify-between h-full min-h-[250px] bg-white rounded-3xl">

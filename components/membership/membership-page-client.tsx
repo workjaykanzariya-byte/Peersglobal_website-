@@ -317,20 +317,16 @@ export function MembershipPageClient() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
+                  <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                       <linearGradient id={`reasonGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
                         <stop offset="50%" stopColor="#6366F1" />
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#reasonGrad-${idx})` }}
-                      d="M 1.2 6 Q 1.2 1.2 6 1.2 L 94 1.2 Q 98.8 1.2 98.8 6 L 98.8 94 Q 98.8 98.8 94 98.8 L 6 98.8 Q 1.2 98.8 1.2 94 Z"
-                    />
-                  </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className="animated-border-path"  />
+</svg>
                   <div className="relative p-6 !rounded-[calc(1rem-1.5px)] bg-white h-full shadow-2xs flex flex-col justify-between">
                     <div className="space-y-4">
                       {/* Header: Icon + Number badge */}
@@ -395,20 +391,16 @@ export function MembershipPageClient() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {/* Learning */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer" tabIndex={0} role="article">
-              <svg className="animated-border-svg !rounded-3xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
+              <svg className="animated-border-svg !rounded-3xl" aria-hidden="true">
+  <defs>
                   <linearGradient id="lsrLearnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="50%" stopColor="#6366F1" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#lsrLearnGrad)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
-              </svg>
+
+</svg>
               <div className="relative p-7 sm:p-8 !rounded-[calc(1.5rem-1.5px)] bg-[#FAFBFD] h-full shadow-2xs space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="size-12 rounded-2xl bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center font-bold text-lg shadow-2xs group-hover:scale-105 transition-transform">
@@ -429,20 +421,16 @@ export function MembershipPageClient() {
 
             {/* Sharing */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer" tabIndex={0} role="article">
-              <svg className="animated-border-svg !rounded-3xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
+              <svg className="animated-border-svg !rounded-3xl" aria-hidden="true">
+  <defs>
                   <linearGradient id="lsrShareGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="50%" stopColor="#6366F1" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#lsrShareGrad)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
-              </svg>
+
+</svg>
               <div className="relative p-7 sm:p-8 !rounded-[calc(1.5rem-1.5px)] bg-[#FAFBFD] h-full shadow-2xs space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="size-12 rounded-2xl bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center font-bold text-lg shadow-2xs group-hover:scale-105 transition-transform">
@@ -463,20 +451,16 @@ export function MembershipPageClient() {
 
             {/* Relationships */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer" tabIndex={0} role="article">
-              <svg className="animated-border-svg !rounded-3xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
+              <svg className="animated-border-svg !rounded-3xl" aria-hidden="true">
+  <defs>
                   <linearGradient id="lsrRelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
                     <stop offset="50%" stopColor="#6366F1" />
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#lsrRelGrad)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
-              </svg>
+
+</svg>
               <div className="relative p-7 sm:p-8 !rounded-[calc(1.5rem-1.5px)] bg-[#FAFBFD] h-full shadow-2xs space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="size-12 rounded-2xl bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center font-bold text-lg shadow-2xs group-hover:scale-105 transition-transform">
@@ -539,20 +523,16 @@ export function MembershipPageClient() {
                   tabIndex={0}
                   role="article"
                 >
-                  <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
+                  <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                       <linearGradient id={`beliefGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
                         <stop offset="50%" stopColor="#6366F1" />
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#beliefGrad-${idx})` }}
-                      d="M 1.2 6 Q 1.2 1.2 6 1.2 L 94 1.2 Q 98.8 1.2 98.8 6 L 98.8 94 Q 98.8 98.8 94 98.8 L 6 98.8 Q 1.2 98.8 1.2 94 Z"
-                    />
-                  </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className="animated-border-path"  />
+</svg>
                   <div className="relative p-6 sm:p-7 !rounded-[calc(1rem-1.5px)] bg-white h-full shadow-2xs flex flex-col justify-between">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">

@@ -321,19 +321,15 @@ export function GrievanceClient() {
                   key={idx}
                   className="animated-glow-card group !rounded-2xl shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden"
                 >
-                  <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
+                  <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+  <defs>
                       <linearGradient id={`slaCardGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stopColor="#1D4ED8" />
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}
-                      style={{ stroke: `url(#slaCardGrad-${idx})` }}
-                      d="M 12,0 H 88 Q 100,0 100,12 V 88 Q 100,100 88,100 H 12 Q 0,100 0,88 V 12 Q 0,0 12,0 Z"
-                    />
-                  </svg>
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
+</svg>
 
                   <div className="p-6 rounded-2xl bg-white space-y-3 flex flex-col justify-between h-full w-full">
                     <div className="space-y-2.5">

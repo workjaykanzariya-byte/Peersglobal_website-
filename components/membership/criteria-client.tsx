@@ -288,7 +288,7 @@ export function CriteriaClient() {
               const Icon = crit.icon
               return (
                 <div key={crit.num} className="animated-glow-card group !rounded-3xl cursor-pointer" tabIndex={0} role="article">
-                  <svg className="animated-border-svg !rounded-3xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <svg className="animated-border-svg !rounded-3xl" aria-hidden="true">
                     <defs>
                       <linearGradient id={`critBorderGrad${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
@@ -296,11 +296,7 @@ export function CriteriaClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#critBorderGrad${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#critBorderGrad${idx})` }} />
                   </svg>
                   <div className="relative flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-white h-full shadow-sm hover:shadow-xl transition-all duration-300">
                     <div className="space-y-4">
@@ -334,7 +330,7 @@ export function CriteriaClient() {
 
             {/* 6th Card: What We Do Not Require */}
             <div className="animated-glow-card group !rounded-3xl cursor-pointer" tabIndex={0} role="article">
-              <svg className="animated-border-svg !rounded-3xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="animated-border-svg !rounded-3xl" aria-hidden="true">
                 <defs>
                   <linearGradient id="critBorderGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#1D4ED8" />
@@ -342,11 +338,7 @@ export function CriteriaClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <path
-                  className="animated-border-path"
-                  style={{ stroke: 'url(#critBorderGrad5)' }}
-                  d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#critBorderGrad5)' }} />
               </svg>
               <div className="relative flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-white h-full shadow-sm hover:shadow-xl transition-all duration-300">
                 <div className="space-y-4">
@@ -397,7 +389,7 @@ export function CriteriaClient() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="animated-glow-card group !rounded-2xl cursor-pointer" tabIndex={0} role="article">
-                <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
                   <defs>
                     <linearGradient id="joinStepGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -405,11 +397,7 @@ export function CriteriaClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#joinStepGrad1)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#joinStepGrad1)' }} />
                 </svg>
                 <div className="relative p-6 !rounded-[calc(1rem-1.5px)] bg-[#FAFBFD] hover:bg-white h-full space-y-3 shadow-2xs">
                   <div className="flex items-center justify-between">
@@ -428,7 +416,7 @@ export function CriteriaClient() {
               </div>
 
               <div className="animated-glow-card group !rounded-2xl cursor-pointer" tabIndex={0} role="article">
-                <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
                   <defs>
                     <linearGradient id="joinStepGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -436,11 +424,7 @@ export function CriteriaClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#joinStepGrad2)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#joinStepGrad2)' }} />
                 </svg>
                 <div className="relative p-6 !rounded-[calc(1rem-1.5px)] bg-[#FAFBFD] hover:bg-white h-full space-y-3 shadow-2xs">
                   <div className="flex items-center justify-between">
@@ -459,7 +443,7 @@ export function CriteriaClient() {
               </div>
 
               <div className="animated-glow-card group !rounded-2xl cursor-pointer" tabIndex={0} role="article">
-                <svg className="animated-border-svg !rounded-2xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
                   <defs>
                     <linearGradient id="joinStepGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#1D4ED8" />
@@ -467,11 +451,7 @@ export function CriteriaClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <path
-                    className="animated-border-path"
-                    style={{ stroke: 'url(#joinStepGrad3)' }}
-                    d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                  />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#joinStepGrad3)' }} />
                 </svg>
                 <div className="relative p-6 !rounded-[calc(1rem-1.5px)] bg-[#FAFBFD] hover:bg-white h-full space-y-3 shadow-2xs">
                   <div className="flex items-center justify-between">
@@ -520,7 +500,7 @@ export function CriteriaClient() {
               const Icon = step.icon
               return (
                 <div key={step.num} className="animated-glow-card group !rounded-3xl cursor-pointer" tabIndex={0} role="article">
-                  <svg className="animated-border-svg !rounded-3xl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <svg className="animated-border-svg !rounded-3xl" aria-hidden="true">
                     <defs>
                       <linearGradient id={`circleStepGrad${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
@@ -528,11 +508,7 @@ export function CriteriaClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#circleStepGrad${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#circleStepGrad${idx})` }} />
                   </svg>
                   <div className="relative flex flex-col justify-between p-7 sm:p-8 !rounded-[calc(1.5rem-1.5px)] bg-[#FAFBFD] hover:bg-white h-full shadow-2xs">
                     <div className="space-y-4">

@@ -106,7 +106,7 @@ export function MeditationsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full text-left mt-4">
           {/* Card 1: Multiplier Effect */}
           <div className="animated-glow-card group" tabIndex={0} role="article">
-            <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <svg className="animated-border-svg" aria-hidden="true">
               <defs>
                 <linearGradient id="medCardGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#1D4ED8" />
@@ -114,11 +114,7 @@ export function MeditationsSection() {
                   <stop offset="100%" stopColor="#E11D48" />
                 </linearGradient>
               </defs>
-              <path
-                className="animated-border-path"
-                style={{ stroke: 'url(#medCardGradient1)' }}
-                d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-              />
+              <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#medCardGradient1)' }} />
             </svg>
             <div className="p-6 sm:p-7 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
@@ -139,7 +135,7 @@ export function MeditationsSection() {
 
           {/* Card 2: 1M Entrepreneurs */}
           <div className="animated-glow-card group" tabIndex={0} role="article">
-            <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <svg className="animated-border-svg" aria-hidden="true">
               <defs>
                 <linearGradient id="medCardGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#1D4ED8" />
@@ -147,11 +143,7 @@ export function MeditationsSection() {
                   <stop offset="100%" stopColor="#E11D48" />
                 </linearGradient>
               </defs>
-              <path
-                className="animated-border-path animated-border-path-2"
-                style={{ stroke: 'url(#medCardGradient2)' }}
-                d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-              />
+              <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path animated-border-path-2" style={{ stroke: 'url(#medCardGradient2)' }} />
             </svg>
             <div className="p-6 sm:p-7 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
@@ -172,7 +164,7 @@ export function MeditationsSection() {
 
           {/* Card 3: 1 Action = 1 Life */}
           <div className="animated-glow-card group" tabIndex={0} role="article">
-            <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <svg className="animated-border-svg" aria-hidden="true">
               <defs>
                 <linearGradient id="medCardGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#1D4ED8" />
@@ -180,11 +172,7 @@ export function MeditationsSection() {
                   <stop offset="100%" stopColor="#E11D48" />
                 </linearGradient>
               </defs>
-              <path
-                className="animated-border-path animated-border-path-3"
-                style={{ stroke: 'url(#medCardGradient3)' }}
-                d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-              />
+              <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path animated-border-path-3" style={{ stroke: 'url(#medCardGradient3)' }} />
             </svg>
             <div className="p-6 sm:p-7 flex flex-col justify-between space-y-4">
               <div className="space-y-3">

@@ -319,7 +319,9 @@ export default function CultureAndCodePage() {
               {/* CTAs */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <GalaxyButton
-                  href="/membership"
+                  href="https://peersunity.com/share?type=verify_and_enter"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   variant="white-gradient"
                   size="default"
                   className="font-semibold"
@@ -601,7 +603,7 @@ export default function CultureAndCodePage() {
                   role="article"
                 >
                   {/* SVG Animated Tracing Border */}
-                  <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <svg className="animated-border-svg" aria-hidden="true">
                     <defs>
                       <linearGradient id={`codeCardGrad${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#1D4ED8" />
@@ -609,11 +611,7 @@ export default function CultureAndCodePage() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <path
-                      className="animated-border-path"
-                      style={{ stroke: `url(#codeCardGrad${idx})` }}
-                      d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                    />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#codeCardGrad${idx})` }} />
                   </svg>
 
                   {/* Card Interior */}
@@ -1016,7 +1014,7 @@ export default function CultureAndCodePage() {
                     role="article"
                   >
                     {/* SVG Animated Tracing Border */}
-                    <svg className="animated-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <svg className="animated-border-svg" aria-hidden="true">
                       <defs>
                         <linearGradient id={`protectCardGrad${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
                           <stop offset="0%" stopColor="#1D4ED8" />
@@ -1024,11 +1022,7 @@ export default function CultureAndCodePage() {
                           <stop offset="100%" stopColor="#E11D48" />
                         </linearGradient>
                       </defs>
-                      <path
-                        className="animated-border-path"
-                        style={{ stroke: `url(#protectCardGrad${idx})` }}
-                        d="M 0.8 6 Q 0.8 0.8 6 0.8 L 94 0.8 Q 99.2 0.8 99.2 6 L 99.2 94 Q 99.2 99.2 94 99.2 L 6 99.2 Q 0.8 99.2 0.8 94 Z"
-                      />
+                      <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#protectCardGrad${idx})` }} />
                     </svg>
 
                     {/* Card Interior */}
@@ -1362,7 +1356,9 @@ export default function CultureAndCodePage() {
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <GalaxyButton
-                    href="/membership"
+                    href="https://peersunity.com/share?type=verify_and_enter"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     size="lg"
                     className="uppercase tracking-wider font-bold"
                   >
@@ -1378,6 +1374,17 @@ export default function CultureAndCodePage() {
                   >
                     Download Unity App
                   </GalaxyButton>
+                </div>
+
+                {/* Text link: Read: Who Is a Peer? */}
+                <div className="pt-2">
+                  <Link
+                    href="/who-is-a-peer"
+                    className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#1D4ED8] hover:text-[#E11D48] transition-colors underline underline-offset-4"
+                  >
+                    <span>Read: Who Is a Peer?</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </Link>
                 </div>
               </div>
 
@@ -1413,7 +1420,7 @@ export default function CultureAndCodePage() {
         subtitle=""
         description="PEERS GLOBAL is the World's First Community of Collaboration. Enter a trusted Circle and experience culture in action."
         primaryButtonText="BECOME A PEER"
-        primaryButtonHref="https://peersunity.com/share?type=membership"
+        primaryButtonHref="https://peersunity.com/share?type=verify_and_enter"
         secondaryButtonText="FIND YOUR CIRCLE"
         secondaryButtonHref="https://peersunity.com/share?type=explore_circles"
       />
