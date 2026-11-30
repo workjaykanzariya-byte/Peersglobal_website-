@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState, useEffect } from 'react'
 import { fetchGalleryPhotos, resolveImageUrl, type ApiGalleryPhoto } from '@/lib/api/web-content'
@@ -535,7 +535,7 @@ export function PathwayCardsSection() {
                       </linearGradient>
                     </defs>
                     <rect
-                      pathLength="1000" className="animated-btn-border-path"
+                      className="animated-btn-border-path"
                       stroke="url('#btnGradientStrokePathway')"
                       x="1"
                       y="1"

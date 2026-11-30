@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+﻿import type { Metadata } from 'next'
 import Link from 'next/link'
 import '@/app/sections.css'
 import { ClosingCtaSection } from '@/components/site/ClosingCtaSection'
@@ -762,7 +762,7 @@ export default function TheCitizensPage() {
                             <stop offset="100%" stopColor="#E11D48" />
                           </linearGradient>
                         </defs>
-                        <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#citizenCardGrad${idx})` }} />
+                        <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#citizenCardGrad${idx})` }} />
                       </svg>
 
                       {/* Card Content Interior */}
@@ -926,7 +926,7 @@ export default function TheCitizensPage() {
                           <stop offset="100%" stopColor="#E11D48" />
                         </linearGradient>
                       </defs>
-                      <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#standardCardGrad${idx})` }} />
+                      <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#standardCardGrad${idx})` }} />
                     </svg>
 
                     {/* Card Content Interior */}

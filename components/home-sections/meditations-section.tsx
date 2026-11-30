@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -114,7 +114,7 @@ export function MeditationsSection() {
                   <stop offset="100%" stopColor="#E11D48" />
                 </linearGradient>
               </defs>
-              <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#medCardGradient1)' }} />
+              <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#medCardGradient1)' }} />
             </svg>
             <div className="p-6 sm:p-7 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
@@ -143,7 +143,7 @@ export function MeditationsSection() {
                   <stop offset="100%" stopColor="#E11D48" />
                 </linearGradient>
               </defs>
-              <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path animated-border-path-2" style={{ stroke: 'url(#medCardGradient2)' }} />
+              <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path animated-border-path-2" style={{ stroke: 'url(#medCardGradient2)' }} />
             </svg>
             <div className="p-6 sm:p-7 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
@@ -172,7 +172,7 @@ export function MeditationsSection() {
                   <stop offset="100%" stopColor="#E11D48" />
                 </linearGradient>
               </defs>
-              <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path animated-border-path-3" style={{ stroke: 'url(#medCardGradient3)' }} />
+              <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path animated-border-path-3" style={{ stroke: 'url(#medCardGradient3)' }} />
             </svg>
             <div className="p-6 sm:p-7 flex flex-col justify-between space-y-4">
               <div className="space-y-3">

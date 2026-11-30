@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -557,7 +557,7 @@ export function AdvisoryBoardClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#dimBorderGrad${idx})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#dimBorderGrad${idx})` }} />
                   </svg>
                   <div className="flex flex-col justify-between p-7 sm:p-8 rounded-[calc(1.5rem-1.5px)] bg-white border border-slate-200/90 relative z-10 h-full">
                     <div className="space-y-4">
@@ -776,7 +776,7 @@ export function AdvisoryBoardClient() {
                 role="article"
               >
                 <svg className="animated-border-svg !rounded-3xl" aria-hidden="true">
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#cardGradientStroke)' }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: 'url(#cardGradientStroke)' }} />
                 </svg>
                 <div className="p-7 rounded-[calc(1.5rem-1.5px)] bg-white border border-slate-200/90 relative z-10 h-full flex flex-col justify-between space-y-4">
                   <span className="text-[11px] font-mono uppercase font-bold tracking-wider brand-gradient-text">

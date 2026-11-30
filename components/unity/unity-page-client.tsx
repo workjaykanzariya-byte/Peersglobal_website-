@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -463,7 +463,7 @@ export function UnityPageClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path"  />
+  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path"  />
 </svg>
 
                   <div className="p-6 sm:p-7 rounded-[calc(1.5rem-1.5px)] bg-white group-hover:bg-[#FAFBFD] transition-colors flex flex-col justify-between h-full min-h-[200px]">

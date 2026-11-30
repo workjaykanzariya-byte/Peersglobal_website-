@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+﻿import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
@@ -663,7 +663,7 @@ export default function TheCurrencyPage() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className={`animated-border-path ${borderAnimClass}`} style={{ stroke: `url(#whereCardGrad${idx})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className={`animated-border-path ${borderAnimClass}`} style={{ stroke: `url(#whereCardGrad${idx})` }} />
                   </svg>
                   <div className="p-6 flex flex-col justify-between h-full bg-[#F8FAFC]">
                     <div>
@@ -793,7 +793,7 @@ export default function TheCurrencyPage() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className={`animated-border-path ${borderAnimClass}`} style={{ stroke: `url(#unlockCardGrad${idx})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className={`animated-border-path ${borderAnimClass}`} style={{ stroke: `url(#unlockCardGrad${idx})` }} />
                   </svg>
                   <div className="p-7 flex flex-col items-center text-center justify-between h-full bg-white">
                     <div className="flex flex-col items-center">
@@ -1117,7 +1117,7 @@ export default function TheCurrencyPage() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" />
               </svg>
               <div className="p-7 sm:p-8 flex flex-col justify-between h-full bg-white">
                 <div>
@@ -1144,7 +1144,7 @@ export default function TheCurrencyPage() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path animated-border-path-2" />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path animated-border-path-2" />
               </svg>
               <div className="p-7 sm:p-8 flex flex-col justify-between h-full bg-white">
                 <div>
@@ -1188,7 +1188,7 @@ export default function TheCurrencyPage() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path animated-border-path-3" />
+                <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path animated-border-path-3" />
               </svg>
               <div className="p-7 sm:p-8 flex flex-col justify-between h-full bg-white">
                 <div>

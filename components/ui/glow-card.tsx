@@ -69,9 +69,11 @@ export const GlowCard = React.forwardRef<HTMLDivElement, GlowCardProps>(
         }
 
         if (p > 0) {
-          card.style.setProperty('--card-p', '1000')
-          card.style.setProperty('--card-dash', '280')
-          card.style.setProperty('--card-gap', '720')
+          const dash = Math.round(p * 0.25)
+          const gap = p - dash
+          card.style.setProperty('--card-p', `${p}px`)
+          card.style.setProperty('--card-dash', `${dash}px`)
+          card.style.setProperty('--card-gap', `${gap}px`)
         }
       }
 
@@ -79,8 +81,12 @@ export const GlowCard = React.forwardRef<HTMLDivElement, GlowCardProps>(
       const ro = new ResizeObserver(measureAndSync)
       ro.observe(card)
 
+      const handleMouseEnter = () => measureAndSync()
+      card.addEventListener('mouseenter', handleMouseEnter)
+
       return () => {
         ro.disconnect()
+        card.removeEventListener('mouseenter', handleMouseEnter)
       }
     }, [borderRadius, cardEl])
 
@@ -115,7 +121,6 @@ export const GlowCard = React.forwardRef<HTMLDivElement, GlowCardProps>(
             height="100%"
             rx={rx}
             ry={rx}
-            pathLength="1000"
             className="animated-border-path"
             style={{
               stroke: `url(#${gradientId})`,

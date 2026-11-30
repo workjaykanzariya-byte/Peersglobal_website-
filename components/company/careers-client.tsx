@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -400,7 +400,7 @@ export function CareersClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#valueGrad-${idx})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`} style={{ stroke: `url(#valueGrad-${idx})` }} />
                   </svg>
 
                   <div className="relative z-10 p-5 sm:p-6 bg-[#FAFBFD] border border-slate-200/80 rounded-3xl h-full flex flex-col justify-between overflow-hidden shadow-2xs">
@@ -478,7 +478,7 @@ export function CareersClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#careerIdeaGrad-${idx})` }} />
+                  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#careerIdeaGrad-${idx})` }} />
                 </svg>
 
                 <div className="p-7 flex flex-col justify-between space-y-4">

@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -327,7 +327,7 @@ export function CircleMagazinesClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#${gradId})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#${gradId})` }} />
                   </svg>
                   <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white space-y-3 h-full flex flex-col justify-start">
                     <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform">
@@ -389,7 +389,7 @@ export function CircleMagazinesClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path" style={{ stroke: `url(#${gradId})` }} />
+                    <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path" style={{ stroke: `url(#${gradId})` }} />
                   </svg>
                   <div className="p-6 rounded-[calc(1rem-1.5px)] bg-white h-full flex flex-col justify-between space-y-4">
                     <div className="space-y-3">

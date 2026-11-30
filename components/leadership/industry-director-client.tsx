@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -582,7 +582,7 @@ export function IndustryDirectorClient() {
                       height="calc(100% - 2px)"
                       rx="24"
                       ry="24"
-                      pathLength="1000" className="animated-border-path"
+                      className="animated-border-path"
                     />
                   </svg>
                   <div className="flex flex-col justify-between p-7 sm:p-8 !rounded-[22px] bg-white border border-slate-200/90 shadow-2xs h-full">
@@ -775,7 +775,7 @@ export function IndustryDirectorClient() {
                       height="calc(100% - 2px)"
                       rx="24"
                       ry="24"
-                      pathLength="1000" className="animated-border-path"
+                      className="animated-border-path"
                     />
                   </svg>
                   <div className="flex flex-col justify-between p-7 sm:p-8 !rounded-[22px] bg-white border border-slate-200/90 shadow-2xs h-full">

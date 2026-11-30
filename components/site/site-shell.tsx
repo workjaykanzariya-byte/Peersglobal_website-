@@ -6,6 +6,7 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { FloatingWhatsApp } from '@/components/site/FloatingWhatsApp'
 import { GlobalAppLinkInterceptor } from '@/components/site/global-app-link-interceptor'
+import { AnimatedBorderSync } from '@/components/site/animated-border-sync'
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -15,6 +16,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return (
       <main id="main" className="min-h-screen bg-slate-50 text-slate-900">
         <GlobalAppLinkInterceptor />
+        <AnimatedBorderSync />
         {children}
       </main>
     )
@@ -23,6 +25,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <GlobalAppLinkInterceptor />
+      <AnimatedBorderSync />
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />

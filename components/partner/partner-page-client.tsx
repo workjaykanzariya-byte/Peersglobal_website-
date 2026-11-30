@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -469,7 +469,7 @@ export function PartnerPageClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
 </svg>
 
                   <div className="p-7 rounded-2xl bg-white flex flex-col justify-between space-y-4">
@@ -549,7 +549,7 @@ export function PartnerPageClient() {
                         <stop offset="100%" stopColor="#E11D48" />
                       </linearGradient>
                     </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
 </svg>
 
                   <div className="p-7 rounded-2xl bg-white flex flex-col justify-between space-y-4">
@@ -700,7 +700,7 @@ export function PartnerPageClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" className={`animated-border-path ${idx % 3 === 1 ? 'animated-border-path-2' : idx % 3 === 2 ? 'animated-border-path-3' : ''}`}  />
 </svg>
 
                 <div className="p-7 rounded-2xl bg-white flex flex-col justify-between space-y-5">
@@ -868,7 +868,7 @@ export function PartnerPageClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className="animated-border-path" style={{ stroke: 'url(#diffGrad-1)' }} />
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" className="animated-border-path" style={{ stroke: 'url(#diffGrad-1)' }} />
 </svg>
 
               <div className="p-8 rounded-2xl bg-white space-y-4 relative overflow-hidden">
@@ -903,7 +903,7 @@ export function PartnerPageClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className="animated-border-path animated-border-path-2" style={{ stroke: 'url(#diffGrad-2)' }} />
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" className="animated-border-path animated-border-path-2" style={{ stroke: 'url(#diffGrad-2)' }} />
 </svg>
 
               <div className="p-8 rounded-2xl bg-white space-y-4 relative overflow-hidden">
@@ -938,7 +938,7 @@ export function PartnerPageClient() {
                     <stop offset="100%" stopColor="#E11D48" />
                   </linearGradient>
                 </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className="animated-border-path animated-border-path-3" style={{ stroke: 'url(#diffGrad-3)' }} />
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" className="animated-border-path animated-border-path-3" style={{ stroke: 'url(#diffGrad-3)' }} />
 </svg>
 
               <div className="p-8 rounded-2xl bg-white space-y-4 relative overflow-hidden">

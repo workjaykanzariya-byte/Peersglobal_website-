@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -825,7 +825,7 @@ export function ContactPageClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" pathLength="1000" className={`animated-border-path ${idx % 2 === 1 ? 'animated-border-path-2' : ''}`}  />
+  <rect x="0" y="0" width="100%" height="100%" rx="15" ry="15" className={`animated-border-path ${idx % 2 === 1 ? 'animated-border-path-2' : ''}`}  />
 </svg>
 
                 <div className="relative z-10 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 h-full flex flex-col justify-between overflow-hidden">

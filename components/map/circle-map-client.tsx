@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState, useMemo } from 'react'
 import Link from 'next/link'
@@ -429,7 +429,7 @@ export function CircleMapClient() {
                       <stop offset="100%" stopColor="#E11D48" />
                     </linearGradient>
                   </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" pathLength="1000" className="animated-border-path"  />
+  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path"  />
 </svg>
 
                 <div className="p-5 sm:p-6 rounded-[calc(1.5rem-1.5px)] bg-[#FAFBFD] group-hover:bg-white transition-colors flex flex-col justify-between h-full min-h-[160px]">
