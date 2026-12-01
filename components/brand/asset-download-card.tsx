@@ -22,6 +22,26 @@ export function AssetDownloadCard({ asset, className }: AssetDownloadCardProps) 
     }, 2500)
   }
 
+  const downloadButton = (
+    <GalaxyButton
+      href={asset.downloadUrl}
+      download
+      onClick={handleDownload}
+      variant="gradient-white"
+      size="sm"
+      icon={
+        downloading ? (
+          <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+        ) : (
+          <Download className="w-3.5 h-3.5" strokeWidth={2.5} />
+        )
+      }
+      className="shrink-0 text-xs font-bold"
+    >
+      {downloading ? 'Downloaded' : 'Download'}
+    </GalaxyButton>
+  )
+
   return (
     <div
       className={cn(
@@ -67,41 +87,34 @@ export function AssetDownloadCard({ asset, className }: AssetDownloadCardProps) 
       </div>
 
       {/* Info & Download Action */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
-        <div className="space-y-1.5">
+      {asset.category === 'founder' ? (
+        <div className="px-4 sm:px-5 py-4 flex flex-col items-center text-center gap-3">
           <h4 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors font-poppins">
-            {asset.title}
+            {asset.founderName || asset.title}
           </h4>
-          <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">{asset.description}</p>
+          {downloadButton}
         </div>
-
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
-          <div className="text-[11px] text-slate-500 font-mono space-y-0.5">
-            <div>
-              <span className="font-semibold text-slate-700">{asset.format}</span> • {asset.fileSize}
-            </div>
-            {asset.dimensions && <div className="text-slate-400">{asset.dimensions}</div>}
+      ) : (
+        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+          <div className="space-y-1.5">
+            <h4 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors font-poppins">
+              {asset.title}
+            </h4>
+            <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">{asset.description}</p>
           </div>
 
-          <GalaxyButton
-            href={asset.downloadUrl}
-            download
-            onClick={handleDownload}
-            variant="gradient-white"
-            size="sm"
-            icon={
-              downloading ? (
-                <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
-              ) : (
-                <Download className="w-3.5 h-3.5" strokeWidth={2.5} />
-              )
-            }
-            className="shrink-0 text-xs font-bold"
-          >
-            {downloading ? 'Downloaded' : 'Download'}
-          </GalaxyButton>
+          <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
+            <div className="text-[11px] text-slate-500 font-mono space-y-0.5">
+              <div>
+                <span className="font-semibold text-slate-700">{asset.format}</span> • {asset.fileSize}
+              </div>
+              {asset.dimensions && <div className="text-slate-400">{asset.dimensions}</div>}
+            </div>
+
+            {downloadButton}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

@@ -46,9 +46,6 @@ export default function BrandFoundersPage() {
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">
               Dr. Pravin Parmar
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              High-resolution studio, keynote, and leadership portraits ready for print and digital media.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -69,9 +66,6 @@ export default function BrandFoundersPage() {
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">
               Mr. Vishal Parmar
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Official studio and event portraits ready for press articles, speaker cards, and media features.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
