@@ -2,6 +2,11 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 145px;
+}
+
 /* =============================================================
    PRIMARY FONT DEFINITIONS: Google Sans Flex (Geometric Sans)
    Matches the official Peers Global "What is Peers Global" style
@@ -1758,7 +1763,7 @@ svg.lucide.stroke-white {
   color: #ffffff !important;
 }
 
-/* Ensure cards, badges and light containers inside dark/hero sections retain vibrant brand/icon color */
+/* Ensure cards, badges and light containers retain vibrant brand/icon color */
 .bg-white svg.lucide,
 [class*="bg-white"] svg.lucide,
 [class*="from-[#f8f9fe]"] svg.lucide,
@@ -1770,13 +1775,98 @@ svg.lucide.stroke-white {
   color: #1D4ED8 !important;
 }
 
-/* Ensure buttons or elements inside those white cards that explicitly need white icons still work */
-.bg-white button[class*="bg-"] svg.lucide,
+/* Ensure explicit colored icons inside cards & light controls retain their designated palette */
+[class*="text-emerald-"] > svg.lucide,
+svg.lucide[class*="text-emerald-"],
+svg.lucide.text-emerald-600 {
+  stroke: #059669 !important;
+  color: #059669 !important;
+}
+
+[class*="text-rose-"] > svg.lucide,
+svg.lucide[class*="text-rose-"],
+svg.lucide.text-rose-600 {
+  stroke: #e11d48 !important;
+  color: #e11d48 !important;
+}
+
+[class*="text-slate-400"] > svg.lucide,
+svg.lucide.text-slate-400 {
+  stroke: #94a3b8 !important;
+  color: #94a3b8 !important;
+}
+
+[class*="text-slate-500"] > svg.lucide,
+svg.lucide.text-slate-500 {
+  stroke: #64748b !important;
+  color: #64748b !important;
+}
+
+[class*="text-slate-600"] > svg.lucide,
+svg.lucide.text-slate-600 {
+  stroke: #475569 !important;
+  color: #475569 !important;
+}
+
+[class*="text-slate-700"] > svg.lucide,
+svg.lucide.text-slate-700 {
+  stroke: #334155 !important;
+  color: #334155 !important;
+}
+
+[class*="text-blue-600"] > svg.lucide,
+svg.lucide.text-blue-600 {
+  stroke: #2563eb !important;
+  color: #2563eb !important;
+}
+
+[class*="text-blue-700"] > svg.lucide,
+svg.lucide.text-blue-700 {
+  stroke: #1d4ed8 !important;
+  color: #1d4ed8 !important;
+}
+
+/* Exempt buttons/links that genuinely have dark/solid backgrounds or explicit white text */
 .bg-white .galaxy-btn svg.lucide,
-[class*="bg-white"] button[class*="bg-"] svg.lucide,
 [class*="bg-white"] .galaxy-btn svg.lucide,
+.bg-white button[class*="bg-gradient-"] svg.lucide,
+.bg-white a[class*="bg-gradient-"] svg.lucide,
+.bg-white button.bg-slate-900 svg.lucide,
+.bg-white a.bg-slate-900 svg.lucide,
+.bg-white button.bg-slate-800 svg.lucide,
+.bg-white a.bg-slate-800 svg.lucide,
+.bg-white button.bg-blue-600 svg.lucide,
+.bg-white a.bg-blue-600 svg.lucide,
+.bg-white button.bg-blue-700 svg.lucide,
+.bg-white a.bg-blue-700 svg.lucide,
+.bg-white button.bg-emerald-600 svg.lucide,
+.bg-white a.bg-emerald-600 svg.lucide,
+.bg-white button.bg-rose-600 svg.lucide,
+.bg-white a.bg-rose-600 svg.lucide,
+button[class*="bg-gradient-"] svg.lucide,
+a[class*="bg-gradient-"] svg.lucide,
+button.bg-slate-900 svg.lucide,
+a.bg-slate-900 svg.lucide,
+button.bg-slate-800 svg.lucide,
+a.bg-slate-800 svg.lucide,
+button.bg-blue-600 svg.lucide,
+a.bg-blue-600 svg.lucide,
+button.bg-blue-700 svg.lucide,
+a.bg-blue-700 svg.lucide,
+button.bg-emerald-600 svg.lucide,
+a.bg-emerald-600 svg.lucide,
+button.bg-rose-600 svg.lucide,
+a.bg-rose-600 svg.lucide,
+button.text-white svg.lucide,
+a.text-white svg.lucide,
 .bg-white svg.lucide.text-white,
-[class*="bg-white"] svg.lucide.text-white {
+[class*="bg-white"] svg.lucide.text-white,
+[class*="bg-white"] [class*="text-white"] svg.lucide,
+[class*="text-white"] svg.lucide,
+[class*="text-white"] > svg.lucide,
+svg.lucide.text-white,
+svg.text-white,
+svg.stroke-white {
   stroke: #ffffff !important;
   color: #ffffff !important;
 }

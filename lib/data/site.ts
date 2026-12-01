@@ -216,6 +216,7 @@ export const HEADER_NAV: NavItem[] = [
       { label: 'Our Initiatives', href: '/initiatives', desc: 'VyapaarJagat, Fempreneur & Greenpreneur', phase: 2 },
       { label: 'Foundation & Social Impact', href: '/foundation-social-impact', desc: 'Section 8 foundation & evidenced SDGs', phase: 2 },
       { label: 'Newsroom', href: '/newsroom', desc: 'Press releases, coverage & media kit', phase: 2 },
+      { label: 'Brand Hub & Toolkit', href: '/brand', desc: 'Official brand guidelines, logos & assets', phase: 1 },
       { label: 'Partner With Us', href: '/partner', desc: 'Institutional partnerships and alliances', phase: 2 },
       { label: 'Investors', href: '/investors', desc: 'Pre-Series A institutional overview', phase: 2 },
     ],
