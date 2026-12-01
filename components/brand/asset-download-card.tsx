@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { Download, Check, FileText, Image as ImageIcon } from 'lucide-react'
 import { BrandAsset } from '@/lib/data/brand-hub'
 import { cn } from '@/lib/utils'
+import { GalaxyButton } from '@/components/ui/galaxy-button'
 
 interface AssetDownloadCardProps {
   asset: BrandAsset
@@ -31,15 +32,21 @@ export function AssetDownloadCard({ asset, className }: AssetDownloadCardProps) 
       {/* Top Preview Canvas (No PNG overlay tag) */}
       <div
         className={cn(
-          'h-48 w-full relative flex items-center justify-center p-6 border-b border-slate-100 overflow-hidden',
+          'w-full relative flex items-center justify-center border-b border-slate-100 overflow-hidden',
+          asset.category === 'founder' ? 'h-64 p-3 bg-slate-50/70' : 'h-48 p-6',
           asset.bgPreview === 'dark' && 'bg-slate-900',
-          asset.bgPreview === 'white' && 'bg-white',
+          asset.bgPreview === 'white' && asset.category !== 'founder' && 'bg-white',
           asset.bgPreview === 'grid' &&
             'bg-[linear-gradient(45deg,#f1f5f9_25%,transparent_25%),linear-gradient(-45deg,#f1f5f9_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#f1f5f9_75%),linear-gradient(-45deg,transparent_75%,#f1f5f9_75%)] bg-[size:16px_16px] bg-[position:0_0,0_8px,8px_-8px,-8px_0]'
         )}
       >
         {asset.previewUrl ? (
-          <div className="relative w-full h-full max-h-32 transition-transform duration-300 group-hover:scale-105">
+          <div
+            className={cn(
+              'relative w-full h-full transition-transform duration-300 group-hover:scale-105',
+              asset.category === 'founder' ? 'max-h-56' : 'max-h-32'
+            )}
+          >
             <Image
               src={asset.previewUrl}
               alt={asset.title}
@@ -76,29 +83,23 @@ export function AssetDownloadCard({ asset, className }: AssetDownloadCardProps) 
             {asset.dimensions && <div className="text-slate-400">{asset.dimensions}</div>}
           </div>
 
-          <a
+          <GalaxyButton
             href={asset.downloadUrl}
             download
             onClick={handleDownload}
-            className={cn(
-              'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-all cursor-pointer',
-              downloading
-                ? 'bg-emerald-600 text-white'
-                : 'bg-slate-900 hover:bg-blue-600 text-white hover:shadow-sm active:scale-95'
-            )}
+            variant="gradient-white"
+            size="sm"
+            icon={
+              downloading ? (
+                <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+              ) : (
+                <Download className="w-3.5 h-3.5" strokeWidth={2.5} />
+              )
+            }
+            className="shrink-0 text-xs font-bold"
           >
-            {downloading ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-white shrink-0" strokeWidth={2.5} />
-                <span className="text-white">Downloaded</span>
-              </>
-            ) : (
-              <>
-                <Download className="w-3.5 h-3.5 text-white shrink-0" strokeWidth={2.5} />
-                <span className="text-white">Download</span>
-              </>
-            )}
-          </a>
+            {downloading ? 'Downloaded' : 'Download'}
+          </GalaxyButton>
         </div>
       </div>
     </div>

@@ -17,6 +17,7 @@ import {
   ExternalLink,
 } from 'lucide-react'
 import { BrandTableOfContents } from '@/components/brand/brand-table-of-contents'
+import { GalaxyButton } from '@/components/ui/galaxy-button'
 
 const TOC_ITEMS = [
   { id: 'overview', title: 'Overview', level: 2 as const },
@@ -318,14 +319,16 @@ export default function BrandHubPage() {
               </div>
 
               <div className="shrink-0 flex flex-col sm:flex-row items-center gap-3">
-                <a
+                <GalaxyButton
                   href="/brand/Peers_Global_Brand_Guidelines_v1.1.pdf"
                   download
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-700 via-indigo-600 to-red-600 hover:from-blue-800 hover:to-red-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+                  variant="gradient-white"
+                  size="md"
+                  icon={<Download className="w-4 h-4" strokeWidth={2.5} />}
+                  className="shrink-0 text-xs sm:text-sm font-bold"
                 >
-                  <Download className="w-4 h-4 text-white shrink-0" strokeWidth={2.5} />
-                  <span className="text-white">Download PDF (7.0 MB)</span>
-                </a>
+                  Download PDF (7.0 MB)
+                </GalaxyButton>
 
                 <Link
                   href="/brand/assets"

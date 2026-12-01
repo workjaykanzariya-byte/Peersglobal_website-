@@ -28,14 +28,15 @@ export interface BrandColor {
 export interface BrandAsset {
   id: string
   title: string
-  category: 'logo' | 'guideline' | 'font' | 'swatch'
-  format: 'PNG' | 'SVG' | 'PDF' | 'ZIP' | 'JSON'
+  category: 'logo' | 'guideline' | 'font' | 'swatch' | 'founder'
+  format: 'PNG' | 'JPG' | 'WEBP' | 'SVG' | 'PDF' | 'ZIP' | 'JSON'
   dimensions?: string
   fileSize: string
   downloadUrl: string
   previewUrl?: string
   description: string
   bgPreview?: 'white' | 'dark' | 'grid'
+  founderName?: string
 }
 
 export interface DoDontItem {
@@ -123,6 +124,11 @@ export const BRAND_NAV: BrandNavSection[] = [
         href: '/brand/assets',
         badge: 'Downloads',
         description: 'Direct downloads for high-res logos, vectors, and Brand Kit PDF',
+      },
+      {
+        title: 'Founder Images',
+        href: '/brand/founders',
+        description: 'Official press & media portraits of Peers Global Founders',
       },
     ],
   },
@@ -487,6 +493,77 @@ export const BRAND_ASSETS: BrandAsset[] = [
     downloadUrl: '/brand/logos/peers-global-collaboration-lockup.png',
     previewUrl: '/brand/logos/peers-global-collaboration-lockup.png',
     description: 'Specialized lockup featuring prominent Community of Collaboration messaging.',
+    bgPreview: 'white',
+  },
+]
+
+/* ========================================================================= */
+/* 5B. DOWNLOADABLE FOUNDER PORTRAITS                                        */
+/* ========================================================================= */
+export const FOUNDER_ASSETS: BrandAsset[] = [
+  {
+    id: 'pravin-parmar-executive',
+    founderName: 'Dr. Pravin Parmar',
+    title: 'Dr. Pravin Parmar — Executive Portrait',
+    category: 'founder',
+    format: 'JPG',
+    dimensions: '1024 × 1018 px',
+    fileSize: '217 KB',
+    downloadUrl: '/brand/founders/dr-pravin-parmar-executive.jpg',
+    previewUrl: '/brand/founders/dr-pravin-parmar-executive.jpg',
+    description: 'Formal desk portrait in grey three-piece suit and red tie for press profiles and editorial features.',
+    bgPreview: 'white',
+  },
+  {
+    id: 'pravin-parmar-event',
+    founderName: 'Dr. Pravin Parmar',
+    title: 'Dr. Pravin Parmar — Summit & Keynote Portrait',
+    category: 'founder',
+    format: 'JPG',
+    dimensions: '681 × 1024 px',
+    fileSize: '128 KB',
+    downloadUrl: '/brand/founders/dr-pravin-parmar-event.jpg',
+    previewUrl: '/brand/founders/dr-pravin-parmar-event.jpg',
+    description: 'Vertical event portrait in checked suit for speaker announcements, summit creatives, and flyers.',
+    bgPreview: 'white',
+  },
+  {
+    id: 'pravin-parmar-casual',
+    founderName: 'Dr. Pravin Parmar',
+    title: 'Dr. Pravin Parmar — Leadership Candid Portrait',
+    category: 'founder',
+    format: 'JPG',
+    dimensions: '683 × 1024 px',
+    fileSize: '133 KB',
+    downloadUrl: '/brand/founders/dr-pravin-parmar-casual.jpg',
+    previewUrl: '/brand/founders/dr-pravin-parmar-casual.jpg',
+    description: 'Smart-casual portrait in navy waistcoat for community features, podcasts, and social spotlights.',
+    bgPreview: 'white',
+  },
+  {
+    id: 'vishal-parmar-executive',
+    founderName: 'Mr. Vishal Parmar',
+    title: 'Mr. Vishal Parmar — Executive Portrait',
+    category: 'founder',
+    format: 'JPG',
+    dimensions: '940 × 936 px',
+    fileSize: '73 KB',
+    downloadUrl: '/brand/founders/mr-vishal-parmar-executive.jpg',
+    previewUrl: '/brand/founders/mr-vishal-parmar-executive.jpg',
+    description: 'Official studio portrait in navy blazer for leadership profiles, press releases, and digital features.',
+    bgPreview: 'white',
+  },
+  {
+    id: 'vishal-parmar-event',
+    founderName: 'Mr. Vishal Parmar',
+    title: 'Mr. Vishal Parmar — Summit & Event Portrait',
+    category: 'founder',
+    format: 'JPG',
+    dimensions: '853 × 841 px',
+    fileSize: '74 KB',
+    downloadUrl: '/brand/founders/mr-vishal-parmar-event.jpg',
+    previewUrl: '/brand/founders/mr-vishal-parmar-event.jpg',
+    description: 'Formal event portrait in checked suit for summit creatives, speaker cards, and media coverage.',
     bgPreview: 'white',
   },
 ]
