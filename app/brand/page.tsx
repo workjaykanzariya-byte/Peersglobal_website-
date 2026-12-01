@@ -37,7 +37,7 @@ export default function BrandHubPage() {
         {/* ========================================================================= */}
         <section id="overview" className="space-y-6 scroll-mt-36">
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text">
-            OFFICIAL BRAND GUIDELINES • VERSION 1.1
+            OFFICIAL BRAND GUIDELINES
           </p>
 
           <div className="space-y-3">
