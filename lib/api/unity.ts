@@ -88,7 +88,7 @@ export async function fetchEvents(status: 'all' | 'upcoming' | 'live' | 'today' 
             formatted_start_at: e.formatted_start_at || 'Upcoming',
             status: e.status || 'scheduled',
             registered_count: e.registered_count || 1,
-            image_url: e.image_url || '/images/executive-director-conclave.jpg',
+            image_url: e.image_url || '/images/executive-director-hero.jpg',
             location: e.location || 'Ahmedabad, Gujarat',
             meeting_link: e.meeting_link || null,
             circle: e.circle || {
@@ -166,7 +166,7 @@ export async function fetchEvents(status: 'all' | 'upcoming' | 'live' | 'today' 
           formatted_start_at: '12 Oct 2026 09:00 AM',
           status: 'upcoming',
           registered_count: 412,
-          image_url: '/images/conclave.png',
+          image_url: '/images/impact_annual_conclave.jpg',
           location: 'Courtyard by Marriott, Satellite, Ahmedabad',
           meeting_link: null,
           circle: {
@@ -189,7 +189,7 @@ export async function fetchEvents(status: 'all' | 'upcoming' | 'live' | 'today' 
           formatted_start_at: '24 Oct 2026 10:00 AM',
           status: 'upcoming',
           registered_count: 248,
-          image_url: '/images/executive-director-conclave.jpg',
+          image_url: '/images/executive-director-hero.jpg',
           location: 'Grand Hyatt, Ahmedabad & Live on Unity',
           meeting_link: null,
           circle: {

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/who-we-are-mountain.jpg',
+        url: '/images/climbers-clean.jpg',
         width: 1200,
         height: 630,
         alt: 'Our Story - Peers Global',

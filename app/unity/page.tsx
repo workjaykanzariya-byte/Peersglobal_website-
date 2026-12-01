@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/unity-hero-phones.jpg',
+        url: '/images/mission_unity_app.jpg',
         width: 1200,
         height: 630,
         alt: 'Peers Global Unity Mobile Application Interface Mockup',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Unity | A Global Community of Entrepreneurs in Your Pocket | Peers Global',
     description:
       'No advertising. No strangers. No algorithm deciding what you see. Unity is where the PEERS GLOBAL community continues between meetings.',
-    images: ['/images/unity-hero-phones.jpg'],
+    images: ['/images/mission_unity_app.jpg'],
   },
 }
 

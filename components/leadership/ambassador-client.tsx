@@ -223,7 +223,7 @@ export function AmbassadorClient() {
             <video
               key={heroMedia.mediaUrl}
               src={heroMedia.mediaUrl || '/videos/journey-bg.mp4'}
-              poster="/images/leadership-ambassador.jpg"
+              poster="/images/leadership-ambassadors-community.jpg"
               autoPlay
               loop
               muted

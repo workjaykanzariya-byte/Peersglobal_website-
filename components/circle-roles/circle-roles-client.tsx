@@ -99,7 +99,7 @@ export function CircleRolesClient() {
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-slate-200 shadow-2xl bg-slate-100">
                 <Image
-                  src="/images/executive-director-conclave.jpg"
+                  src="/images/executive-director-hero.jpg"
                   alt="Presenter addressing a room of business leaders"
                   fill
                   sizes="(max-width: 1024px) 100vw, 500px"
@@ -199,7 +199,7 @@ export function CircleRolesClient() {
             <div className="p-8 rounded-3xl bg-[#FBFCFE] border border-slate-200/90 shadow-sm flex flex-col sm:flex-row gap-6 items-start">
               <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
                 <Image
-                  src="/images/circle-director-hero.jpg"
+                  src="/images/leadership-circle-director-group.jpg"
                   alt="Circle Director"
                   fill
                   sizes="128px"

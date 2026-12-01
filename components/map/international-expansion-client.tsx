@@ -37,7 +37,7 @@ const INTERNATIONAL_HUBS = [
     circlesCount: 1,
     peersCount: 50,
     focus: 'ASEAN Headquarters, FinTech & Cross-Border Capital',
-    image: '/images/culture-hero-desk.jpg',
+    image: '/images/language-hero-desk.jpg',
   },
   {
     country: 'United Kingdom',

@@ -646,7 +646,7 @@
 //                 {/* Right Half: Mountain Landscape */}
 //                 <div className="sm:col-span-6 relative h-56 sm:h-auto min-h-[220px]">
 //                   <Image
-//                     src="/images/who-we-are-mountain.jpg"
+//                     src="/images/climbers-clean.jpg"
 //                     alt="Mountain peaks at dawn"
 //                     fill
 //                     className="object-cover object-center"

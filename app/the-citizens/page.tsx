@@ -150,7 +150,7 @@ export default function TheCitizensPage() {
         <div className="absolute inset-0 size-full overflow-hidden pointer-events-none">
           <video
             src="/videos/homepage-hero-bg.mp4"
-            poster="/images/circles-hero-new.jpg"
+            poster="/images/hero_global_conclave.jpg"
             autoPlay
             loop
             muted

@@ -476,7 +476,7 @@ export function WhoWeAreSection() {
       tag: 'LSR Model',
       icon: Layers,
       bgColor: 'bg-blue-50 text-[#1D4ED8] border-blue-100',
-      image: '/images/who-we-are-mountain.jpg',
+      image: '/images/climbers-clean.jpg',
       link: '/the-idea',
     },
     {
@@ -4854,7 +4854,7 @@ export function EventsSection() {
                 className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden shadow-lg group bg-slate-100 cursor-pointer"
               >
                 <Image
-                  src={priority.image_url || '/images/conclave.png'}
+                  src={priority.image_url || '/images/impact_annual_conclave.jpg'}
                   alt={`Delegates at ${priority.title}`}
                   fill
                   sizes="(min-width: 1024px) 55vw, 100vw"
@@ -5085,7 +5085,7 @@ export function EventsSection() {
             {/* Poster Header */}
             <div className="relative aspect-[16/9] w-full bg-slate-900 overflow-hidden">
               <Image
-                src={detailModalEvent.image_url || '/images/conclave.png'}
+                src={detailModalEvent.image_url || '/images/impact_annual_conclave.jpg'}
                 alt={detailModalEvent.title}
                 fill
                 className="object-cover"

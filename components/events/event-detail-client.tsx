@@ -524,7 +524,7 @@ export function EventDetailClient({ event }: EventDetailClientProps) {
                 </div>
 
                 <Link
-                  href="/unity/directory"
+                  href="/peers"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0062D2] hover:text-[#0052CC] transition-colors"
                 >
                   <span>View All Attendees</span>
@@ -717,7 +717,7 @@ export function EventDetailClient({ event }: EventDetailClientProps) {
 
               <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-900 border border-white/10 flex items-center justify-center cursor-pointer" onClick={() => setVideoModalOpen(true)}>
                 <Image
-                  src="/images/executive-director-conclave.jpg"
+                  src="/images/executive-director-hero.jpg"
                   alt="Highlights"
                   fill
                   className="object-cover opacity-60 group-hover:scale-105 transition-transform duration-500"
@@ -752,7 +752,7 @@ export function EventDetailClient({ event }: EventDetailClientProps) {
           </div>
 
           <Link
-            href="/unity/directory"
+            href="/download"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#0062D2] hover:bg-[#0052CC] text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all active:scale-98 shrink-0"
           >
             <span>Download Unity App</span>

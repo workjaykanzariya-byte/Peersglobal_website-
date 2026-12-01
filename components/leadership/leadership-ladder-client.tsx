@@ -215,7 +215,7 @@ export function LeadershipLadderClient() {
         <div className="absolute inset-0 size-full overflow-hidden pointer-events-none">
           <video
             src="/videos/homepage-hero-bg.mp4"
-            poster="/images/leadership-mountain-hero.jpg"
+            poster="/images/leadership-climbers-hero.jpg"
             autoPlay
             loop
             muted

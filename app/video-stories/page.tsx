@@ -27,7 +27,7 @@ export default function VideoStoriesPage() {
         title="Every Circle story, told by the promoter who lived it"
         lede="Founders, chairs, and next-gen promoters, on camera — the same outcomes you can read in Stories & Insights, unscripted."
         videoSrc="/videos/stories-hero-bg.mp4"
-        poster="/images/story-hero.jpg"
+        poster="/images/peer-stories-hero.jpg"
       />
 
       <section className="section shell flex flex-col gap-8">

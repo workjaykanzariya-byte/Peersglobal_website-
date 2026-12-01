@@ -18,7 +18,7 @@ const DEMO_ITEMS: VideoItem[] = [
   {
     id: '1',
     title: 'From Solo Founder to 40-Crore Revenue — A Circle Story',
-    thumbnail: '/images/story-hero.jpg',
+    thumbnail: '/images/peer-stories-hero.jpg',
     source: { kind: 'file', src: '/videos/journey-bg.mp4' },
     duration: '4:12',
     category: 'Circle Story',
@@ -66,7 +66,7 @@ export default function VideoPreviewPage() {
         title="The video-first component system"
         lede="VideoHero, VideoCard, VideoModal, VideoGrid and CategoryTabs — the pieces every video hub (Video Stories, Media Library, Podcasts, Circle Highlights) will be built from."
         videoSrc="/videos/hero-bg.mp4"
-        poster="/images/story-hero.jpg"
+        poster="/images/peer-stories-hero.jpg"
       >
         <Cta href="#grid" variant="gold" size="md">See the grid + player</Cta>
       </HubVideoHero>

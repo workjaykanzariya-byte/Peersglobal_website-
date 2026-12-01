@@ -51,7 +51,7 @@ const EIGHT_EVENT_TYPES = [
       'Explore collaborative ventures',
       'Recognise contribution',
     ],
-    image: '/images/circle-roundtable-topdown.jpg',
+    image: '/images/who-we-are-boardroom.jpg',
     color: 'border-blue-200 bg-blue-50/70 text-[#0062D2]',
   },
   {
@@ -93,7 +93,7 @@ const EIGHT_EVENT_TYPES = [
       'Ecosystem scaling & stewardship',
       'Personal renewal & leadership clarity',
     ],
-    image: '/images/who-we-are-mountain.jpg',
+    image: '/images/climbers-clean.jpg',
     color: 'border-amber-200 bg-amber-50/70 text-amber-700',
   },
   {
@@ -149,7 +149,7 @@ const EIGHT_EVENT_TYPES = [
       'Keynote industry panels & breakouts',
       'Regional ecosystem expansion',
     ],
-    image: '/images/executive-director-conclave.jpg',
+    image: '/images/executive-director-hero.jpg',
     color: 'border-blue-200 bg-blue-50/70 text-[#0062D2]',
   },
 ]

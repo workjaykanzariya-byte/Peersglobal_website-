@@ -48,7 +48,7 @@ export function GiveFirstClient() {
             muted
             playsInline
             preload="metadata"
-            poster="/images/hero-video-poster.jpg"
+            poster="/images/hero_global_conclave.jpg"
             className="h-full w-full object-cover object-center opacity-40 scale-105 transition-transform duration-1000"
           >
             <source src="/videos/homepage-hero-bg.mp4" type="video/mp4" />
