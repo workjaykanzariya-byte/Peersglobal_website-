@@ -27,10 +27,6 @@ export function HeroSection() {
         <div className="fd-hero__wrapper !max-w-3xl">
           <div className="fd-hero__stack">
             <div className="fd-hero__group">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase brand-gradient-text">
-                PEERS GLOBAL
-              </div>
-
               <h1 className="fd-hero__headline !text-3xl sm:!text-5xl lg:!text-[52px] !leading-[1.14] font-semibold tracking-tight text-white">
                 Welcome to Peer Advisory Community
               </h1>
