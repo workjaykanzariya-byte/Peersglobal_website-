@@ -1363,6 +1363,12 @@ pre, code {
   transition: fill 0.3s ease, color 0.3s ease !important;
 }
 
+.galaxy-btn--gradient-white .galaxy-btn__icon svg.lucide {
+  fill: none !important;
+  stroke: #ffffff !important;
+  color: #ffffff !important;
+}
+
 .galaxy-btn--gradient-white .galaxy-btn__stars {
   z-index: 2 !important;
   opacity: 0.4 !important;
@@ -1402,6 +1408,12 @@ pre, code {
 
 .galaxy-btn--gradient-white:hover .galaxy-btn__icon svg {
   fill: #0f172a !important;
+  color: #0f172a !important;
+}
+
+.galaxy-btn.galaxy-btn--gradient-white:hover .galaxy-btn__icon svg.lucide {
+  fill: none !important;
+  stroke: #0f172a !important;
   color: #0f172a !important;
 }
 

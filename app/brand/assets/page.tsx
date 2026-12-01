@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { BrandTableOfContents } from '@/components/brand/brand-table-of-contents'
 import { AssetDownloadCard } from '@/components/brand/asset-download-card'
+import { GalaxyButton } from '@/components/ui/galaxy-button'
 import { BRAND_ASSETS, BrandAsset } from '@/lib/data/brand-hub'
 
 const TOC_ITEMS = [
@@ -117,14 +118,16 @@ export default function BrandAssetsPage() {
                   </p>
                 </div>
 
-                <a
+                <GalaxyButton
                   href="/brand/Peers_Global_Brand_Guidelines_v1.1.pdf"
                   download
-                  className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-700 via-indigo-600 to-red-600 hover:from-blue-800 hover:to-red-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+                  variant="gradient-white"
+                  size="md"
+                  icon={<Download className="w-4 h-4" strokeWidth={2.5} />}
+                  className="shrink-0 text-xs sm:text-sm font-bold"
                 >
-                  <Download className="w-4 h-4 text-white shrink-0" strokeWidth={2.5} />
-                  <span className="text-white">Download PDF (7.0 MB)</span>
-                </a>
+                  Download PDF (7.0 MB)
+                </GalaxyButton>
               </div>
             </div>
           </section>

@@ -52,6 +52,7 @@ const STATIC_ROUTES = [
   '/brand/typography',
   '/brand/do-dont',
   '/brand/assets',
+  '/brand/founders',
   '/partner',
   '/careers',
   '/investors',

@@ -13,6 +13,7 @@ export interface GalaxyButtonProps
   href?: string
   target?: string
   rel?: string
+  download?: boolean | string
   size?: 'sm' | 'default' | 'md' | 'lg' | 'small'
   variant?: 'primary' | 'secondary' | 'transparent' | 'transparent-light' | 'gradient' | 'white-gradient' | 'gradient-white' | 'default'
   icon?: React.ReactNode | boolean
@@ -84,6 +85,7 @@ export const GalaxyButton = React.forwardRef<
     href,
     target,
     rel,
+    download,
     size = 'default',
     variant = 'primary',
     icon = true,
@@ -130,7 +132,8 @@ export const GalaxyButton = React.forwardRef<
     href === '/download' ||
     (/download/i.test(textContent) && /unity|app|peers/i.test(textContent))
 
-  const isSmartAppButton = !isExplicitStoreLink && (isDeepLink || isDownloadIntent)
+  const isFileDownload = download !== undefined && download !== false
+  const isSmartAppButton = !isFileDownload && !isExplicitStoreLink && (isDeepLink || isDownloadIntent)
 
   const [clientHref, setClientHref] = React.useState<string | undefined>(href)
 
@@ -184,6 +187,23 @@ export const GalaxyButton = React.forwardRef<
   )
 
   if (resolvedHref) {
+    if (isFileDownload) {
+      return (
+        <a
+          href={resolvedHref}
+          download={download === true ? '' : download}
+          target={resolvedTarget}
+          rel={resolvedRel}
+          onClick={handleClick as any}
+          className={cn('galaxy-btn', sizeClass, variantClass, className)}
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          {...(rest as any)}
+        >
+          {content}
+        </a>
+      )
+    }
+
     return (
       <Link
         href={resolvedHref}
