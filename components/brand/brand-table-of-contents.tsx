@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { AlignLeft, ArrowUp, Download } from 'lucide-react'
+import { AlignLeft, Download } from 'lucide-react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
@@ -46,10 +46,6 @@ export function BrandTableOfContents({ items, className }: BrandTableOfContentsP
 
   if (!items || items.length === 0) return null
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
     <aside
       className={cn(
@@ -92,14 +88,6 @@ export function BrandTableOfContents({ items, className }: BrandTableOfContentsP
             <Download className="w-3.5 h-3.5 text-slate-400" />
             <span>Download Brand Assets</span>
           </Link>
-
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-2 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors p-1.5 rounded-lg hover:bg-slate-50 w-full text-left"
-          >
-            <ArrowUp className="w-3.5 h-3.5 text-slate-400" />
-            <span>Back to top</span>
-          </button>
         </div>
       </div>
     </aside>
