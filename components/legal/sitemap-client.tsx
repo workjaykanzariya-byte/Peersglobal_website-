@@ -154,6 +154,7 @@ const SITEMAP_CATEGORIES = [
       { name: 'Our Initiatives', href: '/initiatives', desc: 'Social & institutional wings' },
       { name: 'Social Impact', href: '/foundation-social-impact', desc: 'Foundation projects' },
       { name: 'Newsroom', href: '/newsroom', desc: 'Press releases & media kits' },
+      { name: 'Brand Hub & Toolkit', href: '/brand', desc: 'Official brand guidelines & assets' },
     ],
   },
   {

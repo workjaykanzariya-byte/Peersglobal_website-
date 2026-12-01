@@ -121,6 +121,7 @@ export function SiteFooter() {
         { label: 'Careers', href: '/careers' },
         { label: 'Foundation & Social Impact', href: '/foundation-social-impact' },
         { label: 'Newsroom & Media Kit', href: '/newsroom' },
+        { label: 'Brand Hub & Toolkit', href: '/brand' },
         { label: 'Partner With Us', href: '/partner' },
         { label: 'Careers & Investors', href: '/careers' },
         { label: 'Contact Us', href: '/contact' },
