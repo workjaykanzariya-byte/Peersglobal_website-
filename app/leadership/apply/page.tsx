@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/circle-director-hero.jpg',
+        url: '/images/leadership-circle-director-group.jpg',
         width: 1200,
         height: 630,
         alt: 'Peers Global leadership summit with engaging business owners',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Apply to Lead | Peers Global',
     description:
       'Every leadership role at Peers Global begins with a conversation. Express your interest in leading a Circle, an Industry, or a Territory.',
-    images: ['/images/circle-director-hero.jpg'],
+    images: ['/images/leadership-circle-director-group.jpg'],
   },
 }
 

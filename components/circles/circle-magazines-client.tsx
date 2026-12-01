@@ -56,7 +56,7 @@ const MAGAZINES: Magazine[] = [
     year: '2025',
     edition: 'Annual Edition · Vol. 2',
     accentColor: 'from-blue-800 to-slate-950',
-    image: '/images/culture-hero-desk.jpg',
+    image: '/images/language-hero-desk.jpg',
     featuredPeers: 42,
     collaborationsCount: 65,
   },

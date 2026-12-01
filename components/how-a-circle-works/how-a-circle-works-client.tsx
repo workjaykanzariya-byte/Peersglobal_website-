@@ -87,7 +87,7 @@ export function HowACircleWorksClient() {
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-slate-200 shadow-2xl bg-slate-100">
                 <Image
-                  src="/images/circle-meeting.png"
+                  src="/images/leadership-entrepreneurs-meeting.jpg"
                   alt="Roundtable meeting with entrepreneurs smiling and collaborating"
                   fill
                   sizes="(max-width: 1024px) 100vw, 500px"
@@ -573,7 +573,7 @@ export function HowACircleWorksClient() {
             <div className="lg:col-span-5 relative rounded-3xl overflow-hidden bg-[#0B1220] text-white p-8 sm:p-10 shadow-xl border border-slate-800">
               <div className="absolute inset-0 opacity-25">
                 <Image
-                  src="/images/who-we-are-mountain.jpg"
+                  src="/images/climbers-clean.jpg"
                   alt="Mountain peak horizon"
                   fill
                   sizes="500px"

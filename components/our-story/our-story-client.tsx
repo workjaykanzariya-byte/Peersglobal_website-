@@ -114,7 +114,7 @@ export function OurStoryClient() {
           preload="metadata"
           aria-hidden="true"
           tabIndex={-1}
-          poster="/images/circles-hero-new.jpg"
+          poster="/images/hero_global_conclave.jpg"
           src="/videos/homepage-hero-bg.mp4"
         />
         {/* Subtle, crisp gradient scrim overlay matching homepage/the-idea */}

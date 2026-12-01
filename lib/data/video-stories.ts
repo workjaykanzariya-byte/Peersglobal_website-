@@ -12,7 +12,7 @@ export const VIDEO_STORIES: VideoItem[] = [
   {
     id: 'vs-mehta',
     title: 'The Circle talked her out of a ₹4.2 crore second unit — and into a better one',
-    thumbnail: '/images/story-hero.jpg',
+    thumbnail: '/images/peer-stories-hero.jpg',
     source: { kind: 'file', src: '/videos/journey-bg.mp4' },
     duration: '2:48',
     category: 'Circle Story',
@@ -48,7 +48,7 @@ export const VIDEO_STORIES: VideoItem[] = [
   {
     id: 'vs-trivedi',
     title: 'A services company stopped quoting hours and started quoting outcomes',
-    thumbnail: '/images/story-hero.jpg',
+    thumbnail: '/images/peer-stories-hero.jpg',
     source: { kind: 'file', src: '/videos/homepage-hero-bg.mp4' },
     duration: '2:10',
     category: 'Founder Journey',

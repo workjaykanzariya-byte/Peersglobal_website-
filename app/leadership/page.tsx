@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/leadership-mountain-hero.jpg',
+        url: '/images/leadership-climbers-hero.jpg',
         width: 1200,
         height: 630,
         alt: 'Leaders helping leaders climb the mountain ridge at sunrise',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: 'Leadership at Peers Global | Built and Led by Entrepreneurs',
     description:
       'Influence is not given. It is built, one act of service at a time. Explore the leadership ladder at Peers Global.',
-    images: ['/images/leadership-mountain-hero.jpg'],
+    images: ['/images/leadership-climbers-hero.jpg'],
   },
 }
 

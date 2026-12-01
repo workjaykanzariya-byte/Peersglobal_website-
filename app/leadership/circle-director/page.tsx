@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/circle-director-hero.jpg',
+        url: '/images/leadership-circle-director-group.jpg',
         width: 1200,
         height: 630,
         alt: 'Circle Director chairing an executive leadership meeting with Chairs and Peers',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: 'Circle Director | PEERS GLOBAL Leadership',
     description:
       'Runs the Circle, month on month. You grow the Circle, and everyone in it.',
-    images: ['/images/circle-director-hero.jpg'],
+    images: ['/images/leadership-circle-director-group.jpg'],
   },
 }
 

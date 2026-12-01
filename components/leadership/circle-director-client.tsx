@@ -281,7 +281,7 @@ export function CircleDirectorClient() {
             <video
               key={heroMedia.mediaUrl}
               src={heroMedia.mediaUrl || '/videos/homepage-hero-bg.mp4'}
-              poster="/images/circle-director-hero.jpg"
+              poster="/images/leadership-circle-director-group.jpg"
               autoPlay
               loop
               muted

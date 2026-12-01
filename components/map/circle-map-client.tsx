@@ -55,7 +55,7 @@ const LIVE_CITIES: CityMapInfo[] = [
     circles: 8,
     members: 420,
     status: 'Active Circle',
-    image: '/images/territory/mumbai.jpg',
+    image: '/images/territory/city-skyline.png',
     slug: 'mumbai',
     nextMeetingDate: 'Third Thursday of the month',
   },
@@ -65,7 +65,7 @@ const LIVE_CITIES: CityMapInfo[] = [
     circles: 6,
     members: 340,
     status: 'Active Circle',
-    image: '/images/territory/bengaluru.jpg',
+    image: '/images/modern_tech_hub.jpg',
     slug: 'bengaluru',
     nextMeetingDate: 'First Tuesday of the month',
   },
@@ -75,7 +75,7 @@ const LIVE_CITIES: CityMapInfo[] = [
     circles: 7,
     members: 310,
     status: 'Active Circle',
-    image: '/images/territory/delhi.jpg',
+    image: '/images/territory/ahmedabad-bridge.jpg',
     slug: 'delhi',
     nextMeetingDate: 'Second Friday of the month',
   },
@@ -85,7 +85,7 @@ const LIVE_CITIES: CityMapInfo[] = [
     circles: 4,
     members: 210,
     status: 'Active Circle',
-    image: '/images/territory/pune.jpg',
+    image: '/images/territory/ahmedabad-riverfront.png',
     slug: 'pune',
     nextMeetingDate: 'Third Wednesday of the month',
   },
@@ -95,7 +95,7 @@ const LIVE_CITIES: CityMapInfo[] = [
     circles: 5,
     members: 220,
     status: 'Active Circle',
-    image: '/images/territory/hyderabad.jpg',
+    image: '/images/lsr-city-sunrise.jpg',
     slug: 'hyderabad',
     nextMeetingDate: 'First Thursday of the month',
   },
@@ -135,7 +135,7 @@ const LIVE_CITIES: CityMapInfo[] = [
     circles: 4,
     members: 180,
     status: 'Active Circle',
-    image: '/images/territory/mumbai.jpg',
+    image: '/images/territory/city-skyline.png',
     slug: 'dubai',
     nextMeetingDate: 'First Wednesday of the month',
   },
@@ -145,7 +145,7 @@ const LIVE_CITIES: CityMapInfo[] = [
     circles: 3,
     members: 120,
     status: 'Active Circle',
-    image: '/images/territory/delhi.jpg',
+    image: '/images/territory/ahmedabad-bridge.jpg',
     slug: 'london',
     nextMeetingDate: 'Last Thursday of the month',
   },
@@ -155,7 +155,7 @@ const LIVE_CITIES: CityMapInfo[] = [
     circles: 3,
     members: 110,
     status: 'Active Circle',
-    image: '/images/territory/bengaluru.jpg',
+    image: '/images/modern_tech_hub.jpg',
     slug: 'singapore',
     nextMeetingDate: 'Second Tuesday of the month',
   },
@@ -208,7 +208,7 @@ export function CircleMapClient() {
         <div className="absolute inset-0 size-full overflow-hidden pointer-events-none">
           <video
             src="/videos/homepage-hero-bg.mp4"
-            poster="/images/circles-hero-new.jpg"
+            poster="/images/hero_global_conclave.jpg"
             autoPlay
             loop
             muted

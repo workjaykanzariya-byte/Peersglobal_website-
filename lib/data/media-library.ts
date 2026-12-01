@@ -39,7 +39,7 @@ export const MEDIA_LIBRARY: VideoItem[] = [
   {
     id: 'ml-conclave-2026-panel',
     title: 'Annual Conclave 2026 — Circle Chairs Panel',
-    thumbnail: '/images/story-hero.jpg',
+    thumbnail: '/images/peer-stories-hero.jpg',
     source: { kind: 'file', src: '/videos/stories-hero-bg.mp4' },
     duration: '24:50',
     category: 'Conclave Recordings',
@@ -67,7 +67,7 @@ export const MEDIA_LIBRARY: VideoItem[] = [
     id: 'ml-brand-film',
     title: 'Peers Global — Brand Film',
     thumbnail: '/images/mission-2030.jpg',
-    source: { kind: 'file', src: '/videos/homepage-hero.mp4' },
+    source: { kind: 'file', src: '/videos/homepage-hero-bg.mp4' },
     duration: '1:48',
     category: 'Brand Assets',
     meta: 'Master brand asset · 2026',

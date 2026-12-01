@@ -4,14 +4,14 @@ import React, { useState, useEffect } from 'react'
 import { fetchGalleryPhotos, resolveImageUrl, type ApiGalleryPhoto } from '@/lib/api/web-content'
 
 const DEFAULT_COMMUNITY_PHOTOS: ApiGalleryPhoto[] = [
-  { id: '1', image: '/images/real-community/real-circle-hands.jpg', title: 'Give First', caption: 'Without Keeping Score', category: 'Community', city: '', circle: '', year: '' },
-  { id: '2', image: '/images/real-community/real-circle-lounge.jpg', title: 'Friends in Life', caption: 'Lifelong Bonds & Families', category: 'Community', city: '', circle: '', year: '' },
-  { id: '3', image: '/images/real-community/real-circle-boardroom.jpg', title: 'The Conclave', caption: 'Confidential Forum', category: 'Community', city: '', circle: '', year: '' },
-  { id: '4', image: '/images/real-community/real-circle-panel.jpg', title: 'Contribution & Trust', caption: '1 Action = 1 Life Impacted', category: 'Community', city: '', circle: '', year: '' },
-  { id: '5', image: '/images/real-community/real-collab-welcome.jpg', title: 'Manufacturing & Trade Circle', caption: 'Cross-City Introductions & Corridors', category: 'Collaboration', city: '', circle: '', year: '' },
-  { id: '6', image: '/images/real-community/real-collab-city-meet.jpg', title: 'City Meets & Chapters', caption: 'DevX & Pan-India Meets', category: 'Collaboration', city: '', circle: '', year: '' },
-  { id: '7', image: '/images/real-community/real-collab-lamp.jpg', title: 'Joint Ventures & Alliances', caption: 'Traditions & Collaborative Scale', category: 'Collaboration', city: '', circle: '', year: '' },
-  { id: '8', image: '/images/real-community/real-collab-award.jpg', title: 'Peers Entrepreneur Awards', caption: 'Partners in Business, Friends in Life', category: 'Collaboration', city: '', circle: '', year: '' },
+  { id: '1', image: '/images/industry-cross-city-handshake.jpg', title: 'Give First', caption: 'Without Keeping Score', category: 'Community', city: '', circle: '', year: '' },
+  { id: '2', image: '/images/exclusive_lounge.jpg', title: 'Friends in Life', caption: 'Lifelong Bonds & Families', category: 'Community', city: '', circle: '', year: '' },
+  { id: '3', image: '/images/who-we-are-boardroom.jpg', title: 'The Conclave', caption: 'Confidential Forum', category: 'Community', city: '', circle: '', year: '' },
+  { id: '4', image: '/images/industry-panel-leaders.jpg', title: 'Contribution & Trust', caption: '1 Action = 1 Life Impacted', category: 'Community', city: '', circle: '', year: '' },
+  { id: '5', image: '/images/give-first-card.jpg', title: 'Manufacturing & Trade Circle', caption: 'Cross-City Introductions & Corridors', category: 'Collaboration', city: '', circle: '', year: '' },
+  { id: '6', image: '/images/impact_cross_city_hub.jpg', title: 'City Meets & Chapters', caption: 'DevX & Pan-India Meets', category: 'Collaboration', city: '', circle: '', year: '' },
+  { id: '7', image: '/images/impact_annual_conclave.jpg', title: 'Joint Ventures & Alliances', caption: 'Traditions & Collaborative Scale', category: 'Collaboration', city: '', circle: '', year: '' },
+  { id: '8', image: '/images/impact_director_recognition.jpg', title: 'Peers Entrepreneur Awards', caption: 'Partners in Business, Friends in Life', category: 'Collaboration', city: '', circle: '', year: '' },
 ]
 
 type TransitionVariant = 'zoom-bloom' | 'parallax-glide' | 'diagonal-curtain' | 'vertical-lift' | 'aperture-focus'

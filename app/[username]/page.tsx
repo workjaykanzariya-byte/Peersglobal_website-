@@ -49,7 +49,7 @@ const DEFAULT_GENIE_PROFILE: PeerMemberProfile = {
   city: 'Ahmedabad, India',
   photo: '/images/floating-trigger-emblem.png',
   profile_image_url: '/images/floating-trigger-emblem.png',
-  cover_photo_url: '/images/navbar-earth-bg.jpg',
+  cover_photo_url: '/images/founder-earth-showcase.jpg',
   membership_status: 'Free Trial Peer',
   membership_status_label: 'Free Trial Peer',
   active_circle_name: 'Peers Global Circle',

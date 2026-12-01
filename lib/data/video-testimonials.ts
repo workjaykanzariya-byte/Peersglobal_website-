@@ -11,7 +11,7 @@ export const VIDEO_TESTIMONIALS: VideoItem[] = [
   {
     id: 'testimonial-mehta',
     title: 'Dr. Hetal Mehta on the ₹4.2 crore decision the Circle changed',
-    thumbnail: '/images/story-hero.jpg',
+    thumbnail: '/images/peer-stories-hero.jpg',
     source: { kind: 'file', src: '/videos/journey-bg.mp4' },
     duration: '2:48',
     category: 'Healthcare Circle',
@@ -53,7 +53,7 @@ export const VIDEO_TESTIMONIALS: VideoItem[] = [
   {
     id: 'testimonial-trivedi',
     title: 'Parth Trivedi on why his company stopped quoting hours',
-    thumbnail: '/images/story-hero.jpg',
+    thumbnail: '/images/peer-stories-hero.jpg',
     source: { kind: 'file', src: '/videos/homepage-hero-bg.mp4' },
     duration: '2:10',
     category: 'IT & Technology',

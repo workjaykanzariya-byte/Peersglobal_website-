@@ -233,7 +233,7 @@ const ARTICLES: Article[] = [
     title: 'The Things Nobody Tells You Before You Step Into Multi-City Expansion',
     category: "Founder's Desk",
     readTime: '6 min read',
-    image: '/images/who-we-are-mountain.jpg',
+    image: '/images/climbers-clean.jpg',
     excerpt: 'The doubts, the midnight cash flow reconciliations, and the realization that your company’s culture does not automatically travel by email.',
     author: {
       name: 'Sandeep Kulkarni',

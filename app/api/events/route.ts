@@ -52,7 +52,7 @@ export async function GET() {
           const attending = item.registered_count || 45
           const capacity = item.capacity || 100
           const summary = item.description || `Join fellow promoters and business leaders for ${title} with Peers Global.`
-          const imageUrl = item.image_url || '/images/conclave.png'
+          const imageUrl = item.image_url || '/images/impact_annual_conclave.jpg'
 
           return {
             slug,
@@ -151,7 +151,7 @@ export async function GET() {
           const capacity = parseInt(row.capacity || row.max_attendees || '100', 10)
           const price = row.price || row.fee || (row.is_paid ? `₹${row.ticket_price || '2,500'}` : 'Included for Members · Registration required')
           const summary = row.summary || row.description || row.short_description || 'Join entrepreneurs and promoters across industries for an exclusive Peers Global session.'
-          const imageUrl = row.image_url || row.image || '/images/conclave.png'
+          const imageUrl = row.image_url || row.image || '/images/impact_annual_conclave.jpg'
 
           return {
             slug,

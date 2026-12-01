@@ -233,7 +233,7 @@ export function ContactPageClient() {
               {/* Active Video Background */}
               <video
                 src="/videos/homepage-hero-bg.mp4"
-                poster="/images/circles-hero-new.jpg"
+                poster="/images/hero_global_conclave.jpg"
                 autoPlay
                 loop
                 muted

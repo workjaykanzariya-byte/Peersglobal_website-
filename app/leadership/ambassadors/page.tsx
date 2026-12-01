@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/leadership-ambassador.jpg',
+        url: '/images/leadership-ambassadors-community.jpg',
         width: 1200,
         height: 630,
         alt: 'Ambassador representing Peers Global with authentic leadership and trust',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: 'Ambassador | PEERS GLOBAL Leadership',
     description:
       'You carry the name. An Ambassador represents more than a community.',
-    images: ['/images/leadership-ambassador.jpg'],
+    images: ['/images/leadership-ambassadors-community.jpg'],
   },
 }
 

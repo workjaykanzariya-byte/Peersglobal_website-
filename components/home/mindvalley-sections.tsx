@@ -347,7 +347,7 @@ export function CirclesPathwaysSection() {
       chair: 'Ananya Sharma',
       role: 'Enterprise Cloud Architect & Founder',
       category: 'TECHNOLOGY',
-      image: '/images/who-we-are-mountain.jpg',
+      image: '/images/climbers-clean.jpg',
       badge: 'Category Exclusive',
     },
     {
@@ -419,7 +419,7 @@ export function CirclesPathwaysSection() {
       chair: 'Hardik Parmar',
       role: 'Industrial Polymers Corp',
       category: 'CHEMICALS',
-      image: '/images/who-we-are-mountain.jpg',
+      image: '/images/climbers-clean.jpg',
       badge: 'Category Exclusive',
     },
     {

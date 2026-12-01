@@ -1200,7 +1200,7 @@ export function PeerDirectoryClient({ initialMembers = [] }: PeerDirectoryClient
 
               <div className="pt-5 mt-3 border-t border-slate-100">
                 <Link
-                  href="/unity/connections"
+                  href="/unity"
                   className="inline-flex items-center gap-2 text-xs font-bold text-[#0062D2] hover:text-[#0052B4] transition-colors"
                 >
                   <span>See Connections</span>
@@ -1216,7 +1216,7 @@ export function PeerDirectoryClient({ initialMembers = [] }: PeerDirectoryClient
       <section className="relative py-20 sm:py-28 bg-[#040F24] text-white overflow-hidden">
         <div className="absolute inset-0 pointer-events-none opacity-40">
           <Image
-            src="/images/who-we-are-mountain.jpg"
+            src="/images/climbers-clean.jpg"
             alt="Mountain peaks at dawn"
             fill
             className="object-cover object-center"

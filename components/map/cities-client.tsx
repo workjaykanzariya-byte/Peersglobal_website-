@@ -47,7 +47,7 @@ const CITIES: CityData[] = [
     peersCount: 260,
     nextMeeting: '14 Oct 2026',
     circleType: 'Cross-Border',
-    image: '/images/culture-hero-desk.jpg',
+    image: '/images/language-hero-desk.jpg',
   },
   {
     id: 'bengaluru',
@@ -107,7 +107,7 @@ const CITIES: CityData[] = [
     peersCount: 60,
     nextMeeting: '02 Nov 2026',
     circleType: 'General',
-    image: '/images/culture-hero-desk.jpg',
+    image: '/images/language-hero-desk.jpg',
   },
   {
     id: 'indore',

@@ -71,7 +71,7 @@ async function fetchEventDetails(slug: string): Promise<EventDetailData | null> 
         const city = fullAddress.split(',').slice(-2, -1)[0]?.trim() || 'Ahmedabad'
         const circleName = matched.circle?.name || 'MSME ONE Ahmedabad'
         const circleSlug = matched.circle?.slug || 'msme-one-ahmedabad'
-        const imageUrl = matched.image_url || '/images/executive-director-conclave.jpg'
+        const imageUrl = matched.image_url || '/images/executive-director-hero.jpg'
         const summary =
           matched.description ||
           `Join validated business promoters, founders, and leaders for ${title} with ${circleName}. This circle meeting brings together entrepreneurs to build partnerships, discuss growth opportunities, and strengthen the business ecosystem.`
@@ -164,7 +164,7 @@ async function fetchEventDetails(slug: string): Promise<EventDetailData | null> 
       circleMembersCount: 120,
       rating: 4.8,
       reviewsCount: 814,
-      image_url: staticEv.image_url || '/images/executive-director-conclave.jpg',
+      image_url: staticEv.image_url || '/images/executive-director-hero.jpg',
       sponsors: [
         { name: 'Peers Global Network', desc: 'Community of Collaboration & Enterprise Growth' },
       ],

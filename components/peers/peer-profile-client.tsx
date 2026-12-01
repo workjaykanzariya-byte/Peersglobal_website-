@@ -101,7 +101,7 @@ export function PeerProfileClient({ profile, username }: PeerProfileClientProps)
               Unity
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <Link href="/unity/directory" className="hover:text-[#0062D2] transition-colors">
+            <Link href="/peers" className="hover:text-[#0062D2] transition-colors">
               Peer Directory
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
@@ -117,7 +117,7 @@ export function PeerProfileClient({ profile, username }: PeerProfileClientProps)
         {/* Background Network Overlay Graphic on Right */}
         <div className="absolute inset-y-0 right-0 w-full lg:w-3/5 pointer-events-none overflow-hidden opacity-95">
           <Image
-            src="/images/navbar-earth-bg.jpg"
+            src="/images/founder-earth-showcase.jpg"
             alt="Global Network Connections"
             fill
             className="object-cover object-right"
