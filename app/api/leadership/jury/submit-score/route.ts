@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,7 +10,7 @@ export async function POST(req: Request) {
 
     // Attempt direct call to production backend
     try {
-      const backendRes = await fetch('https://peersunity.com/admin/web/jury/submit-score', {
+      const backendRes = await fetch(`${UNITY_API_ORIGIN}/admin/web/jury/submit-score`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

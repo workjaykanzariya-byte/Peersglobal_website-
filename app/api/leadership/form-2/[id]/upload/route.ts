@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { writeFile, mkdir } from 'fs/promises'
 import path from 'path'
 import { PRIMARY_LEADERSHIP_API_BASE_URL, FALLBACK_LEADERSHIP_API_BASE_URL } from '@/lib/api/leadership'
+import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
 
@@ -70,7 +71,7 @@ export async function POST(
     }
 
     // 3. Fallback storage URL
-    const mockStorageUrl = `https://peersunity.com/storage/leadership/form2/${nominationId}/${encodeURIComponent(
+    const mockStorageUrl = `${UNITY_API_ORIGIN}/storage/leadership/form2/${nominationId}/${encodeURIComponent(
       file.name
     )}`
 

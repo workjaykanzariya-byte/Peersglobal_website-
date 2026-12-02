@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { UNITY_API_ORIGIN, UNITY_LEADERSHIP_API_BASE } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
 
@@ -141,7 +142,7 @@ export async function GET() {
 
   // 1. Fetch live circles from production
   try {
-    const res = await fetch('https://peersunity.com/api/v1/leadership/public/circles', {
+    const res = await fetch(`${UNITY_LEADERSHIP_API_BASE}/public/circles`, {
       headers: { Accept: 'application/json' },
       next: { revalidate: 3600 },
     })
@@ -163,7 +164,7 @@ export async function GET() {
 
   // 2. Fetch live industries from production
   try {
-    const res = await fetch('https://peersunity.com/api/v1/industries/tree', {
+    const res = await fetch(`${UNITY_API_ORIGIN}/api/v1/industries/tree`, {
       headers: { Accept: 'application/json' },
       next: { revalidate: 3600 },
     })

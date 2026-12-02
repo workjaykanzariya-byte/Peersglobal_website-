@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import pool from '@/lib/db'
 import { KNOWN_CANDIDATES, IN_MEMORY_VOTES } from '@/lib/candidate-auth'
+import { UNITY_LEADERSHIP_API_BASE } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
 
@@ -138,7 +139,7 @@ export async function POST(req: Request) {
     let liveMessage = ''
 
     try {
-      const liveRes = await fetch('https://peersunity.com/api/v1/leadership/public/votes', {
+      const liveRes = await fetch(`${UNITY_LEADERSHIP_API_BASE}/public/votes`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

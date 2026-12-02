@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server'
 import pool from '@/lib/db'
+import { UNITY_API_ORIGIN as UNITY_API_BASE } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
-
-const UNITY_API_BASE = 'https://peersunity.com'
 
 /**
  * Normalizes any profile_photo_url format from database / API to full public image URL

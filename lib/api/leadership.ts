@@ -3,13 +3,17 @@
  * Production Live API: https://peersunity.com/api/v1/leadership
  */
 
-export const PRIMARY_LEADERSHIP_API_BASE_URL =
-  process.env.NEXT_PUBLIC_LEADERSHIP_API_BASE_URL ||
-  'https://peersunity.com/api/v1/leadership'
+import {
+  UNITY_API_ORIGIN,
+  UNITY_ADMIN_API_ORIGIN,
+  UNITY_LEADERSHIP_API_BASE,
+} from '@/lib/config/unity-api'
+
+export const PRIMARY_LEADERSHIP_API_BASE_URL = UNITY_LEADERSHIP_API_BASE
 
 export const FALLBACK_LEADERSHIP_API_BASE_URL =
   process.env.NEXT_PUBLIC_FALLBACK_LEADERSHIP_API_BASE_URL ||
-  'https://peersunity.com/api/v1/leadership'
+  UNITY_LEADERSHIP_API_BASE
 
 export const LEADERSHIP_API_BASE_URL = PRIMARY_LEADERSHIP_API_BASE_URL
 
@@ -856,9 +860,9 @@ export function normalizeCandidate(raw: any, campaign?: Campaign): Candidate {
     } else {
       const clean = trimmed.replace(/^\//, '')
       if (clean.startsWith('api/') || clean.startsWith('storage/')) {
-        photoUrl = `https://peersunity.com/${clean}`
+        photoUrl = `${UNITY_API_ORIGIN}/${clean}`
       } else {
-        photoUrl = `https://peersunity.com/api/v1/files/${clean}`
+        photoUrl = `${UNITY_API_ORIGIN}/api/v1/files/${clean}`
       }
     }
   }
@@ -1143,10 +1147,10 @@ class LeadershipApiService {
   async getCandidateBySlug(slug: string, campaignId?: string): Promise<Candidate | null> {
     const cleanSlug = decodeURIComponent(slug).trim()
     const endpoints = [
-      `https://admin.peersunity.com/api/v1/leadership/public/nomination/${encodeURIComponent(cleanSlug)}`,
-      `https://peersunity.com/api/v1/leadership/public/nomination/${encodeURIComponent(cleanSlug)}`,
       `${this.baseUrl}/public/nomination/${encodeURIComponent(cleanSlug)}`,
       `${this.baseUrl}/nomination/${encodeURIComponent(cleanSlug)}`,
+      `${UNITY_ADMIN_API_ORIGIN}/api/v1/leadership/public/nomination/${encodeURIComponent(cleanSlug)}`,
+      `${UNITY_API_ORIGIN}/api/v1/leadership/public/nomination/${encodeURIComponent(cleanSlug)}`,
     ]
 
     for (const url of endpoints) {
@@ -2147,7 +2151,7 @@ class LeadershipApiService {
     }
 
     // Fallback: Generate local object URL or mock storage url
-    const mockUrl = `https://peersunity.com/storage/leadership/form2/${nominationId}/${encodeURIComponent(
+    const mockUrl = `${UNITY_API_ORIGIN}/storage/leadership/form2/${nominationId}/${encodeURIComponent(
       file.name
     )}`
 

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { UNITY_LEADERSHIP_API_BASE } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
 
@@ -101,7 +102,7 @@ async function loadCities(): Promise<CityItem[]> {
   }
 
   try {
-    const res = await fetch('https://peersunity.com/api/v1/leadership/public/cities', {
+    const res = await fetch(`${UNITY_LEADERSHIP_API_BASE}/public/cities`, {
       headers: { Accept: 'application/json' },
     })
     if (res.ok) {
