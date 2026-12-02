@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server'
+import { UNITY_API_ORIGIN as UNITY_API_BASE } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
-
-const UNITY_API_BASE = 'https://peersunity.com'
 
 export async function POST(req: Request) {
   try {

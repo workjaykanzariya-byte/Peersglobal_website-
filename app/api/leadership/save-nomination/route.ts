@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server'
 import pool from '@/lib/db'
+import { UNITY_API_ORIGIN as UNITY_API_BASE } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
-
-const UNITY_API_BASE = 'https://peersunity.com'
 
 export async function POST(req: Request) {
   try {
@@ -155,28 +154,28 @@ export async function POST(req: Request) {
             id_file
               ? {
                   document_type: 'id_proof',
-                  file_url: typeof id_file === 'string' && id_file.startsWith('http') ? id_file : `https://peersunity.com/storage/nominations/${cleanEmail.replace(/[^a-z0-9]/g, '_')}_id.pdf`,
+                  file_url: typeof id_file === 'string' && id_file.startsWith('http') ? id_file : `${UNITY_API_BASE}/storage/nominations/${cleanEmail.replace(/[^a-z0-9]/g, '_')}_id.pdf`,
                   original_name: typeof id_file === 'string' ? id_file.split(' · ')[0] : 'id_proof.pdf',
                 }
               : null,
             letter_file
               ? {
                   document_type: 'recommendation_letter',
-                  file_url: typeof letter_file === 'string' && letter_file.startsWith('http') ? letter_file : `https://peersunity.com/storage/nominations/${cleanEmail.replace(/[^a-z0-9]/g, '_')}_letter.pdf`,
+                  file_url: typeof letter_file === 'string' && letter_file.startsWith('http') ? letter_file : `${UNITY_API_BASE}/storage/nominations/${cleanEmail.replace(/[^a-z0-9]/g, '_')}_letter.pdf`,
                   original_name: typeof letter_file === 'string' ? letter_file.split(' · ')[0] : 'recommendation_letter.pdf',
                 }
               : null,
             deck_file
               ? {
                   document_type: 'company_profile',
-                  file_url: typeof deck_file === 'string' && deck_file.startsWith('http') ? deck_file : `https://peersunity.com/storage/nominations/${cleanEmail.replace(/[^a-z0-9]/g, '_')}_deck.pdf`,
+                  file_url: typeof deck_file === 'string' && deck_file.startsWith('http') ? deck_file : `${UNITY_API_BASE}/storage/nominations/${cleanEmail.replace(/[^a-z0-9]/g, '_')}_deck.pdf`,
                   original_name: typeof deck_file === 'string' ? deck_file.split(' · ')[0] : 'company_profile.pdf',
                 }
               : null,
             manifesto_file
               ? {
                   document_type: 'manifesto',
-                  file_url: typeof manifesto_file === 'string' && manifesto_file.startsWith('http') ? manifesto_file : `https://peersunity.com/storage/nominations/${cleanEmail.replace(/[^a-z0-9]/g, '_')}_manifesto.pdf`,
+                  file_url: typeof manifesto_file === 'string' && manifesto_file.startsWith('http') ? manifesto_file : `${UNITY_API_BASE}/storage/nominations/${cleanEmail.replace(/[^a-z0-9]/g, '_')}_manifesto.pdf`,
                   original_name: typeof manifesto_file === 'string' ? manifesto_file.split(' · ')[0] : 'leadership_manifesto.pdf',
                 }
               : null,

@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server'
 import pool from '@/lib/db'
+import { UNITY_API_ORIGIN as UNITY_API_BASE } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
 
-const UNITY_API_BASE = 'https://peersunity.com'
 const UNITY_BEARER_TOKEN = '302|cO0VMR2dmr9j8c3JtIU9dfkuZfSfvzaCCF1GVxJAdc6fdd2d'
 
 function normalizePhotoUrl(rawPhoto: string | null | undefined): string | null {

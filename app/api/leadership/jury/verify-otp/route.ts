@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import pool from '@/lib/db'
 import { verifyJurorOtp, generateJurorToken } from '@/lib/juror-auth'
+import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
 
     // Attempt direct call to production backend
     try {
-      const backendRes = await fetch('https://peersunity.com/admin/web/jury/verify-otp', {
+      const backendRes = await fetch(`${UNITY_API_ORIGIN}/admin/web/jury/verify-otp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

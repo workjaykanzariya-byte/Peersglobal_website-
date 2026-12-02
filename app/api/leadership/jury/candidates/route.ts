@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import pool from '@/lib/db'
 import { decodeJurorToken } from '@/lib/juror-auth'
+import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,7 +30,7 @@ export async function GET(req: Request) {
     // 1. Attempt call directly to production backend API
     try {
       const backendRes = await fetch(
-        `https://peersunity.com/admin/web/jury/candidates?email=${encodeURIComponent(jurorEmail)}`,
+        `${UNITY_API_ORIGIN}/admin/web/jury/candidates?email=${encodeURIComponent(jurorEmail)}`,
         {
           headers: {
             Accept: 'application/json',
