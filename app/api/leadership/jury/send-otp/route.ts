@@ -44,7 +44,6 @@ export async function POST(req: Request) {
       success: true,
       message: `A secure 6-digit access OTP has been sent to ${rawEmail}.`,
       email: rawEmail,
-      dev_otp: process.env.NODE_ENV !== 'production' ? otpCode : undefined,
     })
   } catch (error: any) {
     console.error('jury send-otp error:', error)
