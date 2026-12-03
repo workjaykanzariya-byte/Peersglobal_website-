@@ -68,6 +68,31 @@ function countWords(str: string): number {
   return str.trim() ? str.trim().split(/\s+/).length : 0
 }
 
+function filterAndSortCities(cities: CityOption[], rawQuery: string): CityOption[] {
+  const q = rawQuery.trim().toLowerCase()
+  if (!q) return cities
+
+  const getRank = (city: CityOption): number => {
+    const name = (city.name || '').toLowerCase()
+    if (name === q) return 0
+    if (name.startsWith(q)) return 1
+    if (name.includes(q)) return 2
+
+    const secondary = [city.district, city.state, city.country, city.formatted_location, city.full_location]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+    if (secondary.includes(q)) return 3
+    return 4
+  }
+
+  return cities
+    .map((city) => ({ city, rank: getRank(city) }))
+    .filter((entry) => entry.rank < 4)
+    .sort((a, b) => a.rank - b.rank || a.city.name.localeCompare(b.city.name))
+    .map((entry) => entry.city)
+}
+
 function formatLocationDisplay(c: {
   city?: string | null
   name?: string | null
@@ -295,23 +320,34 @@ export function NominationSingleForm() {
     }
   }, [roleParam, roles, industries, circles, committees])
 
-  // 3. Search Cities with Debounce
+  // 3. Search Cities with Debounce & AbortController
   useEffect(() => {
+    const controller = new AbortController()
     const timer = setTimeout(async () => {
       try {
         setIsSearchingCities(true)
-        const res = await fetch(`/api/leadership/cities?q=${encodeURIComponent(citySearchQuery)}&limit=30`)
-        if (res.ok) {
+        const res = await fetch(`/api/leadership/cities?q=${encodeURIComponent(citySearchQuery)}&limit=30`, {
+          signal: controller.signal,
+        })
+        if (res.ok && !controller.signal.aborted) {
           const data = await res.json()
-          setCitySearchResults(data.cities || [])
+          const rawCities: CityOption[] = Array.isArray(data.cities) ? data.cities : []
+          setCitySearchResults(filterAndSortCities(rawCities, citySearchQuery))
         }
       } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return
         console.warn('City lookup error:', err)
       } finally {
-        setIsSearchingCities(false)
+        if (!controller.signal.aborted) {
+          setIsSearchingCities(false)
+        }
       }
-    }, 250)
-    return () => clearTimeout(timer)
+    }, 280)
+
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
   }, [citySearchQuery])
 
   // 4. Click outside & Escape key handler to close city search dropdown
