@@ -63,8 +63,8 @@ function formatCityLocation(c: {
 
 const POPULAR_CITIES: CityItem[] = [
   // India Hubs
-  { id: 'city-surat', name: 'Surat', district: 'Surat', state: 'Gujarat', country: 'India' },
   { id: 'city-ahmedabad', name: 'Ahmedabad', district: 'Ahmedabad', state: 'Gujarat', country: 'India' },
+  { id: 'city-surat', name: 'Surat', district: 'Surat', state: 'Gujarat', country: 'India' },
   { id: 'city-mumbai', name: 'Mumbai', district: 'Mumbai City', state: 'Maharashtra', country: 'India' },
   { id: 'city-delhi', name: 'Delhi', district: 'New Delhi', state: 'Delhi', country: 'India' },
   { id: 'city-bengaluru', name: 'Bengaluru', district: 'Bengaluru Urban', state: 'Karnataka', country: 'India' },

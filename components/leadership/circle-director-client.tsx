@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -34,6 +34,7 @@ import {
   Search,
 } from 'lucide-react'
 import { usePageMedia } from '@/lib/hooks/use-page-media'
+import { EcosystemStatsBar } from '@/components/common/ecosystem-stats-bar'
 import { useEcosystemStats } from '@/lib/hooks/use-ecosystem-stats'
 
 // ─── Stats Bar ────────────────────────────────────────────────────────────
@@ -352,31 +353,7 @@ export function CircleDirectorClient() {
           </div>
 
           {/* Floating Stats Bar */}
-          <div className="mt-8 sm:mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 items-stretch">
-            {displayStats.map((stat, i) => {
-              const Icon = stat.icon
-              return (
-                <div
-                  key={i}
-                  className="group relative rounded-2xl p-[1px] bg-slate-200/90 hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:to-[#E11D48] transition-all duration-300 shadow-2xs hover:shadow-lg hover:-translate-y-1 cursor-pointer"
-                >
-                  <div className="h-full rounded-[15px] bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 transition-colors">
-                    <div className="size-10 sm:size-12 rounded-xl bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-2xs">
-                      <Icon className="size-5 sm:size-6 stroke-[url(#brandIconGrad)] text-[#1D4ED8]" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xl sm:text-2xl lg:text-3xl font-bold whitespace-nowrap bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent leading-tight">
-                        {stat.value}
-                      </div>
-                      <div className="text-[10px] sm:text-xs font-bold text-slate-800 group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent transition-colors uppercase tracking-wide sm:tracking-wider mt-1 leading-snug break-words">
-                        {stat.label}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+          <EcosystemStatsBar />
 
         </div>
       </section>

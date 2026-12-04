@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
 import { usePageMedia } from '@/lib/hooks/use-page-media'
+import { EcosystemStatsBar } from '@/components/common/ecosystem-stats-bar'
 import {
   ArrowRight,
   ChevronRight,
@@ -333,29 +334,7 @@ export function PowerhouseClient() {
           </div>
 
           {/* Floating Stats Bar */}
-          <div className="mt-4 sm:mt-5 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 items-stretch">
-            {STATS.map((stat, i) => {
-              const Icon = stat.icon
-              return (
-                <div
-                  key={i}
-                  className="h-full rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <div className="size-10 sm:size-12 rounded-xl bg-blue-50 text-[#0062D2] flex items-center justify-center shrink-0">
-                    <Icon className="size-5 sm:size-6" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold whitespace-nowrap text-slate-950 leading-tight">
-                      {stat.value}
-                    </div>
-                    <div className="text-[10px] sm:text-xs font-semibold uppercase tracking-wide sm:tracking-wider text-slate-500 mt-1 leading-snug break-words">
-                      {stat.label}
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+          <EcosystemStatsBar className="mt-4 sm:mt-5" />
         </div>
       </section>
 

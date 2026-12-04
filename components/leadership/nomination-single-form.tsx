@@ -4,6 +4,13 @@ import React, { useState, useEffect, useRef, useTransition } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import {
+  sanitizeDigitsInput,
+  isValidIntegerInRange,
+  isValidPhone,
+  isValidEmail,
+  isValidOptionalUrl,
+} from '@/lib/utils/form-validators'
+import {
   Check,
   ChevronDown,
   UploadCloud,
@@ -648,12 +655,13 @@ export function NominationSingleForm() {
   const visionWords = countWords(vision12Months)
 
   const isIdentifyDone = isVerified && selectedRoleKey !== '' && selectedCity.trim() !== ''
-  const cleanMobile = verifiedMobile.replace(/[\s\-_()]/g, '')
-  const isMobileValid =
-    /^(\+91|0)?[6-9]\d{9}$/.test(cleanMobile) || /^\+?[1-9]\d{6,14}$/.test(cleanMobile)
-  const isEmailValid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(
-    verifiedEmail.trim()
-  )
+  const isMobileValid = isValidPhone(verifiedMobile)
+  const isEmailValid = isValidEmail(verifiedEmail)
+  const isExperienceYearsValid = isValidIntegerInRange(experienceYears, 0, 80, true)
+  const isLinkedinValid = isValidOptionalUrl(linkedinUrl)
+  const isWebsiteValid = isValidOptionalUrl(websiteUrl)
+  const isVideoUrlValid =
+    videoSourceType !== 'url' || videoUrl.startsWith('uploaded:') || isValidOptionalUrl(videoUrl)
 
   const isProfileDone =
     fullName.trim() !== '' &&
@@ -661,8 +669,12 @@ export function NominationSingleForm() {
     designation.trim() !== '' &&
     industryName.trim() !== '' &&
     isEmailValid &&
-    isMobileValid
+    isMobileValid &&
+    isLinkedinValid &&
+    isWebsiteValid
   const isNominationDetailsDone =
+    isExperienceYearsValid &&
+    isVideoUrlValid &&
     statementWords > 0 &&
     statementWords <= 20 &&
     visionWords > 0 &&
@@ -691,6 +703,10 @@ export function NominationSingleForm() {
   } else if (!isMobileValid) {
     missingItems.push({ label: 'valid 10-digit mobile number', href: '#sec-profile' })
   }
+  if (!isLinkedinValid) missingItems.push({ label: 'valid LinkedIn URL (https://...)', href: '#sec-profile' })
+  if (!isWebsiteValid) missingItems.push({ label: 'valid website URL (https://...)', href: '#sec-profile' })
+  if (!isExperienceYearsValid) missingItems.push({ label: 'valid years of experience (0–80)', href: '#sec-nomination' })
+  if (!isVideoUrlValid) missingItems.push({ label: 'valid intro video URL (https://...)', href: '#sec-nomination' })
   if (statementWords === 0) missingItems.push({ label: 'one-line leadership statement', href: '#sec-nomination' })
   if (statementWords > 20) missingItems.push({ label: 'leadership statement (max 20 words)', href: '#sec-nomination' })
   if (visionWords === 0) missingItems.push({ label: '12-month vision plan', href: '#sec-nomination' })
@@ -1521,8 +1537,17 @@ export function NominationSingleForm() {
                           setTouched(true)
                         }}
                         placeholder="https://company.com"
-                        className="h-12 px-3.5 bg-white border border-[#8190A7] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                        className={`h-12 px-3.5 bg-white border rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 ${
+                          isWebsiteValid
+                            ? 'border-[#8190A7] focus:ring-[#1D4ED8]'
+                            : 'border-rose-500 focus:ring-rose-500/30'
+                        }`}
                       />
+                      {!isWebsiteValid && (
+                        <span className="text-xs text-rose-600 font-medium">
+                          Enter a valid URL starting with https:// or http://
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -1585,14 +1610,25 @@ export function NominationSingleForm() {
                     </label>
                     <input
                       type="text"
+                      inputMode="numeric"
+                      maxLength={2}
                       value={experienceYears}
                       onChange={(e) => {
-                        setExperienceYears(e.target.value)
+                        setExperienceYears(sanitizeDigitsInput(e.target.value, 2))
                         setTouched(true)
                       }}
-                      placeholder="e.g. 12 years"
-                      className="w-full sm:w-48 h-11 px-3.5 bg-white border border-[#8190A7] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                      placeholder="e.g. 12"
+                      className={`w-full sm:w-48 h-11 px-3.5 bg-white border rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 ${
+                        isExperienceYearsValid
+                          ? 'border-[#8190A7] focus:ring-[#1D4ED8]'
+                          : 'border-rose-500 focus:ring-rose-500/30'
+                      }`}
                     />
+                    {!isExperienceYearsValid && (
+                      <span className="text-xs text-rose-600 font-medium">
+                        Enter a valid number of years between 0 and 80.
+                      </span>
+                    )}
                   </div>
 
                   {/* One-line leadership statement ★ (max 20 words) */}
@@ -1785,11 +1821,21 @@ export function NominationSingleForm() {
                             setTouched(true)
                           }}
                           placeholder="https://youtube.com/watch?v=... or Loom link"
-                          className="h-11 px-3.5 bg-white border border-[#8190A7] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                          className={`h-11 px-3.5 bg-white border rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 ${
+                            isVideoUrlValid
+                              ? 'border-[#8190A7] focus:ring-[#1D4ED8]'
+                              : 'border-rose-500 focus:ring-rose-500/30'
+                          }`}
                         />
-                        <span className="text-[11px] text-slate-400">
-                          Paste a shareable link from YouTube, Vimeo, Loom, or Google Drive (public access).
-                        </span>
+                        {!isVideoUrlValid ? (
+                          <span className="text-xs text-rose-600 font-medium">
+                            Enter a valid video link starting with https:// or http://
+                          </span>
+                        ) : (
+                          <span className="text-[11px] text-slate-400">
+                            Paste a shareable link from YouTube, Vimeo, Loom, or Google Drive (public access).
+                          </span>
+                        )}
                       </div>
                     ) : (
                       <div className="flex flex-col gap-2">

@@ -1,86 +1,102 @@
 import { NextResponse } from 'next/server'
 import pool from '@/lib/db'
+import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
 
-const UNITY_API_BASE = process.env.ADMIN_API_URL || 'https://peersunity.com'
+export interface EcosystemMetricField {
+  raw: number
+  display: string
+  label: string
+}
 
 export interface EcosystemMetrics {
-  peers: {
-    raw: number
-    display: string
-    label: string
-  }
-  cities: {
-    raw: number
-    display: string
-    label: string
-  }
-  countries: {
-    raw: number
-    display: string
-    label: string
-  }
-  liveImpacts: {
-    raw: number
-    display: string
-    label: string
-  }
+  lifeImpacted: EcosystemMetricField
+  peers: EcosystemMetricField
+  leaders: EcosystemMetricField
+  peerToPeerMeetings: EcosystemMetricField
+  collaborationStories: EcosystemMetricField
+  businessDeals: EcosystemMetricField
+  countries: EcosystemMetricField
+  presenceInCities: EcosystemMetricField
+  // Backward-compatible aliases
+  cities: EcosystemMetricField
+  liveImpacts: EcosystemMetricField
   updatedAt: string
   source: 'admin-api' | 'db-direct' | 'fallback'
 }
 
-/**
- * Format raw numbers to clean milestone badges (e.g. 10420 -> 10,000+, 48 -> 45+, 1000000 -> 1M)
- */
-function formatNumber(num: number, type: 'peers' | 'cities' | 'countries' | 'liveImpacts'): string {
-  if (type === 'liveImpacts') {
-    if (num >= 1_000_000) return `${Math.floor(num / 1_000_000)}M`
-    if (num >= 10_000) return `${Math.floor(num / 1_000)}K+`
-    if (num >= 1_000) return `${(num / 1_000).toFixed(1)}K+`
-    if (num > 0) return `${num}+`
-    return '643+'
+function formatMetricCount(num: number | null | undefined, fallback = '0'): string {
+  if (num === null || num === undefined || Number.isNaN(num)) return fallback
+  if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, '')}M+`
+  return num.toLocaleString('en-IN')
+}
+
+function parseMetricField(
+  rawInput: any,
+  label: string,
+  defaultRaw = 0,
+  defaultDisplay?: string
+): EcosystemMetricField {
+  if (rawInput && typeof rawInput === 'object') {
+    const raw = Number(rawInput.raw ?? rawInput.rawCount ?? rawInput.count ?? rawInput.value ?? defaultRaw)
+    const safeRaw = Number.isFinite(raw) ? raw : defaultRaw
+    const display =
+      String(rawInput.display || rawInput.displayValue || '').trim() ||
+      defaultDisplay ||
+      formatMetricCount(safeRaw)
+    return { raw: safeRaw, display, label }
   }
 
-  if (type === 'peers') {
-    if (num >= 10_000) {
-      const rounded = Math.floor(num / 1_000) * 1_000
-      return `${rounded.toLocaleString('en-IN')}+`
+  if (rawInput !== undefined && rawInput !== null && rawInput !== '') {
+    const raw = Number(rawInput)
+    const safeRaw = Number.isFinite(raw) ? raw : defaultRaw
+    return {
+      raw: safeRaw,
+      display: defaultDisplay || formatMetricCount(safeRaw),
+      label,
     }
-    if (num >= 1_000) {
-      const rounded = Math.floor(num / 500) * 500
-      return `${rounded.toLocaleString('en-IN')}+`
-    }
-    if (num > 0) return `${num}+`
-    return '10,450+'
   }
 
-  if (type === 'cities' || type === 'countries') {
-    if (num >= 100) return `${Math.floor(num / 10) * 10}+`
-    if (num >= 20) return `${Math.floor(num / 5) * 5}+`
-    if (num > 0) return `${num}+`
-    return type === 'cities' ? '48+' : '26+'
+  return {
+    raw: defaultRaw,
+    display: defaultDisplay ?? formatMetricCount(defaultRaw),
+    label,
   }
+}
 
-  return `${num}`
+async function fetchTableCountFromDb(
+  table: 'admin_user_roles' | 'p2p_meetings' | 'business_deals'
+): Promise<number> {
+  if (!pool) return 0
+  try {
+    const res = await pool.query(`SELECT COUNT(*)::int AS count FROM public.${table}`)
+    return Number(res.rows[0]?.count ?? 0)
+  } catch {
+    return 0
+  }
 }
 
 export async function GET() {
   const fallbackData: EcosystemMetrics = {
-    peers: { raw: 10450, display: '10,450+', label: 'Peers' },
-    cities: { raw: 48, display: '48+', label: 'Cities' },
-    countries: { raw: 26, display: '26+', label: 'Countries' },
-    liveImpacts: { raw: 643, display: '643+', label: 'Live Impacts' },
+    lifeImpacted: { raw: 0, display: '0', label: 'Life impacted' },
+    peers: { raw: 0, display: '0', label: 'Peers' },
+    leaders: { raw: 0, display: '0', label: 'Leaders' },
+    peerToPeerMeetings: { raw: 0, display: '0', label: 'Peer to Peer meetings' },
+    collaborationStories: { raw: 5000, display: '5000+', label: 'Collaboration stories' },
+    businessDeals: { raw: 0, display: '0', label: 'Business deals' },
+    countries: { raw: 0, display: '0', label: 'Countries' },
+    presenceInCities: { raw: 0, display: '0', label: 'Presence in cities' },
+    cities: { raw: 0, display: '0', label: 'Presence in cities' },
+    liveImpacts: { raw: 0, display: '0', label: 'Life impacted' },
     updatedAt: new Date().toISOString(),
     source: 'fallback',
   }
 
-  // -------------------------------------------------------------------------
-  // 1. Try to fetch from live Admin Panel / Unity Backend API
-  // -------------------------------------------------------------------------
+  // 1. Try live Unity Backend API
   const candidateUrls = [
-    `${UNITY_API_BASE}/api/v1/public/ecosystem-metrics`,
-    `${UNITY_API_BASE}/api/v1/web/ecosystem-metrics`,
+    `${UNITY_API_ORIGIN}/api/v1/public/ecosystem-metrics`,
+    `${UNITY_API_ORIGIN}/api/v1/web/ecosystem-metrics`,
   ]
 
   for (const url of candidateUrls) {
@@ -90,9 +106,7 @@ export async function GET() {
 
       const res = await fetch(url, {
         method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-        },
+        headers: { Accept: 'application/json' },
         signal: controller.signal,
         cache: 'no-store',
       }).finally(() => clearTimeout(timeoutId))
@@ -101,126 +115,181 @@ export async function GET() {
         const json = await res.json()
         const data = json.data || json
 
-        if (data && (data.peers !== undefined || data.formatted?.peers)) {
-          const peersRaw = Number(data.peers?.raw ?? data.peers?.rawCount ?? data.peersCount ?? data.peers) || 10450
-          const citiesRaw = Number(data.cities?.raw ?? data.cities?.rawCount ?? data.citiesCount ?? data.cities) || 48
-          const countriesRaw = Number(data.countries?.raw ?? data.countries?.rawCount ?? data.countriesCount ?? data.countries) || 26
-          const impactsRaw = Number(data.liveImpacts?.raw ?? data.liveImpacts?.rawCount ?? data.impactsCount ?? data.liveImpacts) || 1000000
+        if (data && typeof data === 'object') {
+          const lifeImpacted = parseMetricField(
+            data.life_impacted ?? data.lifeImpacted ?? data.liveImpacts ?? data.impactsCount,
+            'Life impacted',
+            0
+          )
+          const peers = parseMetricField(
+            data.peers ?? data.peersCount,
+            'Peers',
+            0
+          )
+          const rawLeadersInput = data.leaders ?? data.leadersCount
+          const rawMeetingsInput =
+            data.peer_to_peer_meetings ?? data.peerToPeerMeetings ?? data.meetingsCount
+          const rawDealsInput =
+            data.business_deals ?? data.businessDeals ?? data.dealsCount
 
-          const peersDisplay = data.formatted?.peers || data.peers?.display || data.peers?.displayValue || formatNumber(peersRaw, 'peers')
-          const citiesDisplay = data.formatted?.cities || data.cities?.display || data.cities?.displayValue || formatNumber(citiesRaw, 'cities')
-          const countriesDisplay = data.formatted?.countries || data.countries?.display || data.countries?.displayValue || formatNumber(countriesRaw, 'countries')
-          const rawImpactStr = String(data.formatted?.liveImpacts || '')
-          const impactsDisplay = (rawImpactStr === '1.0M' ? '1M' : rawImpactStr) || data.liveImpacts?.display || data.liveImpacts?.displayValue || formatNumber(impactsRaw, 'liveImpacts')
+          const [leadersFallback, meetingsFallback, dealsFallback] = await Promise.all([
+            rawLeadersInput === undefined ? fetchTableCountFromDb('admin_user_roles') : Promise.resolve(0),
+            rawMeetingsInput === undefined ? fetchTableCountFromDb('p2p_meetings') : Promise.resolve(0),
+            rawDealsInput === undefined ? fetchTableCountFromDb('business_deals') : Promise.resolve(0),
+          ])
 
-          return NextResponse.json({
-            success: true,
-            data: {
-              peers: {
-                raw: peersRaw,
-                display: peersDisplay,
-                label: 'Peers',
+          const leaders = parseMetricField(
+            rawLeadersInput ?? leadersFallback,
+            'Leaders',
+            leadersFallback
+          )
+          const peerToPeerMeetings = parseMetricField(
+            rawMeetingsInput ?? meetingsFallback,
+            'Peer to Peer meetings',
+            meetingsFallback
+          )
+          const collaborationStories = parseMetricField(
+            data.collaboration_stories ?? data.collaborationStories,
+            'Collaboration stories',
+            5000,
+            '5000+'
+          )
+          const businessDeals = parseMetricField(
+            rawDealsInput ?? dealsFallback,
+            'Business deals',
+            dealsFallback
+          )
+          const countries = parseMetricField(
+            data.countries ?? data.countriesCount,
+            'Countries',
+            0
+          )
+          const presenceInCities = parseMetricField(
+            data.presence_in_cities ?? data.presenceInCities ?? data.cities ?? data.citiesCount,
+            'Presence in cities',
+            0
+          )
+
+          return NextResponse.json(
+            {
+              success: true,
+              data: {
+                lifeImpacted,
+                peers,
+                leaders,
+                peerToPeerMeetings,
+                collaborationStories,
+                businessDeals,
+                countries,
+                presenceInCities,
+                cities: presenceInCities,
+                liveImpacts: lifeImpacted,
+                updatedAt: data.updated_at || data.updatedAt || new Date().toISOString(),
+                source: 'admin-api',
               },
-              cities: {
-                raw: citiesRaw,
-                display: citiesDisplay,
-                label: 'Cities',
-              },
-              countries: {
-                raw: countriesRaw,
-                display: countriesDisplay,
-                label: 'Countries',
-              },
-              liveImpacts: {
-                raw: impactsRaw,
-                display: impactsDisplay,
-                label: 'Live Impacts',
-              },
-              updatedAt: data.updated_at || data.updatedAt || new Date().toISOString(),
-              source: 'admin-api',
             },
-          }, {
-            headers: {
-              'Cache-Control': 'public, s-maxage=180, stale-while-revalidate=300',
-            },
-          })
+            {
+              headers: {
+                'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=180',
+              },
+            }
+          )
         }
       }
     } catch {
-      // Continue to next URL or fallback
+      // Continue to next URL or DB fallback
     }
   }
 
-  // -------------------------------------------------------------------------
-  // 2. Fallback to direct DB query if pool is available
-  // -------------------------------------------------------------------------
+  // 2. Fallback to direct DB query (real counts only, no artificial floors)
   if (pool) {
     try {
-      const [peersRes, citiesRes, countriesRes, impactsRes] = await Promise.all([
-        pool.query(`SELECT COUNT(*)::int AS count FROM public.users`).catch(() => ({ rows: [] })),
-        pool.query(`SELECT COUNT(DISTINCT LOWER(TRIM(city)))::int AS count FROM public.users WHERE city IS NOT NULL AND TRIM(city) != ''`).catch(() => ({ rows: [] })),
-        pool.query(`SELECT COUNT(DISTINCT LOWER(TRIM(country)))::int AS count FROM public.users WHERE country IS NOT NULL AND TRIM(country) != ''`).catch(() => ({ rows: [] })),
-        pool.query(`SELECT COUNT(*)::int AS count FROM public.life_impact_histories`).catch(() => ({ rows: [] })),
-      ])
+      const [peersRes, citiesRes, countriesRes, impactsRes, leadersCount, meetingsCount, dealsCount] =
+        await Promise.all([
+          pool.query(`SELECT COUNT(*)::int AS count FROM public.users`).catch(() => ({ rows: [] })),
+          pool
+            .query(
+              `SELECT COUNT(DISTINCT LOWER(TRIM(city)))::int AS count FROM public.users WHERE city IS NOT NULL AND TRIM(city) != ''`
+            )
+            .catch(() => ({ rows: [] })),
+          pool
+            .query(
+              `SELECT COUNT(DISTINCT LOWER(TRIM(country)))::int AS count FROM public.users WHERE country IS NOT NULL AND TRIM(country) != ''`
+            )
+            .catch(() => ({ rows: [] })),
+          pool
+            .query(`SELECT COUNT(*)::int AS count FROM public.life_impact_histories`)
+            .catch(() => ({ rows: [] })),
+          fetchTableCountFromDb('admin_user_roles'),
+          fetchTableCountFromDb('p2p_meetings'),
+          fetchTableCountFromDb('business_deals'),
+        ])
 
-      const peersCount = peersRes.rows[0]?.count || 0
-      const citiesCount = citiesRes.rows[0]?.count || 0
-      const countriesCount = countriesRes.rows[0]?.count || 0
-      const impactsCount = impactsRes.rows[0]?.count || 643
+      const peersCount = Number(peersRes.rows[0]?.count ?? 0)
+      const citiesCount = Number(citiesRes.rows[0]?.count ?? 0)
+      const countriesCount = Number(countriesRes.rows[0]?.count ?? 0)
+      const impactsCount = Number(impactsRes.rows[0]?.count ?? 0)
 
-      // Only use DB if meaningful data is present
-      if (peersCount > 0 || impactsCount > 0) {
-        const peersRaw = Math.max(peersCount, 10450)
-        const citiesRaw = Math.max(citiesCount, 48)
-        const countriesRaw = Math.max(countriesCount, 26)
-        const impactsRaw = impactsCount > 0 ? impactsCount : 643
+      if (
+        peersCount > 0 ||
+        impactsCount > 0 ||
+        citiesCount > 0 ||
+        countriesCount > 0 ||
+        leadersCount > 0 ||
+        meetingsCount > 0 ||
+        dealsCount > 0
+      ) {
+        const lifeImpacted = parseMetricField(impactsCount, 'Life impacted', impactsCount)
+        const peers = parseMetricField(peersCount, 'Peers', peersCount)
+        const leaders = parseMetricField(leadersCount, 'Leaders', leadersCount)
+        const peerToPeerMeetings = parseMetricField(
+          meetingsCount,
+          'Peer to Peer meetings',
+          meetingsCount
+        )
+        const businessDeals = parseMetricField(dealsCount, 'Business deals', dealsCount)
+        const countries = parseMetricField(countriesCount, 'Countries', countriesCount)
+        const presenceInCities = parseMetricField(citiesCount, 'Presence in cities', citiesCount)
 
-        return NextResponse.json({
-          success: true,
-          data: {
-            peers: {
-              raw: peersRaw,
-              display: formatNumber(peersRaw, 'peers'),
-              label: 'Peers',
+        return NextResponse.json(
+          {
+            success: true,
+            data: {
+              ...fallbackData,
+              lifeImpacted,
+              peers,
+              leaders,
+              peerToPeerMeetings,
+              businessDeals,
+              countries,
+              presenceInCities,
+              cities: presenceInCities,
+              liveImpacts: lifeImpacted,
+              updatedAt: new Date().toISOString(),
+              source: 'db-direct',
             },
-            cities: {
-              raw: citiesRaw,
-              display: formatNumber(citiesRaw, 'cities'),
-              label: 'Cities',
-            },
-            countries: {
-              raw: countriesRaw,
-              display: formatNumber(countriesRaw, 'countries'),
-              label: 'Countries',
-            },
-            liveImpacts: {
-              raw: impactsRaw,
-              display: formatNumber(impactsRaw, 'liveImpacts'),
-              label: 'Live Impacts',
-            },
-            updatedAt: new Date().toISOString(),
-            source: 'db-direct',
           },
-        }, {
-          headers: {
-            'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
-          },
-        })
+          {
+            headers: {
+              'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
+            },
+          }
+        )
       }
     } catch {
       // Proceed to fallback
     }
   }
 
-  // -------------------------------------------------------------------------
-  // 3. Guaranteed Baseline Fallback
-  // -------------------------------------------------------------------------
-  return NextResponse.json({
-    success: true,
-    data: fallbackData,
-  }, {
-    headers: {
-      'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+  return NextResponse.json(
+    {
+      success: true,
+      data: fallbackData,
     },
-  })
+    {
+      headers: {
+        'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
+      },
+    }
+  )
 }

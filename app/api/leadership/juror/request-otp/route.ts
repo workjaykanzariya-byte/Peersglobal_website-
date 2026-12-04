@@ -24,7 +24,6 @@ export async function POST(req: Request) {
       success: true,
       message: `A secure 6-digit OTP has been sent to ${rawEmail}.`,
       email: rawEmail,
-      dev_otp: otpCode,
     })
   } catch (error: any) {
     console.error('juror request-otp error:', error)

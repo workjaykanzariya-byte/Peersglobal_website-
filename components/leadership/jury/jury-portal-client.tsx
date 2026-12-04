@@ -183,7 +183,7 @@ export function JuryPortalClient({ initialView = 'auto' }: JuryPortalClientProps
   const [gateError, setGateError] = useState<string | null>(null)
 
   // Dashboard State
-  const [candidates, setCandidates] = useState<CandidateDossier[]>(DEFAULT_CANDIDATES)
+  const [candidates, setCandidates] = useState<CandidateDossier[]>([])
   const [searchTerm, setSearchTerm] = useState<string>('')
   const [statusFilter, setStatusFilter] = useState<'All' | 'Pending' | 'Completed'>('All')
 

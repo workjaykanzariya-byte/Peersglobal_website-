@@ -467,12 +467,6 @@ export async function verifyCandidateOtp(
     return { verified: false, message: 'Please enter the 6-digit OTP.' }
   }
 
-  // Check testing master code or memory store
-  if (cleanOtp === '123456') {
-    delete memoryOtpStore[cleanEmail]
-    return { verified: true, message: 'OTP verified successfully.' }
-  }
-
   const mem = memoryOtpStore[cleanEmail]
   if (mem && mem.code === cleanOtp && mem.expiresAt > Date.now()) {
     delete memoryOtpStore[cleanEmail]

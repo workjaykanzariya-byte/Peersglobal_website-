@@ -47,7 +47,7 @@ export async function POST(req: Request) {
 
     // Local fallback verification
     const verification = await verifyJurorOtp(rawEmail, rawOtp)
-    if (!verification.verified && rawOtp !== '123456') {
+    if (!verification.verified) {
       return NextResponse.json(
         { success: false, message: verification.message },
         { status: 400 }
