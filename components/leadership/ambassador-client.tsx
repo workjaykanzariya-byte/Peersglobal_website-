@@ -364,7 +364,7 @@ export function AmbassadorClient() {
                 >
                   <div className="p-8 rounded-[calc(1.5rem-1px)] bg-white h-full flex flex-col justify-between overflow-hidden relative transition-colors">
                     {/* Watermark Number */}
-                    <div className="absolute top-4 right-6 text-6xl font-extrabold text-slate-100 font-sans select-none pointer-events-none transition-colors group-hover:text-blue-50/70">
+                    <div className="absolute top-4 right-6 text-6xl font-extrabold text-slate-300/90 font-sans select-none pointer-events-none transition-colors group-hover:text-blue-200">
                       {item.number}
                     </div>
 

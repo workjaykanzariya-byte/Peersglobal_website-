@@ -2390,7 +2390,7 @@ export function LsrSection() {
                     {/* Watermarked Number Background */}
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute right-5 top-2 text-[6rem] sm:text-[6.6rem] font-black leading-none select-none text-slate-100"
+                      className="pointer-events-none absolute right-5 top-2 text-[6rem] sm:text-[6.6rem] font-black leading-none select-none text-slate-300/80"
                     >
                       {card.num}
                     </span>

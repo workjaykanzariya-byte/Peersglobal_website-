@@ -65,6 +65,18 @@ function parseMetricField(
   }
 }
 
+async function fetchTableCountFromDb(
+  table: 'admin_user_roles' | 'p2p_meetings' | 'business_deals'
+): Promise<number> {
+  if (!pool) return 0
+  try {
+    const res = await pool.query(`SELECT COUNT(*)::int AS count FROM public.${table}`)
+    return Number(res.rows[0]?.count ?? 0)
+  } catch {
+    return 0
+  }
+}
+
 export async function GET() {
   const fallbackData: EcosystemMetrics = {
     lifeImpacted: { raw: 0, display: '0', label: 'Life impacted' },
@@ -114,15 +126,27 @@ export async function GET() {
             'Peers',
             0
           )
+          const rawLeadersInput = data.leaders ?? data.leadersCount
+          const rawMeetingsInput =
+            data.peer_to_peer_meetings ?? data.peerToPeerMeetings ?? data.meetingsCount
+          const rawDealsInput =
+            data.business_deals ?? data.businessDeals ?? data.dealsCount
+
+          const [leadersFallback, meetingsFallback, dealsFallback] = await Promise.all([
+            rawLeadersInput === undefined ? fetchTableCountFromDb('admin_user_roles') : Promise.resolve(0),
+            rawMeetingsInput === undefined ? fetchTableCountFromDb('p2p_meetings') : Promise.resolve(0),
+            rawDealsInput === undefined ? fetchTableCountFromDb('business_deals') : Promise.resolve(0),
+          ])
+
           const leaders = parseMetricField(
-            data.leaders ?? data.leadersCount,
+            rawLeadersInput ?? leadersFallback,
             'Leaders',
-            0
+            leadersFallback
           )
           const peerToPeerMeetings = parseMetricField(
-            data.peer_to_peer_meetings ?? data.peerToPeerMeetings ?? data.meetingsCount,
+            rawMeetingsInput ?? meetingsFallback,
             'Peer to Peer meetings',
-            0
+            meetingsFallback
           )
           const collaborationStories = parseMetricField(
             data.collaboration_stories ?? data.collaborationStories,
@@ -131,9 +155,9 @@ export async function GET() {
             '5000+'
           )
           const businessDeals = parseMetricField(
-            data.business_deals ?? data.businessDeals ?? data.dealsCount,
+            rawDealsInput ?? dealsFallback,
             'Business deals',
-            0
+            dealsFallback
           )
           const countries = parseMetricField(
             data.countries ?? data.countriesCount,
@@ -180,31 +204,50 @@ export async function GET() {
   // 2. Fallback to direct DB query (real counts only, no artificial floors)
   if (pool) {
     try {
-      const [peersRes, citiesRes, countriesRes, impactsRes] = await Promise.all([
-        pool.query(`SELECT COUNT(*)::int AS count FROM public.users`).catch(() => ({ rows: [] })),
-        pool
-          .query(
-            `SELECT COUNT(DISTINCT LOWER(TRIM(city)))::int AS count FROM public.users WHERE city IS NOT NULL AND TRIM(city) != ''`
-          )
-          .catch(() => ({ rows: [] })),
-        pool
-          .query(
-            `SELECT COUNT(DISTINCT LOWER(TRIM(country)))::int AS count FROM public.users WHERE country IS NOT NULL AND TRIM(country) != ''`
-          )
-          .catch(() => ({ rows: [] })),
-        pool
-          .query(`SELECT COUNT(*)::int AS count FROM public.life_impact_histories`)
-          .catch(() => ({ rows: [] })),
-      ])
+      const [peersRes, citiesRes, countriesRes, impactsRes, leadersCount, meetingsCount, dealsCount] =
+        await Promise.all([
+          pool.query(`SELECT COUNT(*)::int AS count FROM public.users`).catch(() => ({ rows: [] })),
+          pool
+            .query(
+              `SELECT COUNT(DISTINCT LOWER(TRIM(city)))::int AS count FROM public.users WHERE city IS NOT NULL AND TRIM(city) != ''`
+            )
+            .catch(() => ({ rows: [] })),
+          pool
+            .query(
+              `SELECT COUNT(DISTINCT LOWER(TRIM(country)))::int AS count FROM public.users WHERE country IS NOT NULL AND TRIM(country) != ''`
+            )
+            .catch(() => ({ rows: [] })),
+          pool
+            .query(`SELECT COUNT(*)::int AS count FROM public.life_impact_histories`)
+            .catch(() => ({ rows: [] })),
+          fetchTableCountFromDb('admin_user_roles'),
+          fetchTableCountFromDb('p2p_meetings'),
+          fetchTableCountFromDb('business_deals'),
+        ])
 
       const peersCount = Number(peersRes.rows[0]?.count ?? 0)
       const citiesCount = Number(citiesRes.rows[0]?.count ?? 0)
       const countriesCount = Number(countriesRes.rows[0]?.count ?? 0)
       const impactsCount = Number(impactsRes.rows[0]?.count ?? 0)
 
-      if (peersCount > 0 || impactsCount > 0 || citiesCount > 0 || countriesCount > 0) {
+      if (
+        peersCount > 0 ||
+        impactsCount > 0 ||
+        citiesCount > 0 ||
+        countriesCount > 0 ||
+        leadersCount > 0 ||
+        meetingsCount > 0 ||
+        dealsCount > 0
+      ) {
         const lifeImpacted = parseMetricField(impactsCount, 'Life impacted', impactsCount)
         const peers = parseMetricField(peersCount, 'Peers', peersCount)
+        const leaders = parseMetricField(leadersCount, 'Leaders', leadersCount)
+        const peerToPeerMeetings = parseMetricField(
+          meetingsCount,
+          'Peer to Peer meetings',
+          meetingsCount
+        )
+        const businessDeals = parseMetricField(dealsCount, 'Business deals', dealsCount)
         const countries = parseMetricField(countriesCount, 'Countries', countriesCount)
         const presenceInCities = parseMetricField(citiesCount, 'Presence in cities', citiesCount)
 
@@ -215,6 +258,9 @@ export async function GET() {
               ...fallbackData,
               lifeImpacted,
               peers,
+              leaders,
+              peerToPeerMeetings,
+              businessDeals,
               countries,
               presenceInCities,
               cities: presenceInCities,
