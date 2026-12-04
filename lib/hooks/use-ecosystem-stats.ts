@@ -9,21 +9,42 @@ export interface EcosystemStatItem {
 }
 
 export interface EcosystemStatsData {
+  lifeImpacted: EcosystemStatItem
   peers: EcosystemStatItem
-  cities: EcosystemStatItem
+  leaders: EcosystemStatItem
+  peerToPeerMeetings: EcosystemStatItem
+  collaborationStories: EcosystemStatItem
+  businessDeals: EcosystemStatItem
   countries: EcosystemStatItem
+  presenceInCities: EcosystemStatItem
+  // Backward-compatible aliases
+  cities: EcosystemStatItem
   liveImpacts: EcosystemStatItem
 }
 
 const DEFAULT_STATS: EcosystemStatsData = {
-  peers: { value: '10,450+', label: 'Peers', raw: 10450 },
-  cities: { value: '48+', label: 'Cities', raw: 48 },
-  countries: { value: '26+', label: 'Countries', raw: 26 },
-  liveImpacts: { value: '643+', label: 'Live Impacts', raw: 643 },
+  lifeImpacted: { value: '0', label: 'Life impacted', raw: 0 },
+  peers: { value: '0', label: 'Peers', raw: 0 },
+  leaders: { value: '0', label: 'Leaders', raw: 0 },
+  peerToPeerMeetings: { value: '0', label: 'Peer to Peer meetings', raw: 0 },
+  collaborationStories: { value: '5000+', label: 'Collaboration stories', raw: 5000 },
+  businessDeals: { value: '0', label: 'Business deals', raw: 0 },
+  countries: { value: '0', label: 'Countries', raw: 0 },
+  presenceInCities: { value: '0', label: 'Presence in cities', raw: 0 },
+  cities: { value: '0', label: 'Presence in cities', raw: 0 },
+  liveImpacts: { value: '0', label: 'Life impacted', raw: 0 },
 }
 
 let cachedMetrics: EcosystemStatsData | null = null
 let fetchPromise: Promise<EcosystemStatsData> | null = null
+
+function mapField(raw: any, defaultLabel: string, defaultValue = '0', defaultRaw = 0): EcosystemStatItem {
+  return {
+    value: raw?.display || defaultValue,
+    label: raw?.label || defaultLabel,
+    raw: typeof raw?.raw === 'number' ? raw.raw : defaultRaw,
+  }
+}
 
 export function useEcosystemStats() {
   const [stats, setStats] = useState<EcosystemStatsData>(cachedMetrics || DEFAULT_STATS)
@@ -47,27 +68,34 @@ export function useEcosystemStats() {
         .then((json) => {
           const d = json?.data
           if (d) {
+            const lifeImpacted = mapField(d.lifeImpacted ?? d.liveImpacts, 'Life impacted')
+            const peers = mapField(d.peers, 'Peers')
+            const leaders = mapField(d.leaders, 'Leaders')
+            const peerToPeerMeetings = mapField(d.peerToPeerMeetings, 'Peer to Peer meetings')
+            const collaborationStories = mapField(
+              d.collaborationStories,
+              'Collaboration stories',
+              '5000+',
+              5000
+            )
+            const businessDeals = mapField(d.businessDeals, 'Business deals')
+            const countries = mapField(d.countries, 'Countries')
+            const presenceInCities = mapField(
+              d.presenceInCities ?? d.cities,
+              'Presence in cities'
+            )
+
             const result: EcosystemStatsData = {
-              peers: {
-                value: d.peers?.display || '10,000+',
-                label: d.peers?.label || 'Peers',
-                raw: d.peers?.raw || 10000,
-              },
-              cities: {
-                value: d.cities?.display || '45+',
-                label: d.cities?.label || 'Cities',
-                raw: d.cities?.raw || 45,
-              },
-              countries: {
-                value: d.countries?.display || '25+',
-                label: d.countries?.label || 'Countries',
-                raw: d.countries?.raw || 25,
-              },
-              liveImpacts: {
-                value: d.liveImpacts?.display || '1M',
-                label: d.liveImpacts?.label || 'Live Impacts',
-                raw: d.liveImpacts?.raw || 1000000,
-              },
+              lifeImpacted,
+              peers,
+              leaders,
+              peerToPeerMeetings,
+              collaborationStories,
+              businessDeals,
+              countries,
+              presenceInCities,
+              cities: presenceInCities,
+              liveImpacts: lifeImpacted,
             }
             cachedMetrics = result
             return result

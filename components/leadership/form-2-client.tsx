@@ -3,6 +3,11 @@
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import {
+  sanitizeDigitsInput,
+  isValidIntegerInRange,
+  isValidPhone,
+} from '@/lib/utils/form-validators'
+import {
   ShieldCheck,
   Lock,
   Mail,
@@ -382,6 +387,48 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
   const handleSubmitForm = async (e: React.FormEvent) => {
     e.preventDefault()
 
+    const currentYear = new Date().getFullYear()
+    if (!isValidIntegerInRange(yearFounded, 1900, currentYear)) {
+      setSubmitError(`Please enter a valid 4-digit founding year between 1900 and ${currentYear}.`)
+      return
+    }
+
+    if (!isValidIntegerInRange(teamSize, 1, 1000000)) {
+      setSubmitError('Please enter a valid numeric team size (numbers only, e.g. 25).')
+      return
+    }
+
+    for (let i = 0; i < benchLeaders.length; i++) {
+      const leader = benchLeaders[i]
+      if (!isValidPhone(leader.mobile)) {
+        setSubmitError(`Please enter a valid mobile number for Bench Leader #${i + 1} (${leader.name || 'unnamed'}).`)
+        return
+      }
+    }
+
+    if (!isValidPhone(ref1Mobile)) {
+      setSubmitError('Please enter a valid mobile number for Reference 1.')
+      return
+    }
+    if (!isValidIntegerInRange(ref1YearsKnown, 1, 80)) {
+      setSubmitError('Please enter valid years known for Reference 1 (numbers only, 1–80).')
+      return
+    }
+
+    if (!isValidPhone(ref2Mobile)) {
+      setSubmitError('Please enter a valid mobile number for Reference 2.')
+      return
+    }
+    if (!isValidIntegerInRange(ref2YearsKnown, 1, 80)) {
+      setSubmitError('Please enter valid years known for Reference 2 (numbers only, 1–80).')
+      return
+    }
+
+    if (!noTenureAcceptance) {
+      setSubmitError('Please select an option for the performance-based tenure acceptance question.')
+      return
+    }
+
     if (!benchContactDeclaration) {
       setSubmitError('Please check the acknowledgment confirming Peers Global may contact the leaders named in your Leadership Bench.')
       return
@@ -745,12 +792,12 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
                     Year founded <span className="text-[#E11D48]">*</span>
                   </label>
                   <input
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={4}
                     value={yearFounded}
-                    onChange={(e) => setYearFounded(e.target.value)}
+                    onChange={(e) => setYearFounded(sanitizeDigitsInput(e.target.value, 4))}
                     placeholder="e.g. 2018"
-                    min="1950"
-                    max="2026"
                     required
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8] transition-all shadow-2xs"
                   />
@@ -781,9 +828,11 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
                   </label>
                   <input
                     type="text"
+                    inputMode="numeric"
+                    maxLength={6}
                     value={teamSize}
-                    onChange={(e) => setTeamSize(e.target.value)}
-                    placeholder="e.g. 25 full-time professionals"
+                    onChange={(e) => setTeamSize(sanitizeDigitsInput(e.target.value, 6))}
+                    placeholder="e.g. 25"
                     required
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8] transition-all shadow-2xs"
                   />
@@ -1439,9 +1488,11 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
                       />
                       <input
                         type="text"
+                        inputMode="numeric"
+                        maxLength={2}
                         value={ref1YearsKnown}
-                        onChange={(e) => setRef1YearsKnown(e.target.value)}
-                        placeholder="Years Known (e.g. 5 yrs) *"
+                        onChange={(e) => setRef1YearsKnown(sanitizeDigitsInput(e.target.value, 2))}
+                        placeholder="Years Known (e.g. 5) *"
                         required
                         className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs focus:outline-none focus:border-[#1D4ED8]"
                       />
@@ -1482,9 +1533,11 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
                       />
                       <input
                         type="text"
+                        inputMode="numeric"
+                        maxLength={2}
                         value={ref2YearsKnown}
-                        onChange={(e) => setRef2YearsKnown(e.target.value)}
-                        placeholder="Years Known (e.g. 7 yrs) *"
+                        onChange={(e) => setRef2YearsKnown(sanitizeDigitsInput(e.target.value, 2))}
+                        placeholder="Years Known (e.g. 7) *"
                         required
                         className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs focus:outline-none focus:border-[#1D4ED8]"
                       />

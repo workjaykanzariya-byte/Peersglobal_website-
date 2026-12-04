@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -37,6 +37,7 @@ import {
   Smile,
 } from 'lucide-react'
 import { usePageMedia } from '@/lib/hooks/use-page-media'
+import { EcosystemStatsBar } from '@/components/common/ecosystem-stats-bar'
 import { ClosingCtaSection } from '@/components/site/ClosingCtaSection'
 
 // ─── Stats Bar ────────────────────────────────────────────────────────────
@@ -290,29 +291,7 @@ export function AmbassadorClient() {
             </div>
           </div>
           {/* Floating Stats Bar */}
-          <div className="mt-8 sm:mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 items-stretch">
-            {STATS.map((stat, i) => {
-              const Icon = stat.icon
-              return (
-                <div
-                  key={i}
-                  className="h-full rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 shadow-sm backdrop-blur-xs"
-                >
-                  <div className="size-10 sm:size-12 rounded-xl bg-blue-500/20 text-sky-300 flex items-center justify-center shrink-0 border border-blue-400/30">
-                    <Icon className="size-5 sm:size-6" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold whitespace-nowrap text-white leading-tight">
-                      {stat.value}
-                    </div>
-                    <div className="text-[10px] sm:text-xs font-semibold uppercase tracking-wide sm:tracking-wider text-slate-300 mt-1 leading-snug break-words">
-                      {stat.label}
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+          <EcosystemStatsBar />
         </div>
       </section>
 

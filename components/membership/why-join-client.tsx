@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
+import { EcosystemStatsBar } from '@/components/common/ecosystem-stats-bar'
 import {
   ArrowRight,
   ChevronRight,
@@ -325,39 +326,7 @@ export function WhyJoinClient() {
           </div>
 
           {/* Floating Stats Bar */}
-          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 items-stretch">
-            {STATS.map((stat, i) => {
-              const Icon = stat.icon
-              return (
-                <div
-                  key={i}
-                  className="h-full rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <div className="size-10 sm:size-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
-                    <Icon className="size-5 sm:size-6 text-[#0062D2]" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-serif text-xl sm:text-2xl font-bold text-slate-900 leading-tight whitespace-nowrap">
-                      {stat.value}
-                    </div>
-                    <div className="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">
-                      {stat.label}
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-
-            {/* 5th Highlight Pill */}
-            <div className="col-span-2 md:col-span-4 lg:col-span-1 rounded-2xl bg-[#0B1528] text-white p-4 sm:p-5 flex items-center gap-3 shadow-md">
-              <div className="size-10 rounded-xl bg-blue-600/30 border border-blue-400/30 flex items-center justify-center shrink-0">
-                <ShieldCheck className="size-5 text-sky-400" />
-              </div>
-              <div className="text-xs font-semibold text-slate-200 leading-snug">
-                A Global Community of Entrepreneurs Built on Trust
-              </div>
-            </div>
-          </div>
+          <EcosystemStatsBar />
 
         </div>
       </section>
