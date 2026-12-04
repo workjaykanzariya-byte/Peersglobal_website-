@@ -77,6 +77,28 @@ async function fetchTableCountFromDb(
   }
 }
 
+async function fetchStatCount(path: string): Promise<number | null> {
+  try {
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), 3500)
+    const res = await fetch(`${UNITY_API_ORIGIN}${path}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+      cache: 'no-store',
+    }).finally(() => clearTimeout(timeoutId))
+
+    if (!res.ok) return null
+    const json = await res.json().catch(() => null)
+    if (json && typeof json.count === 'number' && Number.isFinite(json.count)) {
+      return json.count
+    }
+    return null
+  } catch {
+    return null
+  }
+}
+
 export async function GET() {
   const fallbackData: EcosystemMetrics = {
     lifeImpacted: { raw: 0, display: '0', label: 'Life impacted' },
@@ -93,7 +115,15 @@ export async function GET() {
     source: 'fallback',
   }
 
-  // 1. Try live Unity Backend API
+  // 1. Fetch all 5 dedicated public stats endpoints + ecosystem-metrics in parallel
+  const [lifeImpactsApi, peersApi, citiesApi, meetingsApi, dealsApi] = await Promise.all([
+    fetchStatCount('/api/v1/public/stats/life-impacts-count'),
+    fetchStatCount('/api/v1/public/stats/peers-count'),
+    fetchStatCount('/api/v1/public/stats/cities-count'),
+    fetchStatCount('/api/v1/public/stats/p2p-meetings-count'),
+    fetchStatCount('/api/v1/public/stats/business-deals-count'),
+  ])
+
   const candidateUrls = [
     `${UNITY_API_ORIGIN}/api/v1/public/ecosystem-metrics`,
     `${UNITY_API_ORIGIN}/api/v1/web/ecosystem-metrics`,
@@ -117,20 +147,20 @@ export async function GET() {
 
         if (data && typeof data === 'object') {
           const lifeImpacted = parseMetricField(
-            data.life_impacted ?? data.lifeImpacted ?? data.liveImpacts ?? data.impactsCount,
+            lifeImpactsApi ?? data.life_impacted ?? data.lifeImpacted ?? data.liveImpacts ?? data.impactsCount,
             'Life impacted',
             0
           )
           const peers = parseMetricField(
-            data.peers ?? data.peersCount,
+            peersApi ?? data.peers ?? data.peersCount,
             'Peers',
             0
           )
           const rawLeadersInput = data.leaders ?? data.leadersCount
           const rawMeetingsInput =
-            data.peer_to_peer_meetings ?? data.peerToPeerMeetings ?? data.meetingsCount
+            meetingsApi ?? data.peer_to_peer_meetings ?? data.peerToPeerMeetings ?? data.meetingsCount
           const rawDealsInput =
-            data.business_deals ?? data.businessDeals ?? data.dealsCount
+            dealsApi ?? data.business_deals ?? data.businessDeals ?? data.dealsCount
 
           const [leadersFallback, meetingsFallback, dealsFallback] = await Promise.all([
             rawLeadersInput === undefined ? fetchTableCountFromDb('admin_user_roles') : Promise.resolve(0),
@@ -165,7 +195,7 @@ export async function GET() {
             0
           )
           const presenceInCities = parseMetricField(
-            data.presence_in_cities ?? data.presenceInCities ?? data.cities ?? data.citiesCount,
+            citiesApi ?? data.presence_in_cities ?? data.presenceInCities ?? data.cities ?? data.citiesCount,
             'Presence in cities',
             0
           )
