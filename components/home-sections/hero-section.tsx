@@ -28,7 +28,7 @@ export function HeroSection() {
           <div className="fd-hero__stack">
             <div className="fd-hero__group">
               <h1 className="fd-hero__headline !text-3xl sm:!text-5xl lg:!text-[52px] !leading-[1.14] font-semibold tracking-tight text-white">
-                Welcome to Peer Advisory Community
+                <span className="brand-gradient-text">Welcome</span> to Peer Advisory Community
               </h1>
 
               <p className="fd-hero__sub !text-base sm:!text-xl text-slate-200 font-normal !leading-relaxed">
