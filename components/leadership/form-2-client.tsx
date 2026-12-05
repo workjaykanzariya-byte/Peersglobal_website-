@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
 import {
@@ -384,6 +384,13 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
 
   const benchGuide = getBenchGuide()
 
+  const benchSectionRef = useRef<HTMLDivElement>(null)
+  const [validationPopup, setValidationPopup] = useState<{
+    title: string
+    message: string
+    scrollToBench?: boolean
+  } | null>(null)
+
   // Submit full Form 2
   const handleSubmitForm = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -400,9 +407,14 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
     }
 
     if (benchLeaders.length < benchGuide.minCount) {
-      setSubmitError(
-        `As an applicant for ${candidate?.role_name || 'this role'}, you must name at least ${benchGuide.minCount} ${benchGuide.mustName} in the Leadership Bench (currently ${benchLeaders.length}/${benchGuide.minCount}).`
-      )
+      const msg = `As an applicant for ${candidate?.role_name || 'this role'}, you need to add at least ${benchGuide.minCount} ${benchGuide.mustName} in the Leadership Bench (currently ${benchLeaders.length}/${benchGuide.minCount}).`
+      setSubmitError(msg)
+      setValidationPopup({
+        title: `Minimum ${benchGuide.minCount} ${benchGuide.mustName} Required`,
+        message: msg,
+        scrollToBench: true,
+      })
+      benchSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
     }
 
@@ -1079,7 +1091,11 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
             </div>
 
             {/* 4. LEADERSHIP BENCH: WHO WILL YOU BRING? */}
-            <div className="bg-white border border-[#DDE3EE] rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col gap-5">
+            <div
+              ref={benchSectionRef}
+              id="sec-bench"
+              className="bg-white border border-[#DDE3EE] rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col gap-5 scroll-mt-28"
+            >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2.5">
                   <Users className="w-5 h-5 text-[#1D4ED8]" />
