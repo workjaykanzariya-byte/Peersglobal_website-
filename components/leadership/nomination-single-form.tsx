@@ -687,6 +687,7 @@ export function NominationSingleForm() {
 
   // Missing items tracker for the sticky bottom bar
   const missingItems: Array<{ label: string; href: string }> = []
+  if (!selectedRoleKey) missingItems.push({ label: 'target leadership role', href: '#sec-identify' })
   if (!isVerified) missingItems.push({ label: 'identity verification (OTP)', href: '#sec-identify' })
   if (!selectedCity.trim()) missingItems.push({ label: 'target city/district', href: '#sec-identify' })
   if (!fullName.trim()) missingItems.push({ label: 'your full name', href: '#sec-profile' })
@@ -1183,27 +1184,32 @@ export function NominationSingleForm() {
 
                 {!isVerified ? (
                   <div className="flex flex-col gap-3">
+                    {!selectedRoleKey && (
+                      <div className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2">
+                        Please select a target leadership role above before verifying your email.
+                      </div>
+                    )}
                     <div className="flex flex-col sm:flex-row gap-2.5">
                       <input
                         type="email"
-                        disabled={otpSent || isSendingOtp}
+                        disabled={!selectedRoleKey || otpSent || isSendingOtp}
                         value={contactInput}
                         onChange={(e) => setContactInput(e.target.value)}
                         onKeyDown={(e) => {
-                          if (e.key === 'Enter' && !otpSent && contactInput.trim()) {
+                          if (e.key === 'Enter' && selectedRoleKey && !otpSent && contactInput.trim()) {
                             e.preventDefault()
                             handleCheckAndProceed()
                           }
                         }}
                         placeholder="Email address"
-                        className="flex-1 h-11 px-3.5 bg-white border border-[#8190A7] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-slate-100"
+                        className="flex-1 h-11 px-3.5 bg-white border border-[#8190A7] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-slate-100 disabled:cursor-not-allowed"
                       />
                       {!otpSent ? (
                         <button
                           type="button"
-                          disabled={isSendingOtp || !contactInput.trim()}
+                          disabled={!selectedRoleKey || isSendingOtp || !contactInput.trim()}
                           onClick={handleCheckAndProceed}
-                          className="h-11 px-6 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold transition-all disabled:opacity-50 shrink-0"
+                          className="h-11 px-6 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                         >
                           {isSendingOtp ? 'Checking...' : 'Enter'}
                         </button>
