@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { GalaxyButton } from '@/components/ui/galaxy-button'
 import {
   sanitizeDigitsInput,
   isValidIntegerInRange,
@@ -398,8 +399,19 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
       return
     }
 
+    if (benchLeaders.length < benchGuide.minCount) {
+      setSubmitError(
+        `As an applicant for ${candidate?.role_name || 'this role'}, you must name at least ${benchGuide.minCount} ${benchGuide.mustName} in the Leadership Bench (currently ${benchLeaders.length}/${benchGuide.minCount}).`
+      )
+      return
+    }
+
     for (let i = 0; i < benchLeaders.length; i++) {
       const leader = benchLeaders[i]
+      if (!leader.name.trim() || !leader.city.trim() || !leader.industry.trim() || !leader.relationship.trim()) {
+        setSubmitError(`Please complete all required fields for Bench Leader #${i + 1}.`)
+        return
+      }
       if (!isValidPhone(leader.mobile)) {
         setSubmitError(`Please enter a valid mobile number for Bench Leader #${i + 1} (${leader.name || 'unnamed'}).`)
         return
@@ -1079,13 +1091,16 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
                   </div>
                 </div>
 
-                <button
+                <GalaxyButton
                   type="button"
                   onClick={handleAddBenchLeader}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-blue-200 bg-blue-50 text-[#1D4ED8] hover:bg-blue-100 text-xs font-bold transition-all cursor-pointer w-fit"
+                  variant="gradient-white"
+                  size="sm"
+                  icon={<Plus className="w-3.5 h-3.5" />}
+                  className="shrink-0 w-fit text-xs font-bold"
                 >
-                  <Plus className="w-4 h-4" /> Add Leader
-                </button>
+                  Add Leader
+                </GalaxyButton>
               </div>
 
               {/* Dynamic Role Bench Guidance Banner */}
