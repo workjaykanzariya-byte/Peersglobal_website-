@@ -1705,6 +1705,46 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
             </div>
           </form>
         )}
+
+        {validationPopup && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+            role="dialog"
+            aria-modal="true"
+          >
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+              <div className="flex items-start gap-3">
+                <div className="size-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0">
+                  <AlertCircle className="w-5 h-5 text-rose-600" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold text-slate-900">
+                    {validationPopup.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {validationPopup.message}
+                  </p>
+                </div>
+              </div>
+              <div className="flex justify-end pt-2">
+                <GalaxyButton
+                  type="button"
+                  variant="gradient-white"
+                  size="sm"
+                  onClick={() => {
+                    const shouldScroll = validationPopup.scrollToBench
+                    setValidationPopup(null)
+                    if (shouldScroll) {
+                      benchSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    }
+                  }}
+                >
+                  Go to Leadership Bench
+                </GalaxyButton>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
