@@ -26,7 +26,13 @@ export async function POST(req: Request) {
       business_name: String(body.business_name || body.organisation_name || body.businessName || '').trim(),
       whatsapp_mobile: String(body.whatsapp_mobile || body.whatsapp || body.whatsappMobile || '').trim(),
       email: String(body.email || '').trim().toLowerCase(),
-      city_state: String(body.city_state || body.cityState || '').trim(),
+      city_state: String(
+        body.city_state ||
+          body.cityState ||
+          body.location_label ||
+          [body.city, body.state].filter(Boolean).join(', ') ||
+          ''
+      ).trim(),
       profile_picture_url: String(body.profile_picture_url || body.profilePhoto || '').trim(),
       business_logo_url: String(body.business_logo_url || body.businessLogo || '').trim() || undefined,
       master_category_id: String(body.master_category_id || body.masterCategoryId || '').trim(),
