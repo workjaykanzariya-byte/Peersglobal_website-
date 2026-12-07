@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -323,6 +323,15 @@ export function AwardsClient() {
                     className="text-xs sm:text-sm font-semibold uppercase tracking-wider"
                   >
                     Download Unity App
+                  </GalaxyButton>
+
+                  <GalaxyButton
+                    href="/awards/nominate"
+                    variant="gradient-white"
+                    size="lg"
+                    className="text-xs sm:text-sm font-semibold uppercase tracking-wider"
+                  >
+                    Nominate for an Award
                   </GalaxyButton>
 
                   <GalaxyButton
