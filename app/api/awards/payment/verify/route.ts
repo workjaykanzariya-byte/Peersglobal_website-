@@ -42,24 +42,18 @@ export async function POST(req: Request) {
       )
     }
 
-    const prepared = prepareNomination(body)
-    if (!prepared.ok) {
-      return NextResponse.json({ success: false, message: prepared.message }, { status: 400 })
-    }
-
-    const d = prepared.data
     const payload = {
-      full_name: d.fullName,
-      business_name: d.organisationName,
-      whatsapp_mobile: d.mobile,
-      email: d.email,
-      city_state: d.locationLabel,
-      profile_picture_url: d.profilePhoto,
-      business_logo_url: d.businessLogo,
-      master_category_id: d.masterCategoryId,
-      sub_category_id: d.subCategoryId,
-      award_type: d.awardType,
-      ...(d.packageKey ? { package_key: d.packageKey } : {}),
+      full_name: String(body.full_name || '').trim(),
+      business_name: String(body.business_name || body.organisation_name || '').trim(),
+      whatsapp_mobile: String(body.whatsapp_mobile || body.mobile || '').trim(),
+      email: String(body.email || '').trim().toLowerCase(),
+      city_state: String(body.city_state || body.location_label || '').trim(),
+      profile_picture_url: String(body.profile_picture_url || body.profile_photo_url || body.profile_photo || '').trim(),
+      business_logo_url: String(body.business_logo_url || body.business_logo || '').trim() || null,
+      master_category_id: String(body.master_category_id || '').trim(),
+      sub_category_id: String(body.sub_category_id || '').trim(),
+      award_type: 'rated',
+      package_key: String(body.package_key || '').trim(),
       payment_order_id: orderId,
       payment_reference: paymentId,
     }
@@ -84,15 +78,15 @@ export async function POST(req: Request) {
       success: true,
       nomination_id: record?.id,
       application_number: record?.application_number,
-      full_name: record?.full_name || d.fullName,
-      organisation_name: record?.business_name || d.organisationName,
-      master_category_name: record?.master_category?.name || d.masterCategoryName,
-      sub_category_name: record?.sub_category?.name || d.subCategoryName,
-      award_type: d.awardType,
-      package_name: d.packageName,
-      base_amount: record?.base_amount ?? d.baseAmount,
-      gst_amount: record?.gst_amount ?? d.gstAmount,
-      total_amount: record?.total_amount ?? d.totalAmount,
+      full_name: record?.full_name || payload.full_name,
+      organisation_name: record?.business_name || payload.business_name,
+      master_category_name: record?.master_category?.name || String(body.master_category_name || ''),
+      sub_category_name: record?.sub_category?.name || String(body.sub_category_name || ''),
+      award_type: 'rated',
+      package_name: String(body.package_name || payload.package_key),
+      base_amount: record?.base_amount ?? 0,
+      gst_amount: record?.gst_amount ?? 0,
+      total_amount: record?.total_amount ?? 0,
       payment_id: paymentId,
       data: record,
     })
