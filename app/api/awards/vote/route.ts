@@ -38,13 +38,36 @@ export async function GET(req: Request) {
         { cache: 'no-store', headers: { Accept: 'application/json' } }
       )
       const json = await res.json().catch(() => ({}))
-      if (!res.ok || json?.success === false || !json?.data) {
+      if (res.ok && json?.success !== false && json?.data) {
+        return NextResponse.json({ success: true, nominee: mapNominee(json.data) })
+      }
+
+      // Fallback: match by slugified nominee name (e.g. /awards/vote/hardik-parmar)
+      const slug = nominationId.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+      const listRes = await fetch(`${UNITY_API_ORIGIN}/api/v1/public/awards/nominations?per_page=200`, {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+      })
+      const listJson = listRes.ok ? await listRes.json().catch(() => ({})) : {}
+      const list = Array.isArray(listJson?.data?.data)
+        ? listJson.data.data
+        : Array.isArray(listJson?.data)
+          ? listJson.data
+          : []
+      const matched = list.find((item: Record<string, unknown>) => {
+        const itemSlug = String(item.full_name || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+        return itemSlug === slug || String(item.application_number || '').toLowerCase() === nominationId.toLowerCase()
+      })
+      if (!matched) {
         return NextResponse.json(
           { success: false, message: json?.message || 'Nomination was not found.' },
-          { status: res.status || 404 }
+          { status: 404 }
         )
       }
-      return NextResponse.json({ success: true, nominee: mapNominee(json.data) })
+      return NextResponse.json({ success: true, nominee: mapNominee(matched) })
     }
 
     const res = await fetch(`${UNITY_API_ORIGIN}/api/v1/public/awards/nominations`, {

@@ -1,25 +1,13 @@
-import type { Metadata } from 'next'
-import { Suspense } from 'react'
-import { AwardVoteClient } from '@/components/awards/award-vote-client'
+import { AwardVoteCard } from '@/components/awards/award-vote-card'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = {
-  title: 'Vote for an Award Nominee | Peers Global',
-  description: 'Vote for an approved Peers Global award nominee.',
-  alternates: { canonical: 'https://peersglobal.com/awards/vote' },
-}
-
-export default function AwardVotePage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#F3F5FA] flex items-center justify-center text-sm text-slate-500">
-          Loading voting booth...
-        </div>
-      }
-    >
-      <AwardVoteClient />
-    </Suspense>
-  )
+export default async function AwardVotePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ nomination?: string; id?: string }>
+}) {
+  const params = await searchParams
+  const identifier = (params.nomination || params.id || '').trim()
+  return <AwardVoteCard identifier={identifier} />
 }
