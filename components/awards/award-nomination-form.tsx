@@ -509,7 +509,7 @@ export function AwardNominationForm() {
             <div className="space-y-2">
               <h1 className="text-3xl tracking-tight text-[#0F172A]">Nomination submitted</h1>
               <p className="text-base text-slate-600 max-w-lg leading-relaxed">
-                Thank you, <strong className="text-slate-900">{receipt.full_name.split(' ')[0]}</strong>. Your nomination for{' '}
+                Thank you, <strong className="text-slate-900">{(receipt.full_name || 'Nominee').split(' ')[0]}</strong>. Your nomination for{' '}
                 <span className="brand-gradient-text font-medium">{receipt.sub_category_name}</span> has been received.
               </p>
             </div>
