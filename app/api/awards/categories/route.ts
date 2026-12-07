@@ -33,17 +33,22 @@ async function loadAwardPackages() {
       ? json.packages
       : []
 
+  const seen = new Set<string>()
   return rawList
     .filter((pkg) => pkg && pkg.is_active !== false)
     .map((pkg) => {
-      const base = Number(pkg.base_price ?? pkg.base_amount ?? 0)
-      const gstRate = Number(pkg.gst_rate ?? 18)
-      const gst = Number(pkg.gst_amount ?? Math.round((base * gstRate) / 100))
-      const total = Number(pkg.total_price ?? pkg.total_amount ?? base + gst)
+      const toNum = (v: unknown, fallback = 0) => {
+        const n = Number(v)
+        return Number.isFinite(n) ? n : fallback
+      }
+      const base = toNum(pkg.base_price ?? pkg.base_amount ?? 0, 0)
+      const gstRate = toNum(pkg.gst_rate ?? 18, 18)
+      const gst = toNum(pkg.gst_amount ?? Math.round(base * (gstRate / 100)), 0)
+      const total = toNum(pkg.total_price ?? pkg.total_amount ?? base + gst, base + gst)
       return {
-        key: String(pkg.key || pkg.package_key || pkg.id || ''),
-        name: String(pkg.name || ''),
-        tagline: String(pkg.tagline || ''),
+        key: String(pkg.key ?? pkg.package_key ?? pkg.id ?? '').trim(),
+        name: String(pkg.name ?? '').trim(),
+        tagline: String(pkg.tagline ?? ''),
         base_amount: base,
         gst_rate: gstRate,
         gst_amount: gst,
@@ -51,7 +56,13 @@ async function loadAwardPackages() {
         features: Array.isArray(pkg.features) ? pkg.features : [],
       }
     })
-    .filter((pkg) => pkg.key && pkg.name)
+    .filter((pkg) => {
+      if (!pkg.key || !pkg.name) return false
+      const dedupeKey = pkg.name.toLowerCase()
+      if (seen.has(dedupeKey)) return false
+      seen.add(dedupeKey)
+      return true
+    })
 }
 
 export async function GET() {
