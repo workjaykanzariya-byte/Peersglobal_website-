@@ -26,9 +26,9 @@ export async function POST(req: Request) {
     const otp = String(body.otp || '').trim()
     const contact = String(body.contact || body.email || '').trim().toLowerCase()
 
-    if (!verificationId || !otp) {
+    if ((!contact && !verificationId) || !otp) {
       return NextResponse.json(
-        { success: false, message: 'Verification ID and OTP are required.' },
+        { success: false, message: 'Email and OTP are required.' },
         { status: 400 }
       )
     }
