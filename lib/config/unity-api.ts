@@ -14,7 +14,7 @@ export const UNITY_API_ORIGIN =
   normalizeOrigin(process.env.LARAVEL_API_BASE_URL) ||
   normalizeOrigin(process.env.NEXT_PUBLIC_API_URL) ||
   normalizeOrigin(process.env.NEXT_PUBLIC_API_BASE_URL) ||
-  'https://dev.peersunity.com'
+  'https://peersunity.com'
 
 export const UNITY_LEADERSHIP_API_BASE = (
   process.env.NEXT_PUBLIC_LEADERSHIP_API_BASE_URL ||
