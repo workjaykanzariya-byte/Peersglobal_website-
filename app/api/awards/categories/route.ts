@@ -53,6 +53,9 @@ async function loadAwardPackages() {
         gst_rate: gstRate,
         gst_amount: gst,
         total_amount: total,
+        baseRupees: base,
+        gstRupees: gst,
+        totalRupees: total,
         features: Array.isArray(pkg.features) ? pkg.features : [],
       }
     })
