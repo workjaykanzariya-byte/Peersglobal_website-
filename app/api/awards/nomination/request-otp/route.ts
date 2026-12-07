@@ -23,6 +23,7 @@ export async function POST(req: Request) {
     }
 
     const endpoints = [
+      `${UNITY_API_ORIGIN}/api/v1/public/awards/request-otp`,
       `${UNITY_API_ORIGIN}/api/v1/awards/public/verification/request-otp`,
       `${UNITY_API_ORIGIN}/api/v1/leadership/public/verification/nomination/request-otp`,
     ]
