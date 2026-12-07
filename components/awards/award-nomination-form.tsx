@@ -570,12 +570,6 @@ export function AwardNominationForm() {
               </div>
             </div>
 
-            <p className="text-xs text-slate-500 max-w-md leading-relaxed">
-              There is no jury form for awards. After admin approval, the creative and voting links open directly at{' '}
-              <span className="font-semibold text-slate-700">/awards/creative/{receipt.nomination_id}</span> and{' '}
-              <span className="font-semibold text-slate-700">/awards/vote?nomination={receipt.nomination_id}</span>.
-            </p>
-
             <div className="flex flex-wrap gap-3 mt-2">
               <Link
                 href="/awards"
