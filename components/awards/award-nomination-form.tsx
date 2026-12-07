@@ -180,10 +180,10 @@ export function AwardNominationForm() {
   const [submitError, setSubmitError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (submitError) {
+    if (submitError || receipt) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
-  }, [submitError])
+  }, [submitError, receipt])
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [pendingNominationId, setPendingNominationId] = useState('')
   const [receipt, setReceipt] = useState<Receipt | null>(null)
