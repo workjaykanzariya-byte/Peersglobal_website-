@@ -188,9 +188,10 @@ export function AwardNominationForm() {
     }
   }, [submitError, receipt])
 
+  const [packages, setPackages] = useState(AWARD_PACKAGES)
   const master = categories.find((item) => item.id === masterId) || null
   const sub = master?.sub_categories.find((item) => item.id === subId) || null
-  const selectedPackage = getAwardPackage(packageKey)
+  const selectedPackage = packages.find((item) => item.key === packageKey) || null
   const selectionReady = Boolean(master && sub && awardType && (awardType === 'honorary' || selectedPackage))
   const phoneDigits = digitsOnly(whatsapp)
   const phoneValid = phoneDigits.length >= 10 && phoneDigits.length <= 15
@@ -205,11 +206,14 @@ export function AwardNominationForm() {
 
   useEffect(() => {
     let active = true
-    fetch('/api/awards/categories')
+    fetch('/api/awards/categories', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (!active) return
         setCategories(Array.isArray(data.categories) ? data.categories : [])
+        if (Array.isArray(data.packages) && data.packages.length > 0) {
+          setPackages(data.packages)
+        }
         if (!data.success && data.message) setCategoriesError(data.message)
       })
       .catch(() => {
@@ -697,7 +701,7 @@ export function AwardNominationForm() {
                     Rated Awards Package <span className="text-red-500">*</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {AWARD_PACKAGES.map((pkg) => {
+                    {packages.map((pkg) => {
                       const active = packageKey === pkg.key
                       return (
                         <button
