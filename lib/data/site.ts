@@ -153,6 +153,7 @@ export const HEADER_NAV: NavItem[] = [
       { label: 'Executive Director', href: '/leadership/executive-director', desc: 'Area / District / State / Country leadership', phase: 1 },
       { label: 'Ambassador', href: '/leadership/ambassadors', desc: 'Carrying the name into rooms where it is not yet known', phase: 1 },
       { label: 'Apply for leadership', href: '/leadership/nominate', desc: 'File nomination across 10 leadership positions', phase: 1 },
+      { label: 'Apply for Award', href: '/awards', desc: 'Nominate for Honorary & Rated Awards', phase: 1 },
     ],
   },
   {
@@ -364,6 +365,7 @@ export const FOOTER_BANDS: FooterBand[] = [
           { label: 'Executive Director', href: '/leadership/executive-director', phase: 'P1', headerShared: true },
           { label: 'Ambassadors', href: '/leadership/ambassadors', phase: 'P1', headerShared: true },
           { label: 'Apply for leadership', href: '/leadership/nominate', phase: 'P1', headerShared: true },
+          { label: 'Apply for Award', href: '/awards', phase: 'P1', headerShared: true },
           { label: 'Global Advisory Board', href: '/leadership/global-advisors', phase: 'P2', headerShared: true },
         ],
       },
@@ -417,6 +419,7 @@ export const FOOTER_BANDS: FooterBand[] = [
         title: 'Recognition',
         links: [
           { label: 'Awards & Recognition', href: '/awards', phase: 'P2', headerShared: true },
+          { label: 'Nominate for an Award', href: '/awards/nominate', phase: 'P2' },
           { label: 'Award Categories', href: '/awards/categories', phase: 'P2' },
           { label: 'Past Winners', href: '/awards/winners', phase: 'P2' },
           { label: 'Impact Creators', href: '/awards/impact-creators', phase: 'P2' },

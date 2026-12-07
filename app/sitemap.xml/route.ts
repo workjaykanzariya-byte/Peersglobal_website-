@@ -44,6 +44,8 @@ const STATIC_ROUTES = [
   '/leadership',
   '/leadership/advisory-board',
   '/awards',
+  '/awards/nominate',
+  '/awards/vote',
   '/events/speak',
   '/newsroom',
   '/brand',
