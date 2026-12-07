@@ -148,9 +148,12 @@ export function AwardVoteCard({ identifier }: { identifier: string }) {
                 </div>
               </div>
 
-              {/* Status Pill */}
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-center text-xs font-semibold text-emerald-700">
-                ● Official Voting Open
+              {/* Award Category Banner */}
+              <div className="rounded-xl border border-[#DDE3EE] bg-[#F8FAFC] px-4 py-3 text-center">
+                <span className="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#EC4899] bg-clip-text text-transparent">
+                  {nominee.master_category_name}
+                  {nominee.sub_category_name ? ` · ${nominee.sub_category_name}` : ''}
+                </span>
               </div>
 
               {voted ? (
@@ -163,12 +166,6 @@ export function AwardVoteCard({ identifier }: { identifier: string }) {
                 </div>
               ) : (
                 <>
-                  <div className="flex items-center justify-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE3EE] bg-[#F8FAFC] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">
-                      <Sparkles className="w-3 h-3" /> Cast Your Vote
-                    </span>
-                  </div>
-
                   {error && (
                     <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
                       {error}
