@@ -11,7 +11,27 @@ export async function GET(req: Request) {
       cache: 'no-store',
     })
     const data = await res.json().catch(() => ({}))
-    return NextResponse.json(data, { status: res.status })
+    if (!res.ok) {
+      return NextResponse.json(data, { status: res.status })
+    }
+    const rec = data?.data || data || {}
+    return NextResponse.json(
+      {
+        ...data,
+        success: true,
+        id: rec.id,
+        application_number: rec.application_number || '',
+        full_name: rec.full_name || payload.full_name,
+        organisation_name: rec.business_name || rec.organisation_name || payload.business_name,
+        master_category_name: rec.master_category?.name || rec.master_category_name || '',
+        sub_category_name: rec.sub_category?.name || rec.sub_category_name || '',
+        base_amount: Number(rec.base_amount || 0),
+        gst_amount: Number(rec.gst_amount || 0),
+        total_amount: Number(rec.total_amount || 0),
+        payment_id: rec.payment_reference || rec.payment_id || null,
+      },
+      { status: res.status }
+    )
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Could not fetch nominations.'
     return NextResponse.json({ success: false, message }, { status: 500 })
@@ -50,7 +70,27 @@ export async function POST(req: Request) {
       cache: 'no-store',
     })
     const data = await res.json().catch(() => ({}))
-    return NextResponse.json(data, { status: res.status })
+    if (!res.ok) {
+      return NextResponse.json(data, { status: res.status })
+    }
+    const rec = data?.data || data || {}
+    return NextResponse.json(
+      {
+        ...data,
+        success: true,
+        id: rec.id,
+        application_number: rec.application_number || '',
+        full_name: rec.full_name || payload.full_name,
+        organisation_name: rec.business_name || rec.organisation_name || payload.business_name,
+        master_category_name: rec.master_category?.name || rec.master_category_name || '',
+        sub_category_name: rec.sub_category?.name || rec.sub_category_name || '',
+        base_amount: Number(rec.base_amount || 0),
+        gst_amount: Number(rec.gst_amount || 0),
+        total_amount: Number(rec.total_amount || 0),
+        payment_id: rec.payment_reference || rec.payment_id || null,
+      },
+      { status: res.status }
+    )
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Could not submit the nomination.'
     console.error('[awards/nominations]', err)
