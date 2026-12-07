@@ -53,6 +53,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           verification_id: verificationId,
           otp,
+          email: contact,
           contact,
           contact_type: 'email',
         }),
