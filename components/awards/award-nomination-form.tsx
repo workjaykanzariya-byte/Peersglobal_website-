@@ -460,6 +460,7 @@ export function AwardNominationForm() {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
+                ...payload,
                 nomination_id: order.nomination_id,
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
