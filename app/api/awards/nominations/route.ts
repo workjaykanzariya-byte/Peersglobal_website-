@@ -1,31 +1,53 @@
 import { NextResponse } from 'next/server'
-import {
-  errorStatus,
-  prepareNomination,
-  saveHonoraryNomination,
-} from '@/lib/awards/nomination'
+import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
+
+export async function GET(req: Request) {
+  try {
+    const { search } = new URL(req.url)
+    const res = await fetch(`${UNITY_API_ORIGIN}/api/v1/public/awards/nominations${search}`, {
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+    })
+    const data = await res.json().catch(() => ({}))
+    return NextResponse.json(data, { status: res.status })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Could not fetch nominations.'
+    return NextResponse.json({ success: false, message }, { status: 500 })
+  }
+}
 
 export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => ({}))
-    const prepared = prepareNomination(body)
-    if (!prepared.ok) {
-      return NextResponse.json({ success: false, message: prepared.message }, { status: 400 })
-    }
-    if (prepared.data.awardType !== 'honorary') {
-      return NextResponse.json(
-        { success: false, message: 'Rated Awards must be completed through payment checkout.' },
-        { status: 400 }
-      )
+    const payload = {
+      full_name: String(body.full_name || body.fullName || '').trim(),
+      business_name: String(body.business_name || body.organisation_name || body.businessName || '').trim(),
+      whatsapp_mobile: String(body.whatsapp_mobile || body.whatsapp || body.whatsappMobile || '').trim(),
+      email: String(body.email || '').trim().toLowerCase(),
+      city_state: String(body.city_state || body.cityState || '').trim(),
+      profile_picture_url: String(body.profile_picture_url || body.profilePhoto || '').trim(),
+      business_logo_url: String(body.business_logo_url || body.businessLogo || '').trim() || undefined,
+      master_category_id: String(body.master_category_id || body.masterCategoryId || '').trim(),
+      sub_category_id: String(body.sub_category_id || body.subCategoryId || '').trim(),
+      award_type: String(body.award_type || body.awardType || 'honorary').trim(),
+      package_key: body.package_key || body.packageKey || undefined,
+      payment_order_id: body.payment_order_id || body.paymentOrderId || undefined,
+      payment_reference: body.payment_reference || body.paymentReference || undefined,
     }
 
-    const result = await saveHonoraryNomination(prepared.data)
-    return NextResponse.json(result)
+    const res = await fetch(`${UNITY_API_ORIGIN}/api/v1/public/awards/nominations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      cache: 'no-store',
+    })
+    const data = await res.json().catch(() => ({}))
+    return NextResponse.json(data, { status: res.status })
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Could not submit the nomination.'
     console.error('[awards/nominations]', err)
-    return NextResponse.json({ success: false, message }, { status: errorStatus(err) })
+    return NextResponse.json({ success: false, message }, { status: 500 })
   }
 }

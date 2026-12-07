@@ -1,6 +1,4 @@
-import pool from '@/lib/db'
 import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
-import { ensureAwardTables } from '@/lib/awards/schema'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,30 +16,25 @@ export async function GET(
     const id = rawId?.trim()
     if (!id) return new Response('Missing creative ID', { status: 400 })
 
-    await ensureAwardTables()
-    const result = await pool.query(
-      `SELECT id::text, full_name, status, profile_photo_url, profile_snapshot
-       FROM public.award_nominations
-       WHERE id::text = $1 OR application_number = $1
-       LIMIT 1`,
-      [id]
-    )
-    const row = result.rows[0]
-    if (!row) return new Response('Creative not found', { status: 404 })
-    if (row.status !== 'approved') {
-      return new Response('This creative is available after the nomination is approved.', { status: 403 })
+    const res = await fetch(`${UNITY_API_ORIGIN}/api/v1/public/awards/creative/${encodeURIComponent(id)}`, {
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+    })
+    if (!res.ok) {
+      return new Response('Creative not found', { status: res.status === 403 ? 403 : 404 })
     }
+
+    const json = await res.json().catch(() => ({}))
+    const data = json?.data || json
 
     const { searchParams } = new URL(req.url)
     const isDownload = searchParams.get('download') === '1' || searchParams.get('action') === 'download'
-    const disposition = `${isDownload ? 'attachment' : 'inline'}; filename="${filename(row.full_name || 'Nominee')}"`
+    const disposition = `${isDownload ? 'attachment' : 'inline'}; filename="${filename(data?.full_name || 'Nominee')}"`
 
-    const snapshot = row.profile_snapshot && typeof row.profile_snapshot === 'object' ? row.profile_snapshot : {}
-    const creativeUrl = typeof snapshot.creative_url === 'string' ? snapshot.creative_url : ''
     const targets = [
-      creativeUrl,
-      `${UNITY_API_ORIGIN}/storage/creatives/awards/nomination_${row.id}.png`,
-      typeof row.profile_photo_url === 'string' ? row.profile_photo_url : '',
+      typeof data?.creative_link === 'string' ? data.creative_link : '',
+      `${UNITY_API_ORIGIN}/storage/creatives/awards/nomination_${data?.nomination_id || id}.png`,
+      typeof data?.profile_picture_url === 'string' ? data.profile_picture_url : '',
     ].filter((url) => url.startsWith('http') || url.startsWith('data:image/'))
 
     for (const target of targets) {
