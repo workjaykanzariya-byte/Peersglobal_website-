@@ -42,18 +42,24 @@ export async function POST(req: Request) {
       )
     }
 
+    const store = (globalThis as Record<string, unknown>).__awardOrderPayloads as
+      | Map<string, Record<string, unknown>>
+      | undefined
+    const stored = store?.get(orderId) || {}
+    const merged = { ...stored, ...body }
+
     const payload = {
-      full_name: String(body.full_name || '').trim(),
-      business_name: String(body.business_name || body.organisation_name || '').trim(),
-      whatsapp_mobile: String(body.whatsapp_mobile || body.mobile || '').trim(),
-      email: String(body.email || '').trim().toLowerCase(),
-      city_state: String(body.city_state || body.location_label || '').trim(),
-      profile_picture_url: String(body.profile_picture_url || body.profile_photo_url || body.profile_photo || '').trim(),
-      business_logo_url: String(body.business_logo_url || body.business_logo || '').trim() || null,
-      master_category_id: String(body.master_category_id || '').trim(),
-      sub_category_id: String(body.sub_category_id || '').trim(),
+      full_name: String(merged.full_name || '').trim(),
+      business_name: String(merged.business_name || merged.organisation_name || '').trim(),
+      whatsapp_mobile: String(merged.whatsapp_mobile || merged.mobile || '').trim(),
+      email: String(merged.email || '').trim().toLowerCase(),
+      city_state: String(merged.city_state || merged.location_label || '').trim(),
+      profile_picture_url: String(merged.profile_picture_url || merged.profile_photo_url || merged.profile_photo || '').trim(),
+      business_logo_url: String(merged.business_logo_url || merged.business_logo || '').trim() || null,
+      master_category_id: String(merged.master_category_id || '').trim(),
+      sub_category_id: String(merged.sub_category_id || '').trim(),
       award_type: 'rated',
-      package_key: String(body.package_key || '').trim(),
+      package_key: String(merged.package_key || '').trim(),
       payment_order_id: orderId,
       payment_reference: paymentId,
     }
