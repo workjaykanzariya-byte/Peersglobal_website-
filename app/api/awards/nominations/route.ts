@@ -22,7 +22,7 @@ export async function POST(req: Request) {
     const payload = {
       full_name: d.fullName,
       business_name: d.organisationName,
-      whatsapp_mobile: d.mobileNumber,
+      whatsapp_mobile: d.mobile,
       email: d.email,
       city_state: d.locationLabel,
       profile_picture_url: d.profilePhotoUrl,
