@@ -136,6 +136,7 @@ function groupFlat(rows: Record<string, unknown>[]): AwardMasterCategory[] {
 
 async function fetchUnityCategories(): Promise<AwardMasterCategory[]> {
   const paths = [
+    '/api/v1/public/awards/meta',
     '/api/v1/awards/public/categories',
     '/api/v1/awards/public/master-categories',
     '/api/v1/awards/master-categories',
