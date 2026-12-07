@@ -178,6 +178,12 @@ export function AwardNominationForm() {
   const logoInputRef = useRef<HTMLInputElement>(null)
 
   const [submitError, setSubmitError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (submitError) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }, [submitError])
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [pendingNominationId, setPendingNominationId] = useState('')
   const [receipt, setReceipt] = useState<Receipt | null>(null)
