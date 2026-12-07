@@ -98,6 +98,13 @@ export async function POST(req: Request) {
       )
     }
 
+    const store = (globalThis as Record<string, unknown>).__awardOrderPayloads as
+      | Map<string, Record<string, unknown>>
+      | undefined
+    const map = store || new Map<string, Record<string, unknown>>()
+    ;(globalThis as Record<string, unknown>).__awardOrderPayloads = map
+    map.set(rzpOrder.id, body)
+
     return NextResponse.json({
       success: true,
       key_id: keyId,
