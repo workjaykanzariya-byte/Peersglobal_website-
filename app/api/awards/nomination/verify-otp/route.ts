@@ -109,8 +109,11 @@ export async function POST(req: Request) {
     let profile: Record<string, unknown> | null = otpProfile
 
     if (contact && !profile) {
-      try {
-        const liveRes = await fetch(`${UNITY_API_ORIGIN}/api/v1/leadership/public/check-member`, {
+      const checkOrigins = Array.from(new Set([UNITY_API_ORIGIN, 'https://unity.peersglobal.com']))
+      for (const origin of checkOrigins) {
+        if (profile) break
+        try {
+          const liveRes = await fetch(`${origin}/api/v1/leadership/public/check-member`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -140,8 +143,9 @@ export async function POST(req: Request) {
             }
           }
         }
-      } catch (err) {
-        console.warn('[awards/verify-otp] member lookup skipped:', err)
+        } catch (err) {
+          console.warn('[awards/verify-otp] member lookup skipped:', err)
+        }
       }
 
       if (!profile) {
