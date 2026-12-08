@@ -189,6 +189,19 @@ export function AwardNominationForm() {
   }, [submitError, receipt])
 
   const [packages, setPackages] = useState(AWARD_PACKAGES)
+  const [awardTypes, setAwardTypes] = useState<
+    Array<{
+      key: 'honorary' | 'rated'
+      badge?: string
+      title?: string
+      label?: string
+      description?: string
+      features?: string[]
+    }>
+  >([
+    { key: 'honorary', badge: '100% FREE', title: 'Honorary Awards', description: 'Free — ₹0', features: [] },
+    { key: 'rated', badge: 'RATED CHALLENGE', title: 'Rated Awards', description: 'Paid — choose a package', features: [] },
+  ])
   const master = categories.find((item) => item.id === masterId) || null
   const sub = master?.sub_categories.find((item) => item.id === subId) || null
   const selectedPackage = packages.find((item) => item.key === packageKey) || null
@@ -213,6 +226,9 @@ export function AwardNominationForm() {
         setCategories(Array.isArray(data.categories) ? data.categories : [])
         if (Array.isArray(data.packages) && data.packages.length > 0) {
           setPackages(data.packages)
+        }
+        if (Array.isArray(data.award_types) && data.award_types.length > 0) {
+          setAwardTypes(data.award_types)
         }
         if (!data.success && data.message) setCategoriesError(data.message)
       })
@@ -665,11 +681,10 @@ export function AwardNominationForm() {
                   Award Type <span className="text-red-500">*</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {([
-                    { key: 'honorary' as const, title: 'Honorary Awards', detail: 'Free — ₹0' },
-                    { key: 'rated' as const, title: 'Rated Awards', detail: 'Paid — choose a package' },
-                  ]).map((option) => {
+                  {awardTypes.map((option) => {
                     const active = awardType === option.key
+                    const title = option.title || option.label || option.key
+                    const features = Array.isArray(option.features) ? option.features : []
                     return (
                       <button
                         key={option.key}
@@ -682,8 +697,27 @@ export function AwardNominationForm() {
                           active ? 'border-[#1D4ED8] ring-2 ring-[#1D4ED8]/20 bg-[#F6F8FC]' : 'border-[#DDE3EE] bg-white hover:border-[#8190A7]'
                         }`}
                       >
-                        <span className="block text-sm font-semibold text-[#0F172A]">{option.title}</span>
-                        <span className={`block text-xs mt-1 ${active ? 'brand-gradient-text' : 'text-slate-500'}`}>{option.detail}</span>
+                        {option.badge && (
+                          <span className="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8] mb-2">
+                            {option.badge}
+                          </span>
+                        )}
+                        <span className="block text-sm font-semibold text-[#0F172A]">{title}</span>
+                        {option.description && (
+                          <span className={`block text-xs mt-1 ${active ? 'brand-gradient-text' : 'text-slate-500'}`}>
+                            {option.description}
+                          </span>
+                        )}
+                        {features.length > 0 && (
+                          <ul className="mt-2.5 space-y-1">
+                            {features.map((feat, idx) => (
+                              <li key={idx} className="flex items-start gap-1.5 text-xs text-slate-600">
+                                <span className="text-emerald-600 font-bold">✓</span>
+                                <span>{feat}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </button>
                     )
                   })}
@@ -708,9 +742,22 @@ export function AwardNominationForm() {
                           }`}
                         >
                           <span className="block text-sm font-semibold text-[#0F172A]">{pkg.name}</span>
+                          {pkg.tagline && (
+                            <span className="block text-xs italic text-slate-500 mt-0.5">{pkg.tagline}</span>
+                          )}
                           <span className="block text-xs text-slate-500 mt-1">
                             {formatInr(pkg.baseRupees)} + 18% GST = <strong className="text-slate-800">{formatInr(pkg.totalRupees)}</strong>
                           </span>
+                          {Array.isArray(pkg.features) && pkg.features.length > 0 && (
+                            <ul className="mt-2.5 space-y-1">
+                              {pkg.features.map((feat, idx) => (
+                                <li key={idx} className="flex items-start gap-1.5 text-xs text-slate-600">
+                                  <span className="text-emerald-600 font-bold">✓</span>
+                                  <span>{feat}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </button>
                       )
                     })}

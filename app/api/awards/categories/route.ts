@@ -18,23 +18,29 @@ interface RawPackage {
   is_active?: boolean
   features?: string[]
   tagline?: string
+  description?: string
 }
 
-async function loadAwardPackages() {
+async function loadAwardMeta() {
   const res = await fetch(`${UNITY_API_ORIGIN}/api/v1/public/awards/meta`, {
     cache: 'no-store',
     headers: { Accept: 'application/json' },
   })
-  if (!res.ok) return []
+  if (!res.ok) return { packages: [], award_types: [] }
   const json = await res.json().catch(() => ({}))
   const rawList: RawPackage[] = Array.isArray(json?.data?.packages)
     ? json.data.packages
     : Array.isArray(json?.packages)
       ? json.packages
       : []
+  const rawAwardTypes = Array.isArray(json?.data?.award_types)
+    ? json.data.award_types
+    : Array.isArray(json?.award_types)
+      ? json.award_types
+      : []
 
   const seen = new Set<string>()
-  return rawList
+  const packages = rawList
     .filter((pkg) => pkg && pkg.is_active !== false)
     .map((pkg) => {
       const toNum = (v: unknown, fallback = 0) => {
@@ -48,7 +54,7 @@ async function loadAwardPackages() {
       return {
         key: String(pkg.key ?? pkg.package_key ?? pkg.id ?? '').trim(),
         name: String(pkg.name ?? '').trim(),
-        tagline: String(pkg.tagline ?? ''),
+        tagline: String(pkg.description ?? pkg.tagline ?? ''),
         base_amount: base,
         gst_rate: gstRate,
         gst_amount: gst,
@@ -66,19 +72,22 @@ async function loadAwardPackages() {
       seen.add(dedupeKey)
       return true
     })
+
+  return { packages, award_types: rawAwardTypes }
 }
 
 export async function GET() {
   try {
-    const [categories, packages] = await Promise.all([
+    const [categories, meta] = await Promise.all([
       loadAwardCategories(),
-      loadAwardPackages(),
+      loadAwardMeta(),
     ])
     return NextResponse.json(
       {
         success: true,
         categories,
-        packages,
+        packages: meta.packages,
+        award_types: meta.award_types,
       },
       {
         headers: {
