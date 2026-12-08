@@ -40,6 +40,7 @@ export async function POST(req: Request) {
     ]
 
     let verified = false
+    let otpProfile: Record<string, unknown> | null = null
     let lastMessage = 'Invalid or expired verification code. Please check and try again.'
     let lastStatus = 400
 
@@ -61,6 +62,26 @@ export async function POST(req: Request) {
       const data = await res.json().catch(() => ({}))
       if (res.ok && data?.success) {
         verified = true
+        const p = data?.data?.profile
+        if (data?.data?.existing_user && p && typeof p === 'object') {
+          const photo = normalizePhotoUrl(p.profile_picture_url || p.photo_url || p.profile_photo_url || p.photo)
+          const cityState = String(p.city_state || '').trim()
+          const [cityPart, statePart] = cityState.split(',').map((s: string) => s.trim())
+          otpProfile = {
+            user_id: p.user_id || p.id || null,
+            full_name: p.full_name || p.name || '',
+            email: p.email || contact,
+            mobile: p.whatsapp_mobile || p.mobile || p.phone || '',
+            company_name: p.business_name || p.company_name || p.company || '',
+            city: p.city || cityPart || '',
+            state: p.state || statePart || '',
+            country: p.country || 'India',
+            district: p.district || '',
+            photo_url: photo,
+            profile_photo_url: photo,
+            business_logo_url: p.business_logo_url || null,
+          }
+        }
         break
       }
       if (res.status !== 404 && res.status !== 405) {
@@ -77,9 +98,9 @@ export async function POST(req: Request) {
       )
     }
 
-    let profile: Record<string, unknown> | null = null
+    let profile: Record<string, unknown> | null = otpProfile
 
-    if (contact) {
+    if (contact && !profile) {
       try {
         const liveRes = await fetch(`${UNITY_API_ORIGIN}/api/v1/leadership/public/check-member`, {
           method: 'POST',
