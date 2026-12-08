@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import pool from '@/lib/db'
+import { getAllMembers } from '@/lib/api/members'
 import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
 
 export const dynamic = 'force-dynamic'
@@ -62,8 +63,15 @@ export async function POST(req: Request) {
       const data = await res.json().catch(() => ({}))
       if (res.ok && data?.success) {
         verified = true
-        const p = data?.data?.profile
-        if (data?.data?.existing_user && p && typeof p === 'object') {
+        const p = data?.data?.profile || data?.profile
+        const isExisting = Boolean(
+          data?.data?.existing_user ??
+            data?.data?.is_existing_member ??
+            data?.existing_user ??
+            data?.is_existing_member ??
+            (p && (p.full_name || p.name))
+        )
+        if (isExisting && p && typeof p === 'object') {
           const photo = normalizePhotoUrl(p.profile_picture_url || p.photo_url || p.profile_photo_url || p.photo)
           const cityState = String(p.city_state || '').trim()
           const [cityPart, statePart] = cityState.split(',').map((s: string) => s.trim())
@@ -134,6 +142,37 @@ export async function POST(req: Request) {
         }
       } catch (err) {
         console.warn('[awards/verify-otp] member lookup skipped:', err)
+      }
+
+      if (!profile) {
+        try {
+          const members = await getAllMembers()
+          const matched = members.find(
+            (m) => m.email && m.email.trim().toLowerCase() === contact
+          )
+          if (matched) {
+            const photo = normalizePhotoUrl(matched.profile_photo_url || matched.profile_image_url || matched.photo)
+            const fullName =
+              matched.name ||
+              matched.display_name ||
+              [matched.first_name, matched.last_name].filter(Boolean).join(' ').trim()
+            profile = {
+              user_id: matched.id || null,
+              full_name: fullName,
+              email: matched.email || contact,
+              mobile: matched.mobile || matched.phone || '',
+              company_name: matched.company_name || matched.company || '',
+              city: matched.city || matched.city_name || '',
+              state: '',
+              country: 'India',
+              district: '',
+              photo_url: photo,
+              profile_photo_url: photo,
+            }
+          }
+        } catch (err) {
+          console.warn('[awards/verify-otp] members directory lookup skipped:', err)
+        }
       }
 
       if (!profile) {
