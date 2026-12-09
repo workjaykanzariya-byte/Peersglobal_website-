@@ -762,23 +762,6 @@ export function AwardNominationForm() {
                       )
                     })}
                   </div>
-                  {selectedPackage && (
-                    <div className="rounded-xl border border-[#DDE3EE] bg-slate-50 p-4 text-sm">
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Price summary</p>
-                      <div className="flex justify-between py-1">
-                        <span>Package Price</span>
-                        <span className="font-semibold">{formatInr(selectedPackage.baseRupees)}</span>
-                      </div>
-                      <div className="flex justify-between py-1">
-                        <span>GST (18%)</span>
-                        <span className="font-semibold">{formatInr(selectedPackage.gstRupees)}</span>
-                      </div>
-                      <div className="flex justify-between py-1 border-t border-slate-200 mt-1 pt-2">
-                        <span className="font-semibold">Total payable</span>
-                        <span className="brand-gradient-text font-medium">{formatInr(selectedPackage.totalRupees)}</span>
-                      </div>
-                    </div>
-                  )}
                 </div>
               )}
 
