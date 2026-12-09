@@ -781,6 +781,12 @@ export function AwardNominationForm() {
                         value={contactInput}
                         onChange={(e) => setContactInput(e.target.value)}
                         placeholder="Email address"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault()
+                            sendOtp()
+                          }
+                        }}
                         className="flex-1 h-11 px-3.5 bg-white border border-[#8190A7] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-slate-100 disabled:cursor-not-allowed"
                       />
                       {!otpSent ? (
@@ -815,6 +821,12 @@ export function AwardNominationForm() {
                           maxLength={6}
                           value={otpCode}
                           onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault()
+                              verifyOtp()
+                            }
+                          }}
                           placeholder="6-digit code"
                           className="w-44 h-11 px-3.5 bg-white border border-[#8190A7] rounded-xl text-center text-sm font-mono tracking-widest font-bold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
                         />

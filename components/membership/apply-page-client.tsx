@@ -193,12 +193,6 @@ export function ApplyPageClient() {
             {/* Left Hero Content */}
             <div className="lg:col-span-12 max-w-3xl space-y-6">
               {/* Eyebrow */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-sm uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
-                <span className="bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent font-bold">
-                  JOIN PEERS GLOBAL
-                </span>
-              </div>
 
               {/* Main Headline */}
               <div className="space-y-3">
@@ -339,12 +333,6 @@ export function ApplyPageClient() {
             <div className="absolute top-0 right-0 size-96 rounded-full bg-blue-600/15 blur-3xl pointer-events-none" />
 
             <div className="relative z-10 max-w-4xl space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-sm uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
-                <span className="bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent font-bold">
-                  IMMEDIATE ONBOARDING
-                </span>
-              </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-4xl font-bold text-white tracking-tight leading-tight">
                 What You Get on Day One
@@ -542,12 +530,6 @@ export function ApplyPageClient() {
 
               <div className="space-y-6 relative z-10">
                 <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-sm uppercase mb-3">
-                    <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
-                    <span className="bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent font-bold">
-                      NO ARTIFICIAL URGENCY
-                    </span>
-                  </div>
 
                   <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                     Not Ready Yet?
@@ -594,12 +576,6 @@ export function ApplyPageClient() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl flex flex-col items-start space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-sm uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
-                <span className="bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent font-bold">
-                  BEGIN WITH UNITY
-                </span>
-              </div>
 
               <h2 className="text-2xl sm:text-3xl lg:text-[2.6rem] font-bold leading-[1.18] tracking-tight text-white">
                 Your next relationship may begin with one simple download.

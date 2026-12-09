@@ -267,10 +267,6 @@ export function SitemapClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center py-14 sm:py-20">
             {/* Left Content */}
             <div className="lg:col-span-8 max-w-3xl space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-sm uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-pulse" />
-                <span>ECOSYSTEM DIRECTORY &amp; SITEMAP</span>
-              </div>
 
               <div className="space-y-3">
                 <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] text-white font-serif">
