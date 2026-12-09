@@ -745,8 +745,8 @@ export function AwardNominationForm() {
                           {pkg.tagline && (
                             <span className="block text-xs italic text-slate-500 mt-0.5">{pkg.tagline}</span>
                           )}
-                          <span className="block text-xs text-slate-500 mt-1">
-                            {formatInr(pkg.baseRupees)} + 18% GST = <strong className="text-slate-800">{formatInr(pkg.totalRupees)}</strong>
+                          <span className="block text-base font-bold text-[#0F172A] mt-1">
+                            {formatInr(pkg.baseRupees)}
                           </span>
                           {Array.isArray(pkg.features) && pkg.features.length > 0 && (
                             <ul className="mt-2.5 space-y-1">
@@ -766,11 +766,11 @@ export function AwardNominationForm() {
                     <div className="rounded-xl border border-[#DDE3EE] bg-slate-50 p-4 text-sm">
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Price summary</p>
                       <div className="flex justify-between py-1">
-                        <span>Base amount</span>
+                        <span>Package Price</span>
                         <span className="font-semibold">{formatInr(selectedPackage.baseRupees)}</span>
                       </div>
                       <div className="flex justify-between py-1">
-                        <span>GST 18%</span>
+                        <span>GST (18%)</span>
                         <span className="font-semibold">{formatInr(selectedPackage.gstRupees)}</span>
                       </div>
                       <div className="flex justify-between py-1 border-t border-slate-200 mt-1 pt-2">
