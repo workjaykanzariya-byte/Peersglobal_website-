@@ -22,7 +22,7 @@ interface RawPackage {
 }
 
 async function loadAwardMeta() {
-  const res = await fetch(`${UNITY_API_ORIGIN}/api/v1/public/awards/meta`, {
+  const res = await fetch(`${UNITY_API_ORIGIN}/api/v1/public/awards/meta?_t=${Date.now()}`, {
     cache: 'no-store',
     headers: { Accept: 'application/json' },
   })
