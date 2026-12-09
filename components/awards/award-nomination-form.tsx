@@ -213,7 +213,7 @@ export function AwardNominationForm() {
       organisationName.trim() &&
       phoneValid &&
       isValidEmail(verifiedEmail) &&
-      selectedCityId &&
+      Boolean(selectedCityId || selectedCity.trim().length >= 2) &&
       profilePhoto
   )
 
@@ -960,6 +960,7 @@ export function AwardNominationForm() {
                       onFocus={() => setCitySearchOpen(true)}
                       onChange={(e) => {
                         setSelectedCity(e.target.value)
+                        setCityName(e.target.value)
                         setCitySearchQuery(e.target.value)
                         setSelectedCityId('')
                         setCitySearchOpen(true)
@@ -1012,9 +1013,6 @@ export function AwardNominationForm() {
                         </div>
                       )}
                     </div>
-                  )}
-                  {selectedCity && !selectedCityId && (
-                    <span className="text-xs text-rose-600">Choose a location from the list.</span>
                   )}
                 </div>
 
