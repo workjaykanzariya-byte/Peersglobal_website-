@@ -188,7 +188,7 @@ export function AwardNominationForm() {
     }
   }, [submitError, receipt])
 
-  const [packages, setPackages] = useState(AWARD_PACKAGES)
+  const [packages, setPackages] = useState<typeof AWARD_PACKAGES>([])
   const [awardTypes, setAwardTypes] = useState<
     Array<{
       key: 'honorary' | 'rated'
@@ -198,10 +198,7 @@ export function AwardNominationForm() {
       description?: string
       features?: string[]
     }>
-  >([
-    { key: 'honorary', badge: '100% FREE', title: 'Honorary Awards', description: 'Free — ₹0', features: [] },
-    { key: 'rated', badge: 'RATED CHALLENGE', title: 'Rated Awards', description: 'Paid — choose a package', features: [] },
-  ])
+  >([])
   const master = categories.find((item) => item.id === masterId) || null
   const sub = master?.sub_categories.find((item) => item.id === subId) || null
   const selectedPackage = packages.find((item) => item.key === packageKey) || null
@@ -224,12 +221,8 @@ export function AwardNominationForm() {
       .then((data) => {
         if (!active) return
         setCategories(Array.isArray(data.categories) ? data.categories : [])
-        if (Array.isArray(data.packages) && data.packages.length > 0) {
-          setPackages(data.packages)
-        }
-        if (Array.isArray(data.award_types) && data.award_types.length > 0) {
-          setAwardTypes(data.award_types)
-        }
+        setPackages(Array.isArray(data.packages) ? data.packages : [])
+        setAwardTypes(Array.isArray(data.award_types) ? data.award_types : [])
         if (!data.success && data.message) setCategoriesError(data.message)
       })
       .catch(() => {
