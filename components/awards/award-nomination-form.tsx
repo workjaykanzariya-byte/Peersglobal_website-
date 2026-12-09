@@ -216,7 +216,7 @@ export function AwardNominationForm() {
 
   useEffect(() => {
     let active = true
-    fetch('/api/awards/categories', { cache: 'no-store' })
+    fetch(`/api/awards/categories?_t=${Date.now()}`, { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (!active) return
