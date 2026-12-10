@@ -339,7 +339,7 @@ export function CircleFounderClient() {
                   icon={<Smartphone className="size-4 text-sky-400" />}
                   className="font-bold uppercase tracking-wider"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
             </div>

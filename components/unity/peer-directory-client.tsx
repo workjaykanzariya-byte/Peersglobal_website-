@@ -1242,7 +1242,7 @@ export function PeerDirectoryClient({ initialMembers = [] }: PeerDirectoryClient
                 rel="noopener noreferrer"
                 className="group relative inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-blue-300/40 bg-gradient-to-r from-[#0878E8] via-[#0062D2] to-[#0751B8] px-8 py-4 text-sm font-bold tracking-wide text-white shadow-[0_8px_28px_rgba(0,98,210,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-sky-200/60 hover:shadow-[0_12px_34px_rgba(0,122,255,0.48)] active:translate-y-0 sm:w-auto"
               >
-                <span>Download Unity App</span>
+                <span>Download App</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </div>

@@ -53,7 +53,7 @@ export function GalaxyArrowIcon({ className }: { className?: string }) {
   )
 }
 
-/* Sleek Smartphone icon for Download Unity App */
+/* Sleek Smartphone icon for Download App */
 export function GalaxySmartphoneIcon({ className }: { className?: string }) {
   return (
     <span className="galaxy-btn__icon inline-flex items-center justify-center shrink-0">

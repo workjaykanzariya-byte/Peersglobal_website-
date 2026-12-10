@@ -240,7 +240,7 @@ export function WhoBelongsClient() {
                   icon={<Smartphone className="size-4 text-sky-400" />}
                   className="font-semibold"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
 
@@ -703,7 +703,7 @@ export function WhoBelongsClient() {
                   icon={<Smartphone className="size-4 text-sky-300" />}
                   className="w-full uppercase tracking-wider font-bold"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
             </div>

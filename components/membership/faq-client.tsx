@@ -450,7 +450,7 @@ export function MemberFaqClient() {
                   icon={<Smartphone className="size-4" />}
                   className="font-bold uppercase tracking-wider"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
 
                 <GalaxyButton
@@ -675,7 +675,7 @@ export function MemberFaqClient() {
                   icon={<Smartphone className="size-4" />}
                   className="font-bold uppercase tracking-wider"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
 
                 <GalaxyButton

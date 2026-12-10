@@ -318,7 +318,7 @@ export function PowerhouseClient() {
                     variant="primary"
                     size="md"
                   >
-                    Download Unity App
+                    Download App
                   </GalaxyButton>
                   <GalaxyButton
                     href="/contact?intent=leadership"
@@ -709,7 +709,7 @@ export function PowerhouseClient() {
                   variant="primary"
                   size="md"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
                 <GalaxyButton
                   href="/contact?intent=leadership"

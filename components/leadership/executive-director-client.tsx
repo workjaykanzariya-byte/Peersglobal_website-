@@ -320,7 +320,7 @@ export function ExecutiveDirectorClient() {
                   size="default"
                   className="font-bold uppercase tracking-wider"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
             </div>

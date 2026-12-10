@@ -391,7 +391,7 @@ export function SiteHeader() {
               {/* Mobile Smart App Download Button with Lottie Icon */}
               <LottieDownloadButton
                 showLabel
-                label="Download Unity App"
+                label="Download App"
                 onClick={() => setMobileMenuOpen(false)}
               />
 

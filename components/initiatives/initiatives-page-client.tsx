@@ -221,7 +221,7 @@ export function InitiativesPageClient() {
                   variant="transparent-light"
                   size="md"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
             </div>

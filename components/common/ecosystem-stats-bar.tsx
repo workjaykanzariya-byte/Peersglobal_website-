@@ -19,6 +19,61 @@ interface EcosystemStatsBarProps {
   className?: string
 }
 
+const SPARK_KEYS = new Set(['peers', 'leaders', 'businessDeals', 'countries'])
+
+function GrowthSpark() {
+  const gradId = React.useId()
+  return (
+    <svg
+      viewBox="0 0 64 56"
+      className="hidden sm:block w-14 h-11 shrink-0"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id={gradId}
+          gradientUnits="userSpaceOnUse"
+          x1="4"
+          y1="52"
+          x2="60"
+          y2="4"
+        >
+          <stop offset="0%" stopColor="#1D4ED8" />
+          <stop offset="50%" stopColor="#7C3AED" />
+          <stop offset="100%" stopColor="#E11D48" />
+        </linearGradient>
+      </defs>
+      {/* Baseline */}
+      <path
+        d="M4 52 H60"
+        stroke={`url(#${gradId})`}
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      {/* 4 Outlined Bars */}
+      <rect x="7" y="40" width="8" height="12" rx="1.5" stroke={`url(#${gradId})`} strokeWidth="3.2" />
+      <rect x="20" y="34" width="8" height="18" rx="1.5" stroke={`url(#${gradId})`} strokeWidth="3.2" />
+      <rect x="33" y="27" width="8" height="25" rx="1.5" stroke={`url(#${gradId})`} strokeWidth="3.2" />
+      <rect x="46" y="19" width="8" height="33" rx="1.5" stroke={`url(#${gradId})`} strokeWidth="3.2" />
+      {/* Smooth Curved Arrow */}
+      <path
+        d="M5 31 Q35 28 56 5"
+        stroke={`url(#${gradId})`}
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M45 7 L56 5 L58 15"
+        stroke={`url(#${gradId})`}
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function EcosystemStatsBar({
   variant = 'light',
   className,
@@ -87,19 +142,20 @@ export function EcosystemStatsBar({
             key={item.key}
             className="group relative rounded-2xl p-[1px] bg-slate-200/90 hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:to-[#E11D48] transition-all duration-300 shadow-2xs hover:shadow-lg hover:-translate-y-1 cursor-pointer"
           >
-            <div className="h-full rounded-[15px] bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 transition-colors">
-              <div className="size-10 sm:size-11 rounded-xl bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-2xs">
-                <Icon className="size-5 stroke-[url(#brandIconGrad)] text-[#1D4ED8]" />
-              </div>
-              <div className="min-w-0">
-                {isLoading ? (
-                  <div className="h-7 w-16 rounded-md bg-slate-200 animate-pulse" />
-                ) : (
-                  <div className="text-xl sm:text-2xl font-bold whitespace-nowrap bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent leading-tight">
-                    {item.value}
-                  </div>
-                )}
-                <div className="text-[10px] sm:text-xs font-bold text-slate-800 group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent transition-colors uppercase tracking-wide sm:tracking-wider mt-1 leading-snug break-words">
+            <div className="h-full rounded-[15px] bg-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 transition-colors">
+              {isLoading ? (
+                <div className="h-8 w-16 rounded-md bg-slate-200 animate-pulse shrink-0" />
+              ) : (
+                <div className="text-4xl sm:text-[44px] font-extrabold whitespace-nowrap bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent leading-[0.85] shrink-0">
+                  {item.value}
+                </div>
+              )}
+              {SPARK_KEYS.has(item.key) && <GrowthSpark />}
+              <div className="flex flex-col items-end text-right gap-1.5 min-w-0">
+                <div className="size-8 rounded-lg bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-2xs">
+                  <Icon className="size-4 stroke-[url(#brandIconGrad)] text-[#1D4ED8]" />
+                </div>
+                <div className="text-[10px] sm:text-[11px] font-bold text-slate-800 group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent transition-colors uppercase tracking-wide leading-tight break-words">
                   {item.label}
                 </div>
               </div>

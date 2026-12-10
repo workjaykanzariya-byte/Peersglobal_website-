@@ -197,7 +197,7 @@ export default function TheTerritoryPage() {
                   icon={<Smartphone className="size-4" />}
                   className="font-semibold"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
 
                 <GalaxyButton

@@ -370,7 +370,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white text-slate-800 font-medium text-xs sm:text-sm border border-slate-300 shadow-xs hover:bg-slate-50 transition-all duration-200"
                 >
-                  <span>Download Unity App</span>
+                  <span>Download App</span>
                 </a>
               </div>
             </div>
@@ -1007,7 +1007,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
                 size="default"
                 className="uppercase tracking-wider font-bold"
               >
-                DOWNLOAD UNITY APP
+                DOWNLOAD APP
               </GalaxyButton>
 
               <GalaxyButton

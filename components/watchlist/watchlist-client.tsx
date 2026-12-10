@@ -830,7 +830,7 @@ export function WatchlistClient() {
                 size="default"
                 className="uppercase tracking-wider font-bold"
               >
-                DOWNLOAD UNITY APP
+                DOWNLOAD APP
               </GalaxyButton>
 
               <GalaxyButton

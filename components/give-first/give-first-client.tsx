@@ -91,7 +91,7 @@ export function GiveFirstClient() {
                   variant="primary"
                   size="md"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
                 <GalaxyButton
                   href="/circles"

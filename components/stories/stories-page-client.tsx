@@ -142,7 +142,7 @@ export function StoriesPageClient() {
                   size="lg"
                   className="text-xs sm:text-sm font-bold uppercase tracking-wider"
                 >
-                  DOWNLOAD UNITY APP
+                  DOWNLOAD APP
                 </GalaxyButton>
               </div>
 

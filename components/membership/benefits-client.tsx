@@ -292,7 +292,7 @@ export function BenefitsClient() {
                   icon={<Smartphone className="size-4 text-sky-400" />}
                   className="font-medium"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
             </div>

@@ -170,7 +170,7 @@ export function TiersClient() {
                   size="default"
                   className="font-semibold"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
                 <GalaxyButton
                   href="https://peersunity.com/share?type=membership"

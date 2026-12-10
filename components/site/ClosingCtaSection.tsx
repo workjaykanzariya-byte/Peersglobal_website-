@@ -31,7 +31,7 @@ export function ClosingCtaSection({
   description = '',
   primaryButtonText = 'JOIN PEERS GLOBAL',
   primaryButtonHref = '/membership',
-  secondaryButtonText = 'DOWNLOAD UNITY APP',
+  secondaryButtonText = 'DOWNLOAD APP',
   secondaryButtonHref,
   secondaryButtonIcon,
   tertiaryButtonText,

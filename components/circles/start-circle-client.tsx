@@ -293,7 +293,7 @@ export function StartCircleClient() {
                   icon={<Smartphone className="size-4 stroke-[url(#brandStatGrad)] text-sky-400" />}
                   className="font-medium"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
 

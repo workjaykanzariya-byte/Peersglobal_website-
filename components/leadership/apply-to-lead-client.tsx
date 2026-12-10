@@ -397,7 +397,7 @@ export function ApplyToLeadClient() {
                     size="default"
                     className="font-bold uppercase tracking-wider"
                   >
-                    DOWNLOAD UNITY APP
+                    DOWNLOAD APP
                   </GalaxyButton>
                 </div>
               </div>

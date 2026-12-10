@@ -125,7 +125,7 @@ export function LifeImpactScoreClient() {
                 size="default"
                 className="font-bold uppercase tracking-wider"
               >
-                Download Unity App
+                Download App
               </GalaxyButton>
               <GalaxyButton
                 href="/peer-standing"

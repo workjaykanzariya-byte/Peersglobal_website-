@@ -398,7 +398,7 @@ export function PurposePageClient() {
                   variant="transparent"
                   size="md"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
 

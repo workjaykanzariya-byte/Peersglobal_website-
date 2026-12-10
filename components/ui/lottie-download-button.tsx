@@ -104,7 +104,7 @@ export function LottieDownloadButton({
           role="tooltip"
           className="pointer-events-none absolute top-full right-0 mt-2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white shadow-lg animate-in fade-in slide-in-from-top-1 duration-150 z-50"
         >
-          Download Unity App
+          Download App
         </div>
       )}
     </div>

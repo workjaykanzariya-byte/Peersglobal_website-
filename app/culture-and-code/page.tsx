@@ -1368,7 +1368,7 @@ export default function CultureAndCodePage() {
                     size="lg"
                     className="uppercase tracking-wider font-bold"
                   >
-                    Download Unity App
+                    Download App
                   </GalaxyButton>
                 </div>
 

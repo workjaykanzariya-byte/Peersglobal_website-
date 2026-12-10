@@ -90,7 +90,7 @@ export function CircleRolesClient() {
                   variant="transparent-light"
                   size="md"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
             </div>
@@ -490,7 +490,7 @@ export function CircleRolesClient() {
               variant="transparent"
               size="md"
             >
-              Download Unity App
+              Download App
             </GalaxyButton>
           </div>
         </div>

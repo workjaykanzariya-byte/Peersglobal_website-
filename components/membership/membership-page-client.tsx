@@ -248,7 +248,7 @@ export function MembershipPageClient() {
                   showIcon={false}
                   className="font-bold"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
 

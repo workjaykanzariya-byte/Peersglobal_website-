@@ -594,7 +594,7 @@ export function LearningPillarClient() {
                   size="lg"
                   className="text-xs sm:text-sm font-semibold uppercase tracking-wider"
                 >
-                  DOWNLOAD UNITY APP
+                  DOWNLOAD APP
                 </GalaxyButton>
 
                 <GalaxyButton

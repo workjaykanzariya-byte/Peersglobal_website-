@@ -155,7 +155,7 @@ export function SiteFooter() {
 
 
 
-            {/* Dual CTAs: JOIN PEERS GLOBAL and DOWNLOAD UNITY APP */}
+            {/* Dual CTAs: JOIN PEERS GLOBAL and DOWNLOAD APP */}
             <div className="flex flex-wrap items-center gap-3.5 pt-1.5">
               <GalaxyButton
                 href="/membership"

@@ -755,7 +755,7 @@ export function EventDetailClient({ event }: EventDetailClientProps) {
             href="/download"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#0062D2] hover:bg-[#0052CC] text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all active:scale-98 shrink-0"
           >
-            <span>Download Unity App</span>
+            <span>Download App</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

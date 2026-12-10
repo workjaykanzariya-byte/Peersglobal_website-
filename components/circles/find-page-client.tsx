@@ -312,7 +312,7 @@ export function FindPageClient() {
                   variant="primary"
                   size="md"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
                 <GalaxyButton
                   href="#find-form"
@@ -559,7 +559,7 @@ export function FindPageClient() {
                       className="rounded-full bg-[#0062D2] hover:bg-[#0052B4] text-white px-7 py-3 text-sm font-semibold inline-flex items-center gap-2"
                     >
                       <Smartphone className="size-4" />
-                      Download Unity App
+                      Download App
                     </a>
                     <Link
                       href="/circles"
@@ -1181,7 +1181,7 @@ export function FindPageClient() {
                   variant="primary"
                   size="md"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
                 <GalaxyButton
                   href="#find-form"

@@ -233,7 +233,7 @@ export function MeetingExperienceClient() {
                   variant="primary"
                   size="md"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
                 <GalaxyButton
                   href="/circles/find"

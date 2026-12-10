@@ -231,7 +231,7 @@ export default function TheCurrencyPage() {
                   size="default"
                   className="font-semibold"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
 
                 <GalaxyButton
@@ -1279,7 +1279,7 @@ export default function TheCurrencyPage() {
                   size="default"
                   className="uppercase tracking-wider font-bold"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
 

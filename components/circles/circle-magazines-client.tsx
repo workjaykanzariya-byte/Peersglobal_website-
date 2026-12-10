@@ -187,7 +187,7 @@ export function CircleMagazinesClient() {
                   icon={true}
                   className="font-semibold uppercase tracking-wider"
                 >
-                  DOWNLOAD UNITY APP
+                  DOWNLOAD APP
                 </GalaxyButton>
                 <GalaxyButton
                   href="#directory"

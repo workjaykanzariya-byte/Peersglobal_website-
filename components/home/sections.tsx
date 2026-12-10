@@ -5342,7 +5342,7 @@ export function ClosingSection() {
             className="inline-flex items-center gap-2.5 rounded-full border border-white/40 bg-white/[0.08] px-7 py-3.5 text-xs sm:text-sm font-bold tracking-wider text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/15 hover:border-white/70 active:scale-[0.98] uppercase"
           >
             <Download aria-hidden className="size-4" />
-            <span>DOWNLOAD UNITY APP</span>
+            <span>DOWNLOAD APP</span>
           </a>
         </div>
       </div>
