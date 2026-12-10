@@ -161,7 +161,7 @@ export function ImpactConfirmationClient() {
                 size="default"
                 className="font-bold uppercase tracking-wider"
               >
-                Download Unity App
+                Download App
               </GalaxyButton>
               <GalaxyButton
                 href="/life-impact-score"

@@ -308,7 +308,7 @@ export function WhyJoinClient() {
                     size="default"
                     className="font-bold"
                   >
-                    Download Unity App
+                    Download App
                   </GalaxyButton>
                   <GalaxyButton
                     href="https://peersunity.com/share?type=membership" target="_blank" rel="noopener noreferrer"
@@ -871,7 +871,7 @@ export function WhyJoinClient() {
                   size="default"
                   className="w-full font-bold"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
             </div>
@@ -922,7 +922,7 @@ export function WhyJoinClient() {
                   size="lg"
                   className="font-bold"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
                 <GalaxyButton
                   href="https://peersunity.com/share?type=membership" target="_blank" rel="noopener noreferrer"

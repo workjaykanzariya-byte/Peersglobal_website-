@@ -391,7 +391,7 @@ export function IndiaNetworkClient() {
               variant="primary"
               size="md"
             >
-              Download Unity App
+              Download App
             </GalaxyButton>
           </div>
         </div>

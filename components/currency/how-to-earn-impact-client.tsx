@@ -73,7 +73,7 @@ export function HowToEarnImpactClient() {
                   variant="primary"
                   size="md"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
             </div>
@@ -267,7 +267,7 @@ export function HowToEarnImpactClient() {
               variant="primary"
               size="md"
             >
-              Download Unity App
+              Download App
             </GalaxyButton>
           </div>
         </div>

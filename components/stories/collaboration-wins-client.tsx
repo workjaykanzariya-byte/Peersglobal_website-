@@ -494,7 +494,7 @@
 //                   rel="noopener noreferrer"
 //                   className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0062D2] text-white font-medium text-sm shadow-md hover:bg-[#0052B4] hover:shadow-lg transition-all duration-200 group"
 //                 >
-//                   <span>Download Unity App</span>
+//                   <span>Download App</span>
 //                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
 //                 </a>
 //               </div>

@@ -253,11 +253,6 @@ export function AmbassadorClient() {
           </nav>
 
           <div className="max-w-4xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-slate-200">
-              <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
-              AMBASSADOR LEADERSHIP
-            </div>
-
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
               <span>Ambassador</span>{' '}
               <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-rose-400 bg-clip-text text-transparent">Role</span>
@@ -279,7 +274,7 @@ export function AmbassadorClient() {
                 variant="primary"
                 size="md"
               >
-                Download Unity App
+                Download App
               </GalaxyButton>
               <GalaxyButton
                 href="/leadership/nominate"

@@ -108,10 +108,6 @@ export function PeerStandingClient() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-sm uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#FB7185] animate-pulse" />
-              <span className="bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent font-bold">COMMUNITY RECOGNITION</span>
-            </div>
 
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white">
@@ -158,7 +154,7 @@ export function PeerStandingClient() {
                 size="default"
                 className="font-bold uppercase tracking-wider"
               >
-                Download Unity App
+                Download App
               </GalaxyButton>
               <GalaxyButton
                 href="/life-impact-score"

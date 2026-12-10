@@ -322,7 +322,7 @@ export function AwardsClient() {
                     size="lg"
                     className="text-xs sm:text-sm font-semibold uppercase tracking-wider"
                   >
-                    Download Unity App
+                    Download App
                   </GalaxyButton>
 
                   <GalaxyButton

@@ -325,10 +325,6 @@ export function ApplyToLeadClient() {
               
               {/* Left Column: Manifesto & Value */}
               <div className="lg:col-span-12 max-w-3xl space-y-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-sm uppercase">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#FB7185] animate-pulse" />
-                  <span className="bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent font-bold">LEADERSHIP APPLICATION</span>
-                </div>
 
                 <div className="space-y-2.5">
                   <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white tracking-tight leading-[1.14]">
@@ -401,7 +397,7 @@ export function ApplyToLeadClient() {
                     size="default"
                     className="font-bold uppercase tracking-wider"
                   >
-                    DOWNLOAD UNITY APP
+                    DOWNLOAD APP
                   </GalaxyButton>
                 </div>
               </div>

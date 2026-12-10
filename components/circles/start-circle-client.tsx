@@ -260,10 +260,6 @@ export function StartCircleClient() {
             {/* Left Hero Content */}
             <div className="lg:col-span-12 max-w-3xl space-y-6">
               {/* Eyebrow */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-sm uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
-                <span>FOUND A CIRCLE</span>
-              </div>
 
               {/* Main Headline */}
               <div className="space-y-3">
@@ -297,7 +293,7 @@ export function StartCircleClient() {
                   icon={<Smartphone className="size-4 stroke-[url(#brandStatGrad)] text-sky-400" />}
                   className="font-medium"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
               </div>
 

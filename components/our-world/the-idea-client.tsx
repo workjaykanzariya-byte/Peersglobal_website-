@@ -158,7 +158,7 @@ export function TheIdeaClient() {
                   size="default"
                   className="uppercase tracking-wider font-semibold"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
 
                 <GalaxyButton

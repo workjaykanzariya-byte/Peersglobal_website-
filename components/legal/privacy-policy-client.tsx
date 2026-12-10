@@ -336,7 +336,7 @@ export function PrivacyPolicyClient() {
                   variant="primary"
                   size="md"
                 >
-                  Download Unity App
+                  Download App
                 </GalaxyButton>
                 <GalaxyButton
                   href="/membership"

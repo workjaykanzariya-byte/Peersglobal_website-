@@ -448,7 +448,7 @@ export function CitiesClient() {
               variant="primary"
               size="md"
             >
-              Download Unity App
+              Download App
             </GalaxyButton>
           </div>
         </div>
