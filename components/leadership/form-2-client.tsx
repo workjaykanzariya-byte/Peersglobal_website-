@@ -335,6 +335,7 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
 
   // Bench leaders repeater helpers
   const handleAddBenchLeader = () => {
+    const nextIdx = benchLeaders.length
     setBenchLeaders([
       ...benchLeaders,
       {
@@ -348,6 +349,16 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
         timeline: '30 days',
       },
     ])
+    setTimeout(() => {
+      const el = document.getElementById(`bench-leader-${nextIdx}`)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        const firstInput = el.querySelector('input')
+        if (firstInput instanceof HTMLInputElement) {
+          firstInput.focus({ preventScroll: true })
+        }
+      }
+    }, 60)
   }
 
   const handleRemoveBenchLeader = (index: number) => {
@@ -991,17 +1002,23 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
                       type="text"
+                      name="developed_leader_1"
+                      autoComplete="off"
+                      data-form-type="other"
                       value={developedLeader1}
                       onChange={(e) => setDevelopedLeader1(e.target.value)}
-                      placeholder="Leader 1: Full name, initial position & how they grew"
+                      placeholder="Leader 1: Name, initial position & how they grew"
                       required
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8] transition-all shadow-2xs"
                     />
                     <input
                       type="text"
+                      name="developed_leader_2"
+                      autoComplete="off"
+                      data-form-type="other"
                       value={developedLeader2}
                       onChange={(e) => setDevelopedLeader2(e.target.value)}
-                      placeholder="Leader 2: Full name, initial position & how they grew"
+                      placeholder="Leader 2: Name, initial position & how they grew"
                       required
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8] transition-all shadow-2xs"
                     />
@@ -1133,6 +1150,7 @@ export function Form2Client({ nominationId }: Form2ClientProps) {
                 {benchLeaders.map((leader, idx) => (
                   <div
                     key={idx}
+                    id={`bench-leader-${idx}`}
                     className="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3 relative"
                   >
                     <div className="flex items-center justify-between pb-2 border-b border-slate-200/80">
