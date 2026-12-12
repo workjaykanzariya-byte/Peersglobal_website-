@@ -185,8 +185,22 @@ export function EcosystemStatsBar({
             key={item.key}
             className="group relative rounded-2xl p-[1px] bg-slate-200/90 hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:to-[#E11D48] transition-all duration-300 shadow-2xs hover:shadow-lg hover:-translate-y-1 cursor-pointer"
           >
-            <div className="h-full rounded-[15px] bg-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 transition-colors">
-              <div className="text-4xl sm:text-[44px] font-extrabold whitespace-nowrap bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent leading-[0.85] shrink-0">
+            {/* Mobile (< 640px): vertical stack — Icon top-left, big number, left-aligned label */}
+            <div className="h-full rounded-[15px] bg-white p-4 pb-[18px] flex sm:hidden flex-col items-start transition-colors">
+              <div className="size-9 rounded-[10px] bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center shrink-0 mb-[14px]">
+                <Icon className="size-[19px] stroke-[url(#brandIconGrad)] text-[#1D4ED8]" />
+              </div>
+              <div className="text-[clamp(34px,9.4vw,46px)] font-extrabold whitespace-nowrap bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent leading-none">
+                <CountUpValue value={item.value} isLoading={isLoading} />
+              </div>
+              <div className="mt-2 text-[11px] font-bold text-slate-800 uppercase tracking-[0.07em] leading-[1.35] text-left break-words">
+                {item.label}
+              </div>
+            </div>
+
+            {/* Desktop (>= 640px): unchanged */}
+            <div className="h-full rounded-[15px] bg-white px-5 py-4 hidden sm:flex items-center justify-between gap-3 transition-colors">
+              <div className="text-[44px] font-extrabold whitespace-nowrap bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent leading-[0.85] shrink-0">
                 <CountUpValue value={item.value} isLoading={isLoading} />
               </div>
               {SPARK_KEYS.has(item.key) && <GrowthSpark />}
@@ -194,7 +208,7 @@ export function EcosystemStatsBar({
                 <div className="size-8 rounded-lg bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-2xs">
                   <Icon className="size-4 stroke-[url(#brandIconGrad)] text-[#1D4ED8]" />
                 </div>
-                <div className="text-[10px] sm:text-[11px] font-bold text-slate-800 group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent transition-colors uppercase tracking-wide leading-tight break-words">
+                <div className="text-[11px] font-bold text-slate-800 group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent transition-colors uppercase tracking-wide leading-tight break-words">
                   {item.label}
                 </div>
               </div>

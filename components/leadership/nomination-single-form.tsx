@@ -1202,7 +1202,7 @@ export function NominationSingleForm() {
                           }
                         }}
                         placeholder="Email address"
-                        className="flex-1 h-11 px-3.5 bg-white border border-[#8190A7] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-slate-100 disabled:cursor-not-allowed"
+                        className="w-full sm:flex-1 h-12 min-h-[48px] px-3.5 bg-white border border-[#8190A7] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-slate-100 disabled:cursor-not-allowed"
                       />
                       {!otpSent ? (
                         <button
@@ -1359,20 +1359,20 @@ export function NominationSingleForm() {
 
                   {/* Headshot / Photograph ★ */}
                   <div className="flex items-center gap-4 py-1">
-                    <div className="relative">
+                    <div className="relative w-16 h-16 shrink-0">
                       {photoUrl ? (
                         <img
                           src={photoUrl}
                           alt={fullName || 'Candidate'}
-                          className="w-16 h-16 rounded-full object-cover border-2 border-[#1D4ED8] shadow-sm"
+                          className="w-16 h-16 aspect-square rounded-full object-cover border-2 border-[#1D4ED8] shadow-sm"
                         />
                       ) : (
-                        <div className="w-16 h-16 rounded-full bg-slate-200 text-slate-600 font-extrabold text-lg flex items-center justify-center border border-slate-300">
+                        <div className="w-16 h-16 aspect-square rounded-full bg-slate-200 text-slate-600 font-extrabold text-lg flex items-center justify-center border border-slate-300">
                           {initials}
                         </div>
                       )}
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-1.5 min-w-0 flex-1">
                       <div className="text-xs text-slate-500">
                         Official Photograph <span className="text-red-500">*</span> (Displayed on your voter candidate creative)
                       </div>
