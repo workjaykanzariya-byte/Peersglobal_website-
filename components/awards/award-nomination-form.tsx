@@ -784,10 +784,10 @@ export function AwardNominationForm() {
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             e.preventDefault()
-                            sendOtp()
+                            requestOtp(false)
                           }
                         }}
-                        className="flex-1 h-11 px-3.5 bg-white border border-[#8190A7] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-slate-100 disabled:cursor-not-allowed"
+                        className="w-full sm:flex-1 h-12 min-h-[48px] px-3.5 bg-white border border-[#8190A7] rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-slate-100 disabled:cursor-not-allowed"
                       />
                       {!otpSent ? (
                         <button
