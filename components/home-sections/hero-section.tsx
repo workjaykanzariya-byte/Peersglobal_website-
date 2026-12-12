@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { EcosystemStatsBar } from '@/components/common/ecosystem-stats-bar'
 import { ArrowRight } from 'lucide-react'
 
 import { GalaxyButton } from '@/components/ui/galaxy-button'
@@ -68,33 +69,10 @@ export function HeroSection() {
                 APPLY FOR MEMBERSHIP
               </GalaxyButton>
             </div>
-
-            {/* Counter band */}
-            <div className="w-full pt-4 border-t border-white/15">
-              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-xs sm:text-sm text-slate-300">
-                <div className="inline-flex items-center gap-1.5 font-medium text-white">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-rose-400 font-bold text-sm sm:text-base">
-                    1M+
-                  </span>
-                  <span>Entrepreneurs to impact by 2030</span>
-                </div>
-                <span className="text-white/30 hidden sm:inline">·</span>
-                <div className="inline-flex items-center gap-1.5 font-medium text-white">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-rose-400 font-bold text-sm sm:text-base">
-                    18
-                  </span>
-                  <span>Industry &amp; Goal Circles</span>
-                </div>
-                <span className="text-white/30 hidden sm:inline">·</span>
-                <div className="inline-flex items-center gap-1.5 font-medium text-white">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-rose-400 font-bold text-sm sm:text-base">
-                    10
-                  </span>
-                  <span>Forms of Collaboration</span>
-                </div>
-              </div>
-            </div>
           </div>
+        </div>
+        <div className="w-full max-w-7xl mt-8">
+          <EcosystemStatsBar className="!mt-0" />
         </div>
       </div>
     </section>

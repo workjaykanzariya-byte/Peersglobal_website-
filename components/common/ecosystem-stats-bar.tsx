@@ -21,6 +21,47 @@ interface EcosystemStatsBarProps {
 
 const SPARK_KEYS = new Set(['peers', 'leaders', 'businessDeals', 'countries'])
 
+function CountUpValue({ value, isLoading }: { value: string; isLoading: boolean }) {
+  const [display, setDisplay] = React.useState('0')
+
+  React.useEffect(() => {
+    if (isLoading) {
+      setDisplay('0')
+      return
+    }
+    const raw = String(value || '0').trim()
+    const hasPlus = raw.endsWith('+')
+    const hasComma = raw.includes(',')
+    const target = parseInt(raw.replace(/[^0-9]/g, ''), 10)
+    if (!Number.isFinite(target) || target <= 0) {
+      setDisplay(raw)
+      return
+    }
+
+    const duration = 850
+    const start = performance.now()
+    let rafId = 0
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      const current = Math.round(target * eased)
+      const formatted = hasComma ? current.toLocaleString('en-IN') : String(current)
+      setDisplay(hasPlus ? `${formatted}+` : formatted)
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick)
+      } else {
+        setDisplay(raw)
+      }
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [value, isLoading])
+
+  return <>{display}</>
+}
+
 function GrowthSpark() {
   const gradId = React.useId()
   return (
@@ -111,10 +152,12 @@ export function EcosystemStatsBar({
               </div>
               <div className="min-w-0">
                 {isLoading ? (
-                  <div className="h-7 w-16 rounded-md bg-white/20 animate-pulse mb-1" />
+                  <div className="text-xl sm:text-2xl font-bold whitespace-nowrap text-white tracking-tight leading-tight">
+                    <CountUpValue value={item.value} isLoading={isLoading} />
+                  </div>
                 ) : (
                   <div className="text-xl sm:text-2xl font-bold whitespace-nowrap text-white tracking-tight leading-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-sky-300 group-hover:to-rose-300 transition-colors">
-                    {item.value}
+                    <CountUpValue value={item.value} isLoading={isLoading} />
                   </div>
                 )}
                 <div className="text-[11px] sm:text-xs text-slate-300 font-medium leading-snug break-words">
@@ -143,13 +186,9 @@ export function EcosystemStatsBar({
             className="group relative rounded-2xl p-[1px] bg-slate-200/90 hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:to-[#E11D48] transition-all duration-300 shadow-2xs hover:shadow-lg hover:-translate-y-1 cursor-pointer"
           >
             <div className="h-full rounded-[15px] bg-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 transition-colors">
-              {isLoading ? (
-                <div className="h-8 w-16 rounded-md bg-slate-200 animate-pulse shrink-0" />
-              ) : (
-                <div className="text-4xl sm:text-[44px] font-extrabold whitespace-nowrap bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent leading-[0.85] shrink-0">
-                  {item.value}
-                </div>
-              )}
+              <div className="text-4xl sm:text-[44px] font-extrabold whitespace-nowrap bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent leading-[0.85] shrink-0">
+                <CountUpValue value={item.value} isLoading={isLoading} />
+              </div>
               {SPARK_KEYS.has(item.key) && <GrowthSpark />}
               <div className="flex flex-col items-end text-right gap-1.5 min-w-0">
                 <div className="size-8 rounded-lg bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-2xs">

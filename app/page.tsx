@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import '@/app/sections.css'
 import { HeroSection } from '@/components/home-sections/hero-section'
-import { StatsTicker } from '@/components/home-sections/stats-ticker'
 import { WhatIsSection } from '@/components/home-sections/what-is-section'
 import { WhoIsAPeerHomeSection } from '@/components/home-sections/who-is-a-peer-section'
 import { LocalCirclesBanner } from '@/components/home-sections/local-circles-banner'
@@ -45,9 +44,6 @@ export default function HomePage() {
 
       {/* 1. Hero Section & Background Video */}
       <HeroSection />
-
-      {/* Impact Stats Ticker Band */}
-      <StatsTicker />
 
       {/* 2. What is Section & Live Stats Counter */}
       <WhatIsSection />
