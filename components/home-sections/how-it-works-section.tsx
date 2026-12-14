@@ -44,7 +44,7 @@ const UNITY_CARDS: UnityCard[] = [
   {
     image: '/images/peer-stories-hero.jpg',
     alt: 'Share their story',
-    kicker: 'Peer Stories',
+    kicker: 'Peer Relationships',
     label: 'Share Your Story',
   },
   {

@@ -187,11 +187,11 @@ export const HEADER_NAV: NavItem[] = [
       title: 'Real People. Proven Outcomes.',
       desc: '1 Action = 1 Life Impacted. Discover collaboration stories, events, and community milestones.',
       ctaText: 'Explore Community Life →',
-      ctaHref: '/stories',
+      ctaHref: '/peer-relationships',
     },
     children: [
       // { label: 'Events & Summits', href: '/events', desc: 'Monthly meetings, conclaves & retreats', phase: 1 },
-      { label: 'Peer Stories', href: '/stories', desc: 'Named Peers, verified numbers, real outcomes', phase: 1 },
+      { label: 'Peer Relationships', href: '/peer-relationships', desc: 'Named Peers, verified numbers, real outcomes', phase: 1 },
       { label: 'Blog & Insights', href: '/insights', desc: 'Written by entrepreneurs who built the thing', phase: 1 },
       { label: 'Awards & Recognition', href: '/awards', desc: 'Recognising public contribution and impact', phase: 2 },
       { label: 'Gallery', href: '/gallery', desc: 'Moments from conclaves and Circle meetings', phase: 2 },
@@ -406,7 +406,7 @@ export const FOOTER_BANDS: FooterBand[] = [
         groupNumber: 11,
         title: 'Stories',
         links: [
-          { label: 'Peer Stories', href: '/stories', phase: 'P1', headerShared: true },
+          { label: 'Peer Relationships', href: '/peer-relationships', phase: 'P1', headerShared: true },
 
           { label: 'Stories by City', href: '/stories/city', phase: 'P2' },
           { label: 'Stories by Circle', href: '/stories/circle', phase: 'P2' },

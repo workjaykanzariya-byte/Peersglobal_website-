@@ -106,10 +106,16 @@ export function SiteHeader() {
   }, [openMenu, updatePill])
 
   React.useEffect(() => {
-    // Initial pill placement on mount or route change
-    const t = setTimeout(() => updatePill(null), 50)
-    return () => clearTimeout(t)
-  }, [pathname, updatePill])
+    // Initial pill placement on mount, route change, font load, and resize
+    const t = setTimeout(() => updatePill(openMenu), 50)
+    document.fonts?.ready.then(() => updatePill(openMenu))
+    const onResize = () => updatePill(openMenu)
+    window.addEventListener('resize', onResize)
+    return () => {
+      clearTimeout(t)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [pathname, openMenu, updatePill])
 
   return (
     <>
@@ -204,9 +210,9 @@ export function SiteHeader() {
                       }
                     }}
                     className={cn(
-                      'relative z-10 inline-flex items-center gap-1.5 px-4 py-2 text-[13.5px] font-medium tracking-tight rounded-full transition-colors duration-200 whitespace-nowrap select-none cursor-pointer',
+                      'relative z-10 inline-flex items-center gap-1.5 px-4 py-2 text-[13.5px] font-semibold tracking-tight rounded-full transition-colors duration-200 whitespace-nowrap select-none cursor-pointer',
                       isHovered || (isActive && !openMenu)
-                        ? 'text-[#1D4ED8] font-bold'
+                        ? 'text-[#1D4ED8]'
                         : 'text-slate-700 hover:text-[#1D4ED8]'
                     )}
                   >
@@ -225,7 +231,6 @@ export function SiteHeader() {
                   {hasSubmenu && isHovered && (
                     <div
                       onMouseEnter={keepMenuOpen}
-                      onMouseLeave={handleMouseLeave}
                       className="absolute top-[calc(100%-4px)] left-1/2 -translate-x-1/2 pt-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150 ease-out"
                     >
                       {/* Top invisible hit bridge extending across gap */}

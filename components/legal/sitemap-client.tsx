@@ -120,7 +120,7 @@ const SITEMAP_CATEGORIES = [
     gradient: 'from-emerald-600 to-teal-600',
     badge: 'Knowledge Base',
     links: [
-      { name: 'Peer Stories', href: '/stories', desc: 'Founder journeys & lessons' },
+      { name: 'Peer Relationships', href: '/peer-relationships', desc: 'Founder journeys & lessons' },
       { name: 'Collaboration Wins', href: '/collaboration-wins', desc: 'Verified JV & trade outcomes' },
       { name: 'Video Testimonials', href: '/video-testimonials', desc: 'Authentic founder voices' },
       { name: 'Insights & Playbooks', href: '/insights', desc: 'Practical scaling guides' },
