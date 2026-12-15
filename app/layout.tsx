@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     template: '%s | Peers Global',
   },
   description:
-    'Peers Global is a leadership organisation for Indian business owners, built on governed peer Circles. 19 Circles, 11 cities, 2,400+ members. Peers are Partners in Business & Friends in Life.',
+    'Peers Global is a leadership organisation for Global business owners, built on governed peer Circles. 19 Circles, 11 cities, 2,400+ members. Peers are Partners in Business & Friends in Life.',
   generator: 'v0.app',
   metadataBase: new URL('https://peersglobal.com'),
   manifest: '/manifest.json',
   openGraph: {
     title: 'Peers Global',
     description:
-      'Governed peer Circles for Indian promoters. Category exclusivity, the LSR model, and a real leadership pipeline.',
+      'Governed peer Circles for Global promoters. Category exclusivity, the LSR model, and a real leadership pipeline.',
     type: 'website',
     locale: 'en_IN',
     siteName: 'Peers Global',
