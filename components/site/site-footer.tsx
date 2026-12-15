@@ -103,7 +103,7 @@ export function SiteFooter() {
         // { label: 'Events & Summits', href: '/events' },
         { label: 'Success Stories', href: '/success-story' },
         { label: 'Speak at Peers Global', href: '/events/speak' },
-        { label: 'Peer Stories & Wins', href: '/stories' },
+        { label: 'Peer Relationships & Wins', href: '/peer-relationships' },
         { label: 'Awards & Recognition', href: '/awards' },
         { label: 'Podcast & Media', href: '/media' },
         { label: 'Vyapaar Jagat TV', href: 'https://www.youtube.com/@VyapaarJagatTV', external: true },

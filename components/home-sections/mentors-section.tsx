@@ -107,7 +107,7 @@ function PillarCard({ pillar }: { pillar: UniversePillar }) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto mt-2 text-center">
             <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-100 shadow-sm">
-              <p className="text-xs uppercase tracking-wider font-semibold text-rose-600 mb-1">Peer Stories</p>
+              <p className="text-xs uppercase tracking-wider font-semibold text-rose-600 mb-1">Peer Relationships</p>
               <p className="text-xs text-slate-600 leading-relaxed">Stories of entrepreneurs, their journeys and what they have experienced inside the community.</p>
             </div>
             <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-100 shadow-sm">
@@ -186,7 +186,7 @@ function PillarCard({ pillar }: { pillar: UniversePillar }) {
             &ldquo;Do not present testimonials merely as praise for PEERS GLOBAL. Present them as evidence of what becomes possible between people.&rdquo;
           </p>
           <GalaxyButton
-            href="/stories"
+            href="/peer-relationships"
             size="lg"
             aria-label="Meet the Peers"
           >

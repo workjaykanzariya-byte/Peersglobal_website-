@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     'MSME media platform',
     'Vyapaar Jagat TV',
     'Peers Global media',
-    'Indian founders podcast',
+    'Global founders podcast',
   ],
   alternates: {
     canonical: 'https://peersglobal.com/media',

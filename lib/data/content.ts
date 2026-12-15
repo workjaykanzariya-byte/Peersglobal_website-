@@ -218,7 +218,7 @@ export const GENERAL_FAQS: { group: string; items: { q: string; a: string }[] }[
     items: [
       {
         q: 'What exactly is Peers Global?',
-        a: 'A leadership organisation for Indian business owners, built around governed peer Circles. Members hold a seat in a Circle with category exclusivity, meet monthly on a fixed LSR agenda, and are accountable to a written charter. It is not a networking club and not an association.',
+        a: 'A leadership organisation for Global business owners, built around governed peer Circles. Members hold a seat in a Circle with category exclusivity, meet monthly on a fixed LSR agenda, and are accountable to a written charter. It is not a networking club and not an association.',
       },
       {
         q: 'Who runs it?',

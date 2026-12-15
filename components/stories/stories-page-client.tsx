@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -63,7 +63,7 @@ export function StoriesPageClient() {
           <ChevronRight className="size-3.5 text-slate-400" />
           <span>Community</span>
           <ChevronRight className="size-3.5 text-slate-400" />
-          <span className="text-slate-900 font-semibold">Peer Stories</span>
+          <span className="text-slate-900 font-semibold">Peer Relationships</span>
         </div>
       </div>
 
@@ -86,19 +86,11 @@ export function StoriesPageClient() {
           <div className="fd-hero__wrapper !max-w-3xl">
             <div className="fd-hero__stack">
               <div className="fd-hero__group">
-                {/* Gradient Pill Label */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-900/60 via-indigo-900/50 to-rose-900/60 backdrop-blur-md border border-white/20 shadow-lg">
-                  <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] animate-pulse" />
-                  <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
-                    COLLABORATION IN ACTION
-                  </span>
-                </div>
-
                 {/* Main Headline with Gradient Brand Accent */}
                 <h1 className="fd-hero__headline !text-3xl sm:!text-5xl lg:!text-[54px] !leading-[1.12] font-bold tracking-tight text-white">
                   Peer{' '}
                   <span className="bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
-                    Stories
+                    Relationships
                   </span>
                 </h1>
 
@@ -417,7 +409,7 @@ export function StoriesPageClient() {
               </div>
 
               <p className="text-xs sm:text-sm text-slate-500 italic pt-1 font-light">
-                That is why we do not reduce Peer Stories to simple testimonials. They are evidence of what a community can make possible.
+                That is why we do not reduce Peer Relationships to simple testimonials. They are evidence of what a community can make possible.
               </p>
             </div>
 
