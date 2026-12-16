@@ -7,6 +7,19 @@ type Props = {
   params: Promise<{ username: string }>
 }
 
+const RESERVED_USERNAMES = new Set([
+  'posts',
+  'blogs',
+  'awards',
+  'leadership',
+  'circles',
+  'membership',
+  'unity',
+  'about',
+  'api',
+  'admin',
+])
+
 function parseSlug(usernameParam: string): string {
   let slug = decodeURIComponent(usernameParam).trim().toLowerCase()
   if (slug.startsWith('peer-') || slug.startsWith('peer_')) {
@@ -68,6 +81,9 @@ const DEFAULT_GENIE_PROFILE: PeerMemberProfile = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { username } = await params
   const identifier = parseSlug(username)
+  if (RESERVED_USERNAMES.has(identifier)) {
+    return { title: 'Not Found | Peers Global' }
+  }
   
   if (identifier === 'peers' || identifier === 'peers-global-genie') {
     return {
@@ -104,6 +120,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PeerProfilePage({ params }: Props) {
   const { username } = await params
   const identifier = parseSlug(username)
+  if (RESERVED_USERNAMES.has(identifier)) {
+    notFound()
+  }
 
   // 1. Fetch live dynamic profile directly from Unity App PostgreSQL backend API
   let profile: PeerMemberProfile | null = await getMemberProfile(identifier)
