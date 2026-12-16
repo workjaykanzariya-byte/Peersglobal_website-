@@ -129,7 +129,7 @@ export function EcosystemStatsBar({
     { key: 'collaborationStories', icon: BookOpen, ...stats.collaborationStories },
     { key: 'businessDeals', icon: Briefcase, ...stats.businessDeals },
     { key: 'countries', icon: Globe2, ...stats.countries },
-    { key: 'presenceInCities', icon: MapPin, ...stats.presenceInCities },
+    { key: 'presenceInCities', icon: MapPin, ...stats.presenceInCities, label: 'Cities' },
   ]
 
   if (variant === 'glass') {
@@ -203,7 +203,6 @@ export function EcosystemStatsBar({
               <div className="text-[44px] font-extrabold whitespace-nowrap bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent leading-[0.85] shrink-0">
                 <CountUpValue value={item.value} isLoading={isLoading} />
               </div>
-              {SPARK_KEYS.has(item.key) && <GrowthSpark />}
               <div className="flex flex-col items-end text-right gap-1.5 min-w-0">
                 <div className="size-8 rounded-lg bg-gradient-to-b from-[#f8f9fe] to-[#dde9fd] border border-blue-100/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-2xs">
                   <Icon className="size-4 stroke-[url(#brandIconGrad)] text-[#1D4ED8]" />
