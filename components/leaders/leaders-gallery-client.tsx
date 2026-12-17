@@ -16,7 +16,10 @@ export function LeadersGalleryClient({
   initialRoles,
   initialLeaders,
 }: LeadersGalleryClientProps) {
-  const [roles, setRoles] = React.useState<WebsiteLeaderRole[]>(initialRoles)
+  const visibleRoles = React.useMemo(
+    () => initialRoles.filter((r) => (r.leaders_count || 0) > 0),
+    [initialRoles]
+  )
   const [leaders, setLeaders] = React.useState<WebsiteLeader[]>(initialLeaders)
   const [selectedRoleKey, setSelectedRoleKey] = React.useState<string>('')
   const [cityQuery, setCityQuery] = React.useState<string>('')
@@ -37,9 +40,6 @@ export function LeadersGalleryClient({
         })
         const json = await res.json().catch(() => null)
         if (json?.success && json.data) {
-          if (Array.isArray(json.data.roles) && json.data.roles.length > 0) {
-            setRoles(json.data.roles)
-          }
           setLeaders(Array.isArray(json.data.leaders) ? json.data.leaders : [])
         }
       } finally {
@@ -59,7 +59,8 @@ export function LeadersGalleryClient({
     fetchFiltered({ role_key: selectedRoleKey, city: cityQuery, search: searchQuery })
   }
 
-  const totalLeadersCount = roles.reduce((sum, r) => sum + (r.leaders_count || 0), 0) || leaders.length
+  const totalLeadersCount =
+    visibleRoles.reduce((sum, r) => sum + (r.leaders_count || 0), 0) || initialLeaders.length
 
   return (
     <div className="min-h-screen bg-white text-[#0F172A]">
@@ -156,7 +157,7 @@ export function LeadersGalleryClient({
                 All Leaders{totalLeadersCount > 0 ? ` (${totalLeadersCount})` : ''}
               </button>
 
-              {roles.map((role) => (
+              {visibleRoles.map((role) => (
                 <button
                   key={role.id || role.key}
                   type="button"
