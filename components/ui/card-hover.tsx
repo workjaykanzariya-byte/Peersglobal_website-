@@ -186,6 +186,10 @@ function LeaderStripCard({
 function CardHoverRow({ items }: { items: WebsiteLeader[] }) {
   const [expandedIndex, setExpandedIndex] = useState(0)
 
+  React.useEffect(() => {
+    setExpandedIndex(0)
+  }, [items])
+
   return (
     <div className="w-full rounded-3xl bg-[#F8FAFC] border border-slate-200/80 p-3 sm:p-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:flex md:items-center md:justify-center gap-2 sm:gap-2.5">
