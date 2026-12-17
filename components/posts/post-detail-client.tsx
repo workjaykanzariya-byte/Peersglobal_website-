@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Check, ChevronRight, Copy, Download, Lock, Share2, X } from 'lucide-react'
 import type { EditorBlock, PostItem } from '@/lib/posts/types'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
+import { SocialAnimatedIcon } from '@/components/ui/social-animated-icon'
 import { PostCard } from './post-card'
 import { ClosingCtaSection } from '@/components/site/ClosingCtaSection'
 
@@ -408,8 +409,9 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-slate-200 px-3.5 py-1.5 hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 hover:bg-slate-50"
               >
+                <SocialAnimatedIcon platform="linkedin" size={16} />
                 LinkedIn
               </a>
               <a
@@ -424,8 +426,9 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-slate-200 px-3.5 py-1.5 hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 hover:bg-slate-50"
               >
+                <SocialAnimatedIcon platform="facebook" size={16} />
                 Facebook
               </a>
               <button

@@ -1,9 +1,10 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
+import { SocialAnimatedIcon, type SocialPlatform } from '@/components/ui/social-animated-icon'
 import { SITE } from '@/lib/data/site'
 import {
   ArrowRight,
@@ -831,7 +832,16 @@ export function ContactPageClient() {
                 <div className="relative z-10 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 h-full flex flex-col justify-between overflow-hidden">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className={`inline-block w-2.5 h-2.5 rounded-full bg-gradient-to-tr ${soc.iconColor}`} />
+                      {(['linkedin', 'instagram', 'facebook', 'youtube'] as const).includes(
+                        soc.name.toLowerCase() as SocialPlatform
+                      ) ? (
+                        <SocialAnimatedIcon
+                          platform={soc.name.toLowerCase() as SocialPlatform}
+                          size={32}
+                        />
+                      ) : (
+                        <span className={`inline-block w-2.5 h-2.5 rounded-full bg-gradient-to-tr ${soc.iconColor}`} />
+                      )}
                       <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
                         {soc.tag}
                       </span>
