@@ -5,10 +5,13 @@ const PRODUCTION_POSTS_ORIGIN = 'https://unity.peersglobal.com'
 
 function getPostsOrigins(): string[] {
   const configured = UNITY_API_ORIGIN
-  const list =
-    configured === 'https://peersunity.com'
-      ? [PRODUCTION_POSTS_ORIGIN, configured]
-      : [configured, PRODUCTION_POSTS_ORIGIN]
+  const isDeadOrDefault =
+    !configured ||
+    configured === 'https://peersunity.com' ||
+    configured === 'https://dev.peersunity.com'
+  const list = isDeadOrDefault
+    ? [PRODUCTION_POSTS_ORIGIN, configured]
+    : [configured, PRODUCTION_POSTS_ORIGIN]
   return Array.from(new Set(list.filter(Boolean)))
 }
 

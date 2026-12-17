@@ -2,112 +2,14 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { Building2, ChevronRight, MapPin, Search, Sparkles, Users } from 'lucide-react'
+import { ChevronRight, MapPin, Search, Sparkles, Users } from 'lucide-react'
 import type { WebsiteLeader, WebsiteLeaderRole } from '@/lib/leaders/api'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
-import { SocialAnimatedIcon } from '@/components/ui/social-animated-icon'
+import CardHover from '@/components/ui/card-hover'
 
 interface LeadersGalleryClientProps {
   initialRoles: WebsiteLeaderRole[]
   initialLeaders: WebsiteLeader[]
-}
-
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean)
-  if (parts.length === 0) return 'PG'
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
-}
-
-function LeaderHoverCard({ leader }: { leader: WebsiteLeader }) {
-  const [imgError, setImgError] = React.useState(false)
-  const hasPhoto = Boolean(leader.profile_photo_url) && !imgError
-  const location = [leader.city, leader.country].filter(Boolean).join(', ')
-  const roleSubtitle = [leader.designation, leader.company_name].filter(Boolean).join(' · ')
-
-  return (
-    <article className="group relative h-[380px] sm:h-[400px] rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#0F172A] shadow-sm hover:shadow-[0_24px_48px_-12px_rgba(29,78,216,0.22)] transition-all duration-500">
-      {/* Portrait or Initials Avatar */}
-      {hasPhoto ? (
-        <img
-          src={leader.profile_photo_url as string}
-          alt={leader.name}
-          loading="lazy"
-          onError={() => setImgError(true)}
-          className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-      ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-105">
-          <div className="w-24 h-24 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white text-3xl font-semibold tracking-tight">
-            {getInitials(leader.name)}
-          </div>
-        </div>
-      )}
-
-      {/* Subtle top-to-bottom contrast scrim */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/45 to-transparent opacity-85 group-hover:opacity-95 transition-opacity duration-500" />
-
-      {/* Top role pill + optional LinkedIn */}
-      <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0F172A] shadow-xs">
-          {leader.role_name}
-        </span>
-
-        {leader.linkedin_url && (
-          <a
-            href={leader.linkedin_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${leader.name} on LinkedIn`}
-            className="inline-flex items-center justify-center rounded-full bg-white/95 p-1 shadow-xs hover:scale-110 transition-transform"
-          >
-            <SocialAnimatedIcon platform="linkedin" size={20} />
-          </a>
-        )}
-      </div>
-
-      {/* Bottom Card-Hover Reveal */}
-      <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 text-white flex flex-col justify-end">
-        <div className="transform transition-transform duration-500 ease-out group-hover:-translate-y-1">
-          <h3 className="text-xl font-medium tracking-tight text-white leading-snug">
-            {leader.name}
-          </h3>
-
-          {roleSubtitle && (
-            <p className="mt-1 text-xs sm:text-[13px] font-medium text-blue-200 line-clamp-1">
-              {roleSubtitle}
-            </p>
-          )}
-        </div>
-
-        {/* Hover-expanded details */}
-        <div className="mt-3 pt-3 border-t border-white/15 space-y-1.5 text-xs text-slate-200 opacity-90 group-hover:opacity-100 transition-all duration-500">
-          {leader.business_category && (
-            <div className="flex items-center gap-1.5">
-              <Building2 className="w-3.5 h-3.5 text-rose-300 shrink-0" />
-              <span className="truncate">{leader.business_category}</span>
-            </div>
-          )}
-
-          {location && (
-            <div className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-blue-300 shrink-0" />
-              <span className="truncate">{location}</span>
-            </div>
-          )}
-
-          {leader.message && (
-            <p className="pt-1 text-[12px] leading-relaxed text-slate-300 line-clamp-2 max-h-0 overflow-hidden opacity-0 group-hover:max-h-16 group-hover:opacity-100 transition-all duration-500">
-              “{leader.message}”
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* Bottom brand gradient accent bar on hover */}
-      <div className="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500" />
-    </article>
-  )
 }
 
 export function LeadersGalleryClient({
@@ -203,7 +105,7 @@ export function LeadersGalleryClient({
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             {/* Dynamic Role Tabs */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               <button
                 type="button"
                 onClick={() => handleRoleSelect('')}
@@ -300,11 +202,7 @@ export function LeadersGalleryClient({
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {leaders.map((leader) => (
-                <LeaderHoverCard key={`${leader.id}-${leader.role_key}`} leader={leader} />
-              ))}
-            </div>
+            <CardHover leaders={leaders} />
           )}
         </div>
       </section>
