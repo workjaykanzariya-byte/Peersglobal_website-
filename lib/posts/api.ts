@@ -147,7 +147,9 @@ export async function fetchPosts(params: {
 
         const published = list
           .map((r: Record<string, unknown>) => normalizePost(r))
-          .filter((p: PostItem | null): p is PostItem => Boolean(p && p.status === 'published'))
+          .filter((p: PostItem | null): p is PostItem =>
+            Boolean(p && p.status === 'published' && !p.members_only)
+          )
           .sort((a: PostItem, b: PostItem) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())
 
         const total = Number(json?.data?.meta?.total ?? json?.meta?.total ?? json?.data?.total ?? json?.total ?? published.length)
