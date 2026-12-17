@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { fetchPostBySlug } from '@/lib/posts/api'
 import { PostDetailClient } from '@/components/posts/post-detail-client'
 
@@ -38,7 +38,8 @@ export default async function SinglePostPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const { post, related } = await fetchPostBySlug(slug)
+  const { post, related, redirectTo } = await fetchPostBySlug(slug)
+  if (redirectTo) redirect(`/posts/${redirectTo}`)
   if (!post) notFound()
 
   const jsonLd = {
