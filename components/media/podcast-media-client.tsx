@@ -555,9 +555,7 @@ export function PodcastMediaClient() {
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-md shadow-blue-900/15 hover:shadow-lg hover:shadow-rose-900/25 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                 >
-                  <span className="inline-flex items-center justify-center rounded-full bg-white p-0.5">
-                    <SocialAnimatedIcon platform="youtube" size={18} />
-                  </span>
+                  <SocialAnimatedIcon platform="youtube" size={20} />
                   <span>Watch on YouTube</span>
                   <ExternalLink className="size-3.5 stroke-[2.5]" />
                 </a>

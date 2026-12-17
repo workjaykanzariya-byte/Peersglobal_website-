@@ -245,16 +245,16 @@ export function SiteFooter() {
               Official verified accounts
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             {/* Facebook */}
             <a
               href={SITE.socials.facebook}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow Peers Global on Facebook"
-              className="flex size-10 items-center justify-center rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-all hover:scale-105 shadow-2xs"
+              className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="facebook" size={28} />
+              <SocialAnimatedIcon platform="facebook" size={32} />
             </a>
 
             {/* YouTube */}
@@ -263,9 +263,9 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Subscribe to Peers Global on YouTube"
-              className="flex size-10 items-center justify-center rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-all hover:scale-105 shadow-2xs"
+              className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="youtube" size={28} />
+              <SocialAnimatedIcon platform="youtube" size={32} />
             </a>
 
             {/* LinkedIn */}
@@ -274,9 +274,9 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Connect with Peers Global on LinkedIn"
-              className="flex size-10 items-center justify-center rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-all hover:scale-105 shadow-2xs"
+              className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="linkedin" size={28} />
+              <SocialAnimatedIcon platform="linkedin" size={32} />
             </a>
 
             {/* Instagram */}
@@ -285,9 +285,9 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow Peers Global on Instagram"
-              className="flex size-10 items-center justify-center rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-all hover:scale-105 shadow-2xs"
+              className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="instagram" size={28} />
+              <SocialAnimatedIcon platform="instagram" size={32} />
             </a>
           </div>
         </div>
