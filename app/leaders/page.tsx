@@ -1,44 +1,20 @@
 import type { Metadata } from 'next'
-import { Eyebrow, SectionHead } from '@/components/site/ui'
-import { fetchMembers, PeerMember } from '@/lib/api/unity'
-import { DirectoryGrid } from '@/components/site/directory-grid'
+import { fetchWebsiteLeaders } from '@/lib/leaders/api'
+import { LeadersGalleryClient } from '@/components/leaders/leaders-gallery-client'
 
 export const metadata: Metadata = {
-  title: 'Leader Directory',
+  title: 'The Leaders Behind Peers Global | Leadership Gallery',
   description:
-    'The public Peers Global leader directory — Circle Founders, Circle Chairs, and Peer Members from the Unity App network.',
+    'Our leaders build the spaces where entrepreneurs trust, collaborate and grow. Meet the founders and Circle leaders across Peers Global.',
+  alternates: {
+    canonical: 'https://peersglobal.com/leaders',
+  },
 }
 
 export const dynamic = 'force-dynamic'
 
 export default async function LeadersPage() {
-  const members: PeerMember[] = await fetchMembers()
+  const { roles, leaders } = await fetchWebsiteLeaders()
 
-  return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero Header */}
-      <section className="section bg-muted border-b border-[var(--border)]">
-        <div className="shell flex flex-col gap-6 max-w-2xl">
-          <Eyebrow tone="blue">Peers Directory</Eyebrow>
-          <h1 className="display text-3xl sm:text-5xl font-semibold tracking-tight leading-snug">Who leads which Circle, and where.</h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Live directory of verified founders, promoters, and leadership members fetched dynamically from the Unity App platform.
-          </p>
-        </div>
-      </section>
-
-      {/* Directory Grid with Load More */}
-      <section className="section border-b border-[var(--border)]">
-        <div className="shell flex flex-col gap-8">
-          <SectionHead eyebrow="The Community" title="Peers Global Directory" />
-
-          <DirectoryGrid members={members} />
-
-          <p className="text-xs text-muted-foreground text-center pt-4">
-            Full member profiles and contact details synchronized directly from Unity App.
-          </p>
-        </div>
-      </section>
-    </div>
-  )
+  return <LeadersGalleryClient initialRoles={roles} initialLeaders={leaders} />
 }
