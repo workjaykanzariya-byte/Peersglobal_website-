@@ -9,17 +9,30 @@ export async function GET(
 ) {
   try {
     const { token } = await params
-    for (const path of [
-      `/api/v1/web-posts/preview/${encodeURIComponent(token)}`,
-      `/api/v1/public/web-posts/preview/${encodeURIComponent(token)}`,
-    ]) {
-      const res = await fetch(`${UNITY_API_ORIGIN}${path}`, {
-        cache: 'no-store',
-        headers: { Accept: 'application/json' },
-      })
-      if (res.ok) {
-        const json = await res.json().catch(() => ({}))
-        return NextResponse.json({ success: true, data: json?.data || json })
+    const origins = Array.from(
+      new Set([
+        ...(UNITY_API_ORIGIN === 'https://peersunity.com'
+          ? ['https://unity.peersglobal.com', UNITY_API_ORIGIN]
+          : [UNITY_API_ORIGIN, 'https://unity.peersglobal.com']),
+      ])
+    )
+    for (const origin of origins) {
+      for (const path of [
+        `/api/v1/web-posts/preview/${encodeURIComponent(token)}`,
+        `/api/v1/public/web-posts/preview/${encodeURIComponent(token)}`,
+      ]) {
+        try {
+          const res = await fetch(`${origin}${path}`, {
+            cache: 'no-store',
+            headers: { Accept: 'application/json' },
+          })
+          if (res.ok) {
+            const json = await res.json().catch(() => ({}))
+            return NextResponse.json({ success: true, data: json?.data || json })
+          }
+        } catch {
+          // try next
+        }
       }
     }
     return NextResponse.json({ success: false, message: 'Preview not found or expired.' }, { status: 404 })
