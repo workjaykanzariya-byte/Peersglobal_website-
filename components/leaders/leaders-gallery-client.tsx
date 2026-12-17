@@ -103,13 +103,51 @@ export function LeadersGalleryClient({
       {/* Dynamic Role Filter Bar & Leaders Gallery */}
       <section className="py-14 sm:py-20 bg-white">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            {/* Dynamic Role Tabs */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div className="space-y-4">
+            {/* Search & City Bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Filter by Role{totalLeadersCount > 0 ? ` · ${totalLeadersCount} Leaders` : ''}
+              </p>
+
+              <form onSubmit={handleFilterSubmit} className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                <div className="relative flex-1 sm:w-48">
+                  <MapPin className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={cityQuery}
+                    onChange={(e) => setCityQuery(e.target.value)}
+                    placeholder="Filter by city..."
+                    className="w-full h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                  />
+                </div>
+
+                <div className="relative flex-1 sm:w-56">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search leader or company..."
+                    className="w-full h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="h-9 px-4 rounded-full bg-[#0F172A] text-white text-xs font-semibold hover:bg-[#1D4ED8] transition-colors shrink-0"
+                >
+                  Filter
+                </button>
+              </form>
+            </div>
+
+            {/* Dynamic Role Tabs (clean wrapping, never squished) */}
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => handleRoleSelect('')}
-                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                   selectedRoleKey === ''
                     ? 'bg-[#0F172A] text-white'
                     : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
@@ -123,7 +161,7 @@ export function LeadersGalleryClient({
                   key={role.id || role.key}
                   type="button"
                   onClick={() => handleRoleSelect(role.key)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                     selectedRoleKey === role.key
                       ? 'bg-[#1D4ED8] text-white'
                       : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
@@ -133,38 +171,6 @@ export function LeadersGalleryClient({
                 </button>
               ))}
             </div>
-
-            {/* City + Search Filters */}
-            <form onSubmit={handleFilterSubmit} className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-              <div className="relative flex-1 sm:w-44">
-                <MapPin className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={cityQuery}
-                  onChange={(e) => setCityQuery(e.target.value)}
-                  placeholder="Filter by city..."
-                  className="w-full h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-                />
-              </div>
-
-              <div className="relative flex-1 sm:w-52">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search leader or company..."
-                  className="w-full h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="h-9 px-4 rounded-full bg-[#0F172A] text-white text-xs font-semibold hover:bg-[#1D4ED8] transition-colors"
-              >
-                Filter
-              </button>
-            </form>
           </div>
 
           {/* Gallery Grid */}
