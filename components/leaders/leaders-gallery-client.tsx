@@ -12,31 +12,6 @@ interface LeadersGalleryClientProps {
   initialLeaders: WebsiteLeader[]
 }
 
-const FEATURED_FOUNDERS = [
-  {
-    name: 'Dr. Pravin Parmar',
-    role: 'Founder & CEO',
-    businessName: 'Peers Global',
-    industry: 'Global Business Ecosystem',
-    city: 'Ahmedabad, India',
-    image: '/brand/founders/dr-pravin-parmar-executive.jpg',
-    message: 'Peers are partners in business and friends in life — built on give-first trust.',
-    linkedinUrl: 'https://www.linkedin.com/company/peersglobal',
-    href: '/founder',
-  },
-  {
-    name: 'Vishal Parmar',
-    role: 'Co-Founder & COO',
-    businessName: 'Peers Global',
-    industry: 'Operations & Circle Governance',
-    city: 'Ahmedabad, India',
-    image: '/brand/founders/mr-vishal-parmar-executive.jpg',
-    message: 'Structure and accountability turn casual introductions into lifelong partnerships.',
-    linkedinUrl: 'https://www.linkedin.com/company/peersglobal',
-    href: '/about',
-  },
-]
-
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)
   if (parts.length === 0) return 'PG'
@@ -220,79 +195,6 @@ export function LeadersGalleryClient({
             Our leaders build the spaces where entrepreneurs trust, collaborate and grow. They lead
             by giving first, with professionalism, integrity and collaboration.
           </p>
-        </div>
-      </section>
-
-      {/* Featured Founders */}
-      <section className="py-12 sm:py-16 bg-[#F8FAFC] border-b border-slate-200/70">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[1.4px] brand-gradient-text">
-                Founding Vision
-              </p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-[#0F172A]">
-                Founders Guiding the Ecosystem
-              </h2>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {FEATURED_FOUNDERS.map((founder) => (
-              <div
-                key={founder.name}
-                className="group relative grid grid-cols-1 sm:grid-cols-12 rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden shadow-xs hover:shadow-xl transition-all duration-500"
-              >
-                <div className="sm:col-span-5 relative aspect-[4/4] sm:aspect-auto min-h-[240px] overflow-hidden bg-slate-100">
-                  <img
-                    src={founder.image}
-                    alt={founder.name}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-4">
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">
-                        {founder.role}
-                      </span>
-                      <a
-                        href={founder.linkedinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${founder.name} LinkedIn`}
-                        className="inline-flex items-center justify-center hover:scale-110 transition-transform"
-                      >
-                        <SocialAnimatedIcon platform="linkedin" size={24} />
-                      </a>
-                    </div>
-
-                    <h3 className="text-2xl font-medium text-[#0F172A]">
-                      {founder.name}
-                    </h3>
-
-                    <p className="text-xs font-medium text-slate-500">
-                      {founder.businessName} · {founder.industry} · {founder.city}
-                    </p>
-
-                    <p className="text-sm leading-relaxed text-[#475569] pt-1">
-                      “{founder.message}”
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-slate-100">
-                    <Link
-                      href={founder.href}
-                      className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] hover:text-[#E11D48] transition-colors"
-                    >
-                      Read Leadership Profile →
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
