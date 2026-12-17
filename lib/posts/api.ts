@@ -1,5 +1,4 @@
 import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
-import { SAMPLE_CATEGORIES, SAMPLE_POSTS, SAMPLE_TAGS } from './sample-data'
 import type { PostCategory, PostItem, PostsListResponse, PostTag } from './types'
 
 function slugify(value: string): string {
@@ -93,7 +92,7 @@ export async function fetchPosts(params: {
   if (params.author) qs.set('author', params.author)
   if (params.search) qs.set('search', params.search)
 
-  for (const path of ['/api/v1/public/posts', '/api/v1/posts']) {
+  for (const path of ['/api/v1/web-posts', '/api/v1/public/web-posts']) {
     try {
       const res = await fetch(`${UNITY_API_ORIGIN}${path}?${qs.toString()}`, {
         cache: 'no-store',
@@ -128,42 +127,17 @@ export async function fetchPosts(params: {
     }
   }
 
-  // Filter sample fallback (never include draft/scheduled)
-  let filtered = SAMPLE_POSTS.filter((p) => p.status === 'published')
-  if (params.category) {
-    filtered = filtered.filter((p) => p.category.slug === params.category)
-  }
-  if (params.tag) {
-    filtered = filtered.filter((p) => p.tags.some((t) => t.slug === params.tag))
-  }
-  if (params.author) {
-    filtered = filtered.filter((p) => p.author.slug === params.author)
-  }
-  if (params.search) {
-    const q = params.search.toLowerCase()
-    filtered = filtered.filter(
-      (p) =>
-        p.title.toLowerCase().includes(q) ||
-        p.excerpt.toLowerCase().includes(q) ||
-        p.category.name.toLowerCase().includes(q) ||
-        p.author.name.toLowerCase().includes(q)
-    )
-  }
-
-  filtered.sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())
-  const start = (page - 1) * perPage
-  const sliced = filtered.slice(start, start + perPage)
   return {
-    posts: sliced,
-    total: filtered.length,
+    posts: [],
+    total: 0,
     page,
     per_page: perPage,
-    has_more: start + perPage < filtered.length,
+    has_more: false,
   }
 }
 
 export async function fetchPostBySlug(slug: string): Promise<{ post: PostItem | null; related: PostItem[] }> {
-  for (const path of [`/api/v1/public/posts/${encodeURIComponent(slug)}`, `/api/v1/posts/${encodeURIComponent(slug)}`]) {
+  for (const path of [`/api/v1/web-posts/${encodeURIComponent(slug)}`, `/api/v1/public/web-posts/${encodeURIComponent(slug)}`]) {
     try {
       const res = await fetch(`${UNITY_API_ORIGIN}${path}`, {
         cache: 'no-store',
@@ -186,14 +160,11 @@ export async function fetchPostBySlug(slug: string): Promise<{ post: PostItem | 
     }
   }
 
-  const post = SAMPLE_POSTS.find((p) => p.slug === slug && p.status === 'published') || null
-  if (!post) return { post: null, related: [] }
-  const related = SAMPLE_POSTS.filter((p) => p.status === 'published' && p.slug !== post.slug).slice(0, 3)
-  return { post, related }
+  return { post: null, related: [] }
 }
 
 export async function fetchPostCategories(): Promise<PostCategory[]> {
-  for (const path of ['/api/v1/public/categories', '/api/v1/categories']) {
+  for (const path of ['/api/v1/web-posts/categories', '/api/v1/public/web-posts/categories', '/api/v1/public/categories', '/api/v1/categories']) {
     try {
       const res = await fetch(`${UNITY_API_ORIGIN}${path}`, {
         cache: 'no-store',
@@ -207,11 +178,11 @@ export async function fetchPostCategories(): Promise<PostCategory[]> {
       // fallback
     }
   }
-  return SAMPLE_CATEGORIES
+  return []
 }
 
 export async function fetchPostTags(): Promise<PostTag[]> {
-  for (const path of ['/api/v1/public/tags', '/api/v1/tags']) {
+  for (const path of ['/api/v1/web-posts/tags', '/api/v1/public/web-posts/tags', '/api/v1/public/tags', '/api/v1/tags']) {
     try {
       const res = await fetch(`${UNITY_API_ORIGIN}${path}`, {
         cache: 'no-store',
@@ -225,5 +196,5 @@ export async function fetchPostTags(): Promise<PostTag[]> {
       // fallback
     }
   }
-  return SAMPLE_TAGS
+  return []
 }
