@@ -21,22 +21,8 @@ function formatDate(iso: string) {
 }
 
 export function PostDetailClient({ post, related }: { post: PostItem; related: PostItem[] }) {
-  const [progress, setProgress] = React.useState(0)
   const [copied, setCopied] = React.useState(false)
   const [lightboxUrl, setLightboxUrl] = React.useState<string | null>(null)
-
-  React.useEffect(() => {
-    const onScroll = () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      if (docHeight <= 0) {
-        setProgress(0)
-        return
-      }
-      setProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)))
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   const shareUrl = `https://peersglobal.com/posts/${post.slug}`
   const encodedUrl = encodeURIComponent(shareUrl)
@@ -54,14 +40,6 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
 
   return (
     <div className="min-h-screen bg-white text-[#0F172A]">
-      {/* Thin gradient reading progress bar */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none">
-        <div
-          className="h-full bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] transition-[width] duration-75"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-
       {/* Breadcrumb bar */}
       <div className="border-b border-slate-200/80 bg-[#F8FAFC]">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
