@@ -4,10 +4,13 @@ const PRODUCTION_API_ORIGIN = 'https://unity.peersglobal.com'
 
 function getApiOrigins(): string[] {
   const configured = UNITY_API_ORIGIN
-  const list =
-    configured === 'https://peersunity.com'
-      ? [PRODUCTION_API_ORIGIN, configured]
-      : [configured, PRODUCTION_API_ORIGIN]
+  const isDeadOrDefault =
+    !configured ||
+    configured === 'https://peersunity.com' ||
+    configured === 'https://dev.peersunity.com'
+  const list = isDeadOrDefault
+    ? [PRODUCTION_API_ORIGIN, configured]
+    : [configured, PRODUCTION_API_ORIGIN]
   return Array.from(new Set(list.filter(Boolean)))
 }
 
@@ -56,7 +59,10 @@ export async function fetchWebsiteLeaders(params: {
         cache: 'no-store',
         headers: { Accept: 'application/json' },
       })
-      if (!res.ok) continue
+      if (!res.ok) {
+        console.error('[website-leaders] HTTP', res.status, origin)
+        continue
+      }
       const json = await res.json().catch(() => null)
       const data = json?.data
       if (data && (Array.isArray(data.roles) || Array.isArray(data.leaders))) {
@@ -65,8 +71,8 @@ export async function fetchWebsiteLeaders(params: {
           leaders: Array.isArray(data.leaders) ? data.leaders : [],
         }
       }
-    } catch {
-      // try next origin
+    } catch (err) {
+      console.error('[website-leaders] fetch failed for', origin, err)
     }
   }
 
