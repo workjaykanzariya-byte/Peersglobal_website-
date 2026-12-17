@@ -8,6 +8,11 @@ import { GalaxyButton } from '@/components/ui/galaxy-button'
 import { SocialAnimatedIcon } from '@/components/ui/social-animated-icon'
 import { PostCard } from './post-card'
 import { ClosingCtaSection } from '@/components/site/ClosingCtaSection'
+import '@/styles/pg-article.css'
+
+function enhanceArticleHtml(html: string): string {
+  return html.replace(/<img(?![^>]*\bloading=)/gi, '<img loading="lazy"')
+}
 
 function formatDate(iso: string) {
   try {
@@ -40,7 +45,7 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#0F172A]">
+    <div className="min-h-screen bg-white text-[#0F172A] overflow-x-hidden">
       {/* Breadcrumb bar */}
       <div className="border-b border-slate-200/80 bg-[#F8FAFC]">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -114,8 +119,8 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
           </div>
         )}
 
-        {/* Reading Column (~720px) */}
-        <div className="max-w-[720px] mx-auto px-4 sm:px-6 mt-12 space-y-7 text-[18px] leading-[1.8] text-[#1E293B]">
+        {/* Reading Column (~800px) */}
+        <div className="max-w-[800px] mx-auto px-4 sm:px-6 mt-12 space-y-7 text-[17.5px] leading-[1.7] text-[#334155]">
           {/* Table of contents on longer posts */}
           {!post.members_only && headings.length >= 2 && (
             <nav className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 space-y-2">
@@ -158,6 +163,11 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
                 </div>
               </div>
             </div>
+          ) : post.content_html ? (
+            <div
+              className="pg-article"
+              dangerouslySetInnerHTML={{ __html: enhanceArticleHtml(post.content_html) }}
+            />
           ) : (
             <>
               {(post.blocks || []).map((block, idx) => {
@@ -338,13 +348,6 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
                     return null
                 }
               })}
-
-              {post.content_html && (!post.blocks || post.blocks.length === 0) && (
-                <div
-                  className="prose prose-slate max-w-none prose-lg"
-                  dangerouslySetInnerHTML={{ __html: post.content_html }}
-                />
-              )}
             </>
           )}
 
