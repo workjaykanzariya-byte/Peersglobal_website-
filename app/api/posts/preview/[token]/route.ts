@@ -10,8 +10,8 @@ export async function GET(
   try {
     const { token } = await params
     for (const path of [
-      `/api/v1/public/posts/preview/${encodeURIComponent(token)}`,
-      `/api/v1/posts/preview/${encodeURIComponent(token)}`,
+      `/api/v1/web-posts/preview/${encodeURIComponent(token)}`,
+      `/api/v1/public/web-posts/preview/${encodeURIComponent(token)}`,
     ]) {
       const res = await fetch(`${UNITY_API_ORIGIN}${path}`, {
         cache: 'no-store',
