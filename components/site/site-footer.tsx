@@ -87,6 +87,7 @@ export function SiteFooter() {
       title: 'Leadership & Currency',
       links: [
         { label: 'The Leadership Ladder', href: '/leadership' },
+        { label: 'Leaders Gallery', href: '/leaders' },
         { label: 'Board of Advisory', href: '/leadership/advisory-board' },
         { label: 'Circle Founder', href: '/leadership/circle-founder' },
         { label: 'Circle Director', href: '/leadership/circle-director' },

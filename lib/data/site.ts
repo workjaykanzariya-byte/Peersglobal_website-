@@ -147,6 +147,7 @@ export const HEADER_NAV: NavItem[] = [
     },
     children: [
       { label: 'The Leadership Ladder', href: '/leadership', desc: 'Pathway from Member to ecosystem owner', phase: 1 },
+      { label: 'Leaders Gallery', href: '/leaders', desc: 'Meet the founders and Circle leaders behind Peers Global', phase: 1 },
       { label: 'Circle Founder', href: '/leadership/circle-founder', desc: 'Convene and launch new Circles', phase: 1 },
       { label: 'Circle Director', href: '/leadership/circle-director', desc: 'Runs the Circle month on month', phase: 1 },
       { label: 'Industry Director', href: '/leadership/industry-director', desc: 'Sector ecosystem owner for the city', phase: 1 },
