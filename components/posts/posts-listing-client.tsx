@@ -149,9 +149,9 @@ export function PostsListingClient({
               <button
                 type="button"
                 onClick={() => handleCategoryClick('')}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                   !selectedCategory
-                    ? 'bg-[#0F172A] text-white'
+                    ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
                     : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
                 }`}
               >
@@ -162,9 +162,9 @@ export function PostsListingClient({
                   key={cat.id}
                   type="button"
                   onClick={() => handleCategoryClick(cat.slug)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                     selectedCategory === cat.slug
-                      ? 'bg-[#0F172A] text-white'
+                      ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
                       : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
                   }`}
                 >

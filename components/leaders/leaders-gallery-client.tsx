@@ -206,7 +206,7 @@ export function LeadersGalleryClient({
 
                 <button
                   type="submit"
-                  className="h-9 px-4 rounded-full bg-[#0F172A] text-white text-xs font-semibold hover:bg-[#1D4ED8] transition-colors shrink-0"
+                  className="h-9 px-5 rounded-full bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white text-xs font-semibold shadow-sm hover:opacity-95 transition-opacity shrink-0"
                 >
                   Filter
                 </button>
@@ -218,9 +218,9 @@ export function LeadersGalleryClient({
               <button
                 type="button"
                 onClick={() => handleRoleSelect('')}
-                className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                   selectedRoleKey === ''
-                    ? 'bg-[#0F172A] text-white'
+                    ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
                     : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
                 }`}
               >
@@ -232,9 +232,9 @@ export function LeadersGalleryClient({
                   key={role.id || role.key}
                   type="button"
                   onClick={() => handleRoleSelect(role.key)}
-                  className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                     selectedRoleKey === role.key
-                      ? 'bg-[#1D4ED8] text-white'
+                      ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
                       : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
                   }`}
                 >
