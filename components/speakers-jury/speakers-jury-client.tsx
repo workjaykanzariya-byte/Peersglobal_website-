@@ -332,13 +332,13 @@ export function SpeakersJuryClient({
             {initialSpeakers.length > 0 && (
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#1D4ED8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="search"
                     value={speakerSearch}
                     onChange={(e) => setSpeakerSearch(e.target.value)}
                     placeholder="Search speakers..."
-                    className="w-56 h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                    className="w-64 h-10 pl-10 pr-4 rounded-full text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400"
                   />
                 </div>
                 {hasSpeakerCities && (
@@ -395,7 +395,7 @@ export function SpeakersJuryClient({
                 </p>
               </div>
               <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
-                <GalaxyButton href="/events/speak" variant="gradient" size="lg">
+                <GalaxyButton href="/events/speak" variant="primary" size="lg">
                   Apply to Speak
                 </GalaxyButton>
                 <p className="text-xs text-slate-500">
@@ -453,13 +453,13 @@ export function SpeakersJuryClient({
             {initialJury.length > 0 && (
               <div className="flex items-center justify-end">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#1D4ED8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="search"
                     value={jurySearch}
                     onChange={(e) => setJurySearch(e.target.value)}
                     placeholder="Search jury..."
-                    className="w-56 h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                    className="w-64 h-10 pl-10 pr-4 rounded-full text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400"
                   />
                 </div>
               </div>
@@ -495,7 +495,7 @@ export function SpeakersJuryClient({
                 <span className="brand-gradient-text">Peers Global jury?</span>
               </h3>
               <div className="pt-1">
-                <GalaxyButton href="/contact" variant="gradient" size="lg">
+                <GalaxyButton href="/contact" variant="primary" size="lg">
                   Express Your Interest
                 </GalaxyButton>
               </div>
