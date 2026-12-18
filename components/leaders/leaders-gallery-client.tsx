@@ -179,10 +179,7 @@ export function LeadersGalleryClient({
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
           <div className="space-y-4">
             {/* Search & City Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Filter by Role{totalLeadersCount > 0 ? ` · ${totalLeadersCount} Leaders` : ''}
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-3">
 
               <form onSubmit={handleFilterSubmit} className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
                 <div className="relative flex-1 sm:w-48">
