@@ -5,7 +5,80 @@ import Link from 'next/link'
 import { ChevronRight, MapPin, Search, Sparkles, Users } from 'lucide-react'
 import type { WebsiteLeader, WebsiteLeaderRole } from '@/lib/leaders/api'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
-import CardHover from '@/components/ui/card-hover'
+import { SocialAnimatedIcon } from '@/components/ui/social-animated-icon'
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return 'PG'
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+}
+
+function LeaderPortraitCard({ leader }: { leader: WebsiteLeader }) {
+  const [imgError, setImgError] = React.useState(false)
+  const hasPhoto = Boolean(leader.profile_photo_url) && !imgError
+  const location = [leader.city, leader.country].filter(Boolean).join(', ')
+  const line1 = leader.designation || leader.role_name
+  const line2 = leader.company_name || leader.business_category || location
+
+  return (
+    <article className="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-[#DDE4FF] via-[#C7D2FE] to-[#1E293B] shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(15,23,42,0.28)] hover:-translate-y-1.5 transition-all duration-300">
+      {hasPhoto ? (
+        <img
+          src={leader.profile_photo_url as string}
+          alt={leader.name}
+          loading="lazy"
+          onError={() => setImgError(true)}
+          className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+      ) : (
+        <div className="absolute inset-0 bg-gradient-to-br from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] flex items-center justify-center">
+          <div className="w-20 h-20 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white text-2xl font-semibold tracking-tight">
+            {getInitials(leader.name)}
+          </div>
+        </div>
+      )}
+
+      {/* Bottom dark gradient scrim for crisp readable text */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+
+      {/* Top role pill + optional LinkedIn on hover */}
+      <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
+        <span className="inline-flex items-center rounded-full bg-white/90 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0F172A] shadow-2xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          {leader.role_name}
+        </span>
+        {leader.linkedin_url && (
+          <a
+            href={leader.linkedin_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${leader.name} on LinkedIn`}
+            className="inline-flex items-center justify-center hover:scale-110 transition-transform ml-auto"
+          >
+            <SocialAnimatedIcon platform="linkedin" size={22} />
+          </a>
+        )}
+      </div>
+
+      {/* Bottom text */}
+      <div className="absolute inset-x-0 bottom-0 z-10 p-4 text-white">
+        <h3 className="text-[16px] sm:text-[17px] font-semibold leading-snug tracking-tight text-white line-clamp-2">
+          {leader.name}
+        </h3>
+        {line1 && (
+          <p className="mt-0.5 text-[12px] font-medium text-white/90 truncate">
+            {line1}
+          </p>
+        )}
+        {line2 && (
+          <p className="mt-0.5 text-[11.5px] text-white/70 truncate">
+            {line2}
+          </p>
+        )}
+      </div>
+    </article>
+  )
+}
 
 interface LeadersGalleryClientProps {
   initialRoles: WebsiteLeaderRole[]
@@ -106,10 +179,7 @@ export function LeadersGalleryClient({
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
           <div className="space-y-4">
             {/* Search & City Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Filter by Role{totalLeadersCount > 0 ? ` · ${totalLeadersCount} Leaders` : ''}
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-3">
 
               <form onSubmit={handleFilterSubmit} className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
                 <div className="relative flex-1 sm:w-48">
@@ -176,11 +246,11 @@ export function LeadersGalleryClient({
 
           {/* Gallery Grid */}
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {Array.from({ length: 8 }).map((_, idx) => (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+              {Array.from({ length: 10 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="h-[380px] rounded-2xl border border-[#E2E8F0] bg-slate-100 animate-pulse"
+                  className="aspect-[4/5] rounded-2xl border border-[#E2E8F0] bg-slate-100 animate-pulse"
                 />
               ))}
             </div>
@@ -209,7 +279,14 @@ export function LeadersGalleryClient({
               )}
             </div>
           ) : (
-            <CardHover leaders={leaders} />
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+              {leaders.map((leader) => (
+                <LeaderPortraitCard
+                  key={`${leader.id}-${leader.role_key}`}
+                  leader={leader}
+                />
+              ))}
+            </div>
           )}
         </div>
       </section>
