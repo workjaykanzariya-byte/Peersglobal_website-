@@ -328,67 +328,37 @@ export function SpeakersJuryClient({
               </div>
             </div>
 
-            {/* Dynamic Filters (derived from actual speakers) */}
+            {/* Search Bar */}
             {initialSpeakers.length > 0 && (
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setSpeakerFilter('')}
-                    className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                      speakerFilter === ''
-                        ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
-                        : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
-                    }`}
-                  >
-                    All Speakers ({initialSpeakers.length})
-                  </button>
-                  {speakerFilterOptions.map((opt) => (
-                    <button
-                      key={opt.label}
-                      type="button"
-                      onClick={() => setSpeakerFilter(opt.label)}
-                      className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                        speakerFilter === opt.label
-                          ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
-                          : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
-                      }`}
-                    >
-                      {opt.label} ({opt.count})
-                    </button>
-                  ))}
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="search"
+                    value={speakerSearch}
+                    onChange={(e) => setSpeakerSearch(e.target.value)}
+                    placeholder="Search speakers..."
+                    className="w-56 h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                  />
                 </div>
-
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <div className="relative">
-                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="search"
-                      value={speakerSearch}
-                      onChange={(e) => setSpeakerSearch(e.target.value)}
-                      placeholder="Search speakers..."
-                      className="w-48 h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-                    />
-                  </div>
-                  {hasSpeakerCities && (
-                    <input
-                      type="text"
-                      value={cityFilter}
-                      onChange={(e) => setCityFilter(e.target.value)}
-                      placeholder="City..."
-                      className="w-32 h-9 px-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-                    />
-                  )}
-                  {hasSpeakerYears && (
-                    <input
-                      type="text"
-                      value={yearFilter}
-                      onChange={(e) => setYearFilter(e.target.value)}
-                      placeholder="Year..."
-                      className="w-24 h-9 px-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-                    />
-                  )}
-                </div>
+                {hasSpeakerCities && (
+                  <input
+                    type="text"
+                    value={cityFilter}
+                    onChange={(e) => setCityFilter(e.target.value)}
+                    placeholder="City..."
+                    className="w-32 h-9 px-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                  />
+                )}
+                {hasSpeakerYears && (
+                  <input
+                    type="text"
+                    value={yearFilter}
+                    onChange={(e) => setYearFilter(e.target.value)}
+                    placeholder="Year..."
+                    className="w-24 h-9 px-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                  />
+                )}
               </div>
             )}
 
@@ -479,45 +449,17 @@ export function SpeakersJuryClient({
               </div>
             </div>
 
-            {/* Dynamic Jury Filters */}
+            {/* Jury Search Bar */}
             {initialJury.length > 0 && (
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setJuryFilter('')}
-                    className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                      juryFilter === ''
-                        ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
-                        : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
-                    }`}
-                  >
-                    All Jury ({initialJury.length})
-                  </button>
-                  {juryFilterOptions.map((opt) => (
-                    <button
-                      key={opt.label}
-                      type="button"
-                      onClick={() => setJuryFilter(opt.label)}
-                      className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                        juryFilter === opt.label
-                          ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
-                          : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
-                      }`}
-                    >
-                      {opt.label} ({opt.count})
-                    </button>
-                  ))}
-                </div>
-
-                <div className="relative shrink-0">
+              <div className="flex items-center justify-end">
+                <div className="relative">
                   <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="search"
                     value={jurySearch}
                     onChange={(e) => setJurySearch(e.target.value)}
                     placeholder="Search jury..."
-                    className="w-48 h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                    className="w-56 h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
                   />
                 </div>
               </div>
