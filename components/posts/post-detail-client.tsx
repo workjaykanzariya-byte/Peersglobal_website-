@@ -93,13 +93,6 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
           )}
 
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-slate-500 pt-1">
-            <Link
-              href={`/posts/author/${post.author.slug}`}
-              className="font-semibold text-[#0F172A] hover:text-[#1D4ED8] transition-colors"
-            >
-              {post.author.name}
-            </Link>
-            <span>·</span>
             <span>{formatDate(post.published_at)}</span>
             <span>·</span>
             <span>{post.reading_time_minutes} min read</span>
@@ -399,68 +392,63 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
               <Share2 className="w-3.5 h-3.5" /> Share this article
             </span>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <div className="flex flex-wrap items-center gap-3.5">
               <a
                 href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-slate-200 px-3.5 py-1.5 hover:bg-slate-50"
+                aria-label="Share on WhatsApp"
+                title="Share on WhatsApp"
+                className="inline-flex items-center justify-center text-[#0F172A] hover:text-[#25D366] hover:scale-110 transition-all"
               >
-                WhatsApp
+                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5L2 22l5.125-1.344c1.469.797 3.156 1.219 4.906 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.906-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.484.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.688-.141.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+                </svg>
               </a>
               <a
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 hover:bg-slate-50"
+                aria-label="Share on LinkedIn"
+                title="Share on LinkedIn"
+                className="inline-flex items-center justify-center hover:scale-110 transition-transform"
               >
-                <SocialAnimatedIcon platform="linkedin" size={16} />
-                LinkedIn
+                <SocialAnimatedIcon platform="linkedin" size={28} />
               </a>
               <a
                 href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-slate-200 px-3.5 py-1.5 hover:bg-slate-50"
+                aria-label="Share on X"
+                title="Share on X"
+                className="inline-flex items-center justify-center text-[#0F172A] hover:text-[#1D4ED8] hover:scale-110 transition-all"
               >
-                X
+                <svg className="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
               </a>
               <a
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 hover:bg-slate-50"
+                aria-label="Share on Facebook"
+                title="Share on Facebook"
+                className="inline-flex items-center justify-center hover:scale-110 transition-transform"
               >
-                <SocialAnimatedIcon platform="facebook" size={16} />
-                Facebook
+                <SocialAnimatedIcon platform="facebook" size={28} />
               </a>
               <button
                 type="button"
                 onClick={copyLink}
-                className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-3.5 py-1.5 hover:bg-slate-50"
+                aria-label={copied ? 'Link copied' : 'Copy link'}
+                title={copied ? 'Link copied' : 'Copy link'}
+                className="inline-flex items-center justify-center text-slate-600 hover:text-[#1D4ED8] hover:scale-110 transition-all"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Copied' : 'Copy link'}
+                {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
           </div>
 
-          {/* Author Box */}
-          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 flex items-start gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#1D4ED8] to-[#E11D48] text-white flex items-center justify-center font-bold text-base shrink-0">
-              {post.author.name.charAt(0).toUpperCase()}
-            </div>
-            <div className="space-y-1 min-w-0">
-              <Link
-                href={`/posts/author/${post.author.slug}`}
-                className="text-base font-medium text-[#0F172A] hover:text-[#1D4ED8]"
-              >
-                {post.author.name}
-              </Link>
-              {post.author.role && <p className="text-xs text-[#1D4ED8] font-medium">{post.author.role}</p>}
-              {post.author.bio && <p className="text-sm text-[#475569] leading-relaxed">{post.author.bio}</p>}
-            </div>
-          </div>
         </div>
       </article>
 
