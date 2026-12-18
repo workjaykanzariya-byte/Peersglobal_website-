@@ -194,6 +194,7 @@ export const HEADER_NAV: NavItem[] = [
       // { label: 'Events & Summits', href: '/events', desc: 'Monthly meetings, conclaves & retreats', phase: 1 },
       { label: 'Peer Relationships', href: '/peer-relationships', desc: 'Named Peers, verified numbers, real outcomes', phase: 1 },
       { label: 'Posts', href: '/posts', desc: 'Ideas worth sharing and community articles', phase: 1 },
+      { label: 'Speakers & Jury', href: '/speakers-jury', desc: 'Practitioners, mentors, and independent jury members', phase: 1 },
       { label: 'Blog & Insights', href: '/insights', desc: 'Written by entrepreneurs who built the thing', phase: 1 },
       { label: 'Awards & Recognition', href: '/awards', desc: 'Recognising public contribution and impact', phase: 2 },
       { label: 'Gallery', href: '/gallery', desc: 'Moments from conclaves and Circle meetings', phase: 2 },

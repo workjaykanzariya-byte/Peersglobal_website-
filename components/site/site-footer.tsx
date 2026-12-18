@@ -105,6 +105,7 @@ export function SiteFooter() {
         // { label: 'Events & Summits', href: '/events' },
         { label: 'Success Stories', href: '/success-story' },
         { label: 'Speak at Peers Global', href: '/events/speak' },
+        { label: 'Speakers & Jury', href: '/speakers-jury' },
         { label: 'Peer Relationships & Wins', href: '/peer-relationships' },
         { label: 'Awards & Recognition', href: '/awards' },
         { label: 'Podcast & Media', href: '/media' },
