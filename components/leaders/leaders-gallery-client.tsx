@@ -209,34 +209,31 @@ export function LeadersGalleryClient({
             <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-3">
 
               <form onSubmit={handleFilterSubmit} className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-                <div className="relative flex-1 sm:w-48">
-                  <MapPin className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <div className="relative flex-1 sm:w-52">
+                  <MapPin className="w-4 h-4 text-[#1D4ED8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={cityQuery}
                     onChange={(e) => setCityQuery(e.target.value)}
                     placeholder="Filter by city..."
-                    className="w-full h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                    className="pg-search-input w-full h-10 pl-10 pr-4 rounded-full text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400"
                   />
                 </div>
 
-                <div className="relative flex-1 sm:w-56">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <div className="relative flex-1 sm:w-60">
+                  <Search className="w-4 h-4 text-[#1D4ED8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search leader or company..."
-                    className="w-full h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                    className="w-full h-10 pl-10 pr-4 rounded-full text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400"
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className="h-9 px-5 rounded-full bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white text-xs font-semibold shadow-sm hover:opacity-95 transition-opacity shrink-0"
-                >
+                <GalaxyButton type="submit" variant="primary" size="sm">
                   Filter
-                </button>
+                </GalaxyButton>
               </form>
             </div>
 
@@ -291,18 +288,19 @@ export function LeadersGalleryClient({
                 Leaders appear here automatically as roles are enabled in the Peers Unity Admin Panel.
               </p>
               {(selectedRoleKey || cityQuery || searchQuery) && (
-                <button
+                <GalaxyButton
                   type="button"
+                  variant="secondary"
+                  size="sm"
                   onClick={() => {
                     setSelectedRoleKey('')
                     setCityQuery('')
                     setSearchQuery('')
                     fetchFiltered({ role_key: '', city: '', search: '' })
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-slate-800 hover:bg-slate-50"
                 >
                   Reset Filters
-                </button>
+                </GalaxyButton>
               )}
             </div>
           ) : (
@@ -329,7 +327,7 @@ export function LeadersGalleryClient({
             Step forward to guide Circles, mentor founders, and build trusted entrepreneurial chapters in your city.
           </p>
           <div className="pt-1">
-            <GalaxyButton href="/leadership" variant="gradient" size="lg">
+            <GalaxyButton href="/leadership" variant="primary" size="lg">
               Explore Leadership Opportunities
             </GalaxyButton>
           </div>
