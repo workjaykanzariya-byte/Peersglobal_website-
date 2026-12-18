@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { Award, CheckCircle2, ChevronRight, Mic, Scale, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { Award, CheckCircle2, ChevronRight, Mic, Scale, Search, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import type { SpeakerJuryMember } from '@/lib/speakers-jury/api'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
 import { SocialAnimatedIcon } from '@/components/ui/social-animated-icon'
@@ -25,14 +25,6 @@ const MASTERCLASS_OFFERS = [
     title: 'Zero Sales Pitches',
     description: 'Learning without sales pitches.',
   },
-]
-
-const SPEAKER_TOPICS = [
-  'Personal Development',
-  'Leadership',
-  'Business Fundamentals',
-  'Decision Making',
-  'Failure and Comebacks',
 ]
 
 const JURY_CRITERIA = [
@@ -150,14 +142,49 @@ export function SpeakersJuryClient({
   initialJury,
 }: SpeakersJuryClientProps) {
   const [activeTab, setActiveTab] = React.useState<'all' | 'speakers' | 'jury'>('all')
-  const [selectedTopic, setSelectedTopic] = React.useState<string>('')
+  const [speakerFilter, setSpeakerFilter] = React.useState<string>('')
+  const [speakerSearch, setSpeakerSearch] = React.useState<string>('')
   const [cityFilter, setCityFilter] = React.useState<string>('')
   const [yearFilter, setYearFilter] = React.useState<string>('')
+  const [juryFilter, setJuryFilter] = React.useState<string>('')
+  const [jurySearch, setJurySearch] = React.useState<string>('')
+
+  const speakerFilterField = React.useMemo(() => {
+    const hasTopic = initialSpeakers.some((s) => Boolean(s.topic?.trim()))
+    if (hasTopic) return 'topic' as const
+    const hasDesignation = initialSpeakers.some((s) => Boolean(s.designation?.trim()))
+    if (hasDesignation) return 'designation' as const
+    return 'organization' as const
+  }, [initialSpeakers])
+
+  const speakerFilterOptions = React.useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const s of initialSpeakers) {
+      const val = (s[speakerFilterField] || '').trim()
+      if (val) counts.set(val, (counts.get(val) || 0) + 1)
+    }
+    return Array.from(counts.entries()).map(([label, count]) => ({ label, count }))
+  }, [initialSpeakers, speakerFilterField])
+
+  const hasSpeakerCities = React.useMemo(
+    () => initialSpeakers.some((s) => Boolean(s.city?.trim())),
+    [initialSpeakers]
+  )
+  const hasSpeakerYears = React.useMemo(
+    () => initialSpeakers.some((s) => Boolean(s.year)),
+    [initialSpeakers]
+  )
 
   const filteredSpeakers = React.useMemo(() => {
     return initialSpeakers.filter((s) => {
-      if (selectedTopic && s.topic && s.topic.toLowerCase() !== selectedTopic.toLowerCase()) {
-        return false
+      if (speakerFilter) {
+        const val = (s[speakerFilterField] || '').trim().toLowerCase()
+        if (val !== speakerFilter.toLowerCase()) return false
+      }
+      if (speakerSearch.trim()) {
+        const q = speakerSearch.trim().toLowerCase()
+        const hay = `${s.name} ${s.designation || ''} ${s.organization || ''} ${s.topic || ''}`.toLowerCase()
+        if (!hay.includes(q)) return false
       }
       if (cityFilter.trim() && !(s.city || '').toLowerCase().includes(cityFilter.trim().toLowerCase())) {
         return false
@@ -167,7 +194,36 @@ export function SpeakersJuryClient({
       }
       return true
     })
-  }, [initialSpeakers, selectedTopic, cityFilter, yearFilter])
+  }, [initialSpeakers, speakerFilter, speakerFilterField, speakerSearch, cityFilter, yearFilter])
+
+  const juryFilterField = React.useMemo(() => {
+    const hasDesignation = initialJury.some((j) => Boolean(j.designation?.trim()))
+    return hasDesignation ? ('designation' as const) : ('organization' as const)
+  }, [initialJury])
+
+  const juryFilterOptions = React.useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const j of initialJury) {
+      const val = (j[juryFilterField] || '').trim()
+      if (val) counts.set(val, (counts.get(val) || 0) + 1)
+    }
+    return Array.from(counts.entries()).map(([label, count]) => ({ label, count }))
+  }, [initialJury, juryFilterField])
+
+  const filteredJury = React.useMemo(() => {
+    return initialJury.filter((j) => {
+      if (juryFilter) {
+        const val = (j[juryFilterField] || '').trim().toLowerCase()
+        if (val !== juryFilter.toLowerCase()) return false
+      }
+      if (jurySearch.trim()) {
+        const q = jurySearch.trim().toLowerCase()
+        const hay = `${j.name} ${j.designation || ''} ${j.organization || ''}`.toLowerCase()
+        if (!hay.includes(q)) return false
+      }
+      return true
+    })
+  }, [initialJury, juryFilter, juryFilterField, jurySearch])
 
   const showSpeakers = activeTab === 'all' || activeTab === 'speakers'
   const showJury = activeTab === 'all' || activeTab === 'jury'
@@ -272,75 +328,91 @@ export function SpeakersJuryClient({
               </div>
             </div>
 
-            {/* Topics & Filters */}
-            <div className="space-y-4">
+            {/* Dynamic Filters (derived from actual speakers) */}
+            {initialSpeakers.length > 0 && (
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setSelectedTopic('')}
+                    onClick={() => setSpeakerFilter('')}
                     className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                      selectedTopic === ''
+                      speakerFilter === ''
                         ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
                         : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
                     }`}
                   >
-                    All Topics
+                    All Speakers ({initialSpeakers.length})
                   </button>
-                  {SPEAKER_TOPICS.map((topic) => (
+                  {speakerFilterOptions.map((opt) => (
                     <button
-                      key={topic}
+                      key={opt.label}
                       type="button"
-                      onClick={() => setSelectedTopic(topic)}
+                      onClick={() => setSpeakerFilter(opt.label)}
                       className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                        selectedTopic === topic
+                        speakerFilter === opt.label
                           ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
                           : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
                       }`}
                     >
-                      {topic}
+                      {opt.label} ({opt.count})
                     </button>
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <input
-                    type="text"
-                    value={cityFilter}
-                    onChange={(e) => setCityFilter(e.target.value)}
-                    placeholder="City..."
-                    className="w-32 h-9 px-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-                  />
-                  <input
-                    type="text"
-                    value={yearFilter}
-                    onChange={(e) => setYearFilter(e.target.value)}
-                    placeholder="Year..."
-                    className="w-24 h-9 px-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-                  />
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="search"
+                      value={speakerSearch}
+                      onChange={(e) => setSpeakerSearch(e.target.value)}
+                      placeholder="Search speakers..."
+                      className="w-48 h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                    />
+                  </div>
+                  {hasSpeakerCities && (
+                    <input
+                      type="text"
+                      value={cityFilter}
+                      onChange={(e) => setCityFilter(e.target.value)}
+                      placeholder="City..."
+                      className="w-32 h-9 px-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                    />
+                  )}
+                  {hasSpeakerYears && (
+                    <input
+                      type="text"
+                      value={yearFilter}
+                      onChange={(e) => setYearFilter(e.target.value)}
+                      placeholder="Year..."
+                      className="w-24 h-9 px-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+                    />
+                  )}
                 </div>
               </div>
-            </div>
+            )}
 
             {/* Speaker Cards Gallery */}
-            {filteredSpeakers.length === 0 ? (
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-12 text-center space-y-2">
-                <Mic className="w-6 h-6 text-[#1D4ED8] mx-auto" />
-                <h3 className="text-lg font-medium text-[#0F172A]">Speakers Directory Updating</h3>
-                <p className="text-sm text-[#475569]">
-                  Active speakers from the Peers Unity Admin Panel will appear here automatically.
-                </p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
-                {filteredSpeakers.map((speaker) => (
-                  <PortraitGalleryCard
-                    key={speaker.id}
-                    person={speaker}
-                    badgeLabel="Speaker"
-                  />
-                ))}
-              </div>
+            {initialSpeakers.length > 0 && (
+              filteredSpeakers.length === 0 ? (
+                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-10 text-center space-y-2">
+                  <Mic className="w-6 h-6 text-[#1D4ED8] mx-auto" />
+                  <h3 className="text-lg font-medium text-[#0F172A]">No matching speakers</h3>
+                  <p className="text-sm text-[#475569]">
+                    Try clearing your filter or search query.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+                  {filteredSpeakers.map((speaker) => (
+                    <PortraitGalleryCard
+                      key={speaker.id}
+                      person={speaker}
+                      badgeLabel="Speaker"
+                    />
+                  ))}
+                </div>
+              )
             )}
 
             {/* Share Your Experience CTA */}
@@ -407,36 +479,72 @@ export function SpeakersJuryClient({
               </div>
             </div>
 
-            {/* Jury Cards Gallery */}
-            {initialJury.length === 0 ? (
-              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-12 text-center space-y-2">
-                <Scale className="w-6 h-6 text-[#1D4ED8] mx-auto" />
-                <h3 className="text-lg font-medium text-[#0F172A]">Jury Panel Updating</h3>
-                <p className="text-sm text-[#475569]">
-                  Active jury members from the Peers Unity Admin Panel will appear here automatically.
-                </p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
-                {initialJury.map((member) => (
-                  <PortraitGalleryCard
-                    key={member.id}
-                    person={member}
-                    badgeLabel="Jury"
+            {/* Dynamic Jury Filters */}
+            {initialJury.length > 0 && (
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setJuryFilter('')}
+                    className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                      juryFilter === ''
+                        ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
+                        : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
+                    }`}
+                  >
+                    All Jury ({initialJury.length})
+                  </button>
+                  {juryFilterOptions.map((opt) => (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      onClick={() => setJuryFilter(opt.label)}
+                      className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                        juryFilter === opt.label
+                          ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6B33C9] to-[#E11D48] text-white shadow-sm'
+                          : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
+                      }`}
+                    >
+                      {opt.label} ({opt.count})
+                    </button>
+                  ))}
+                </div>
+
+                <div className="relative shrink-0">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="search"
+                    value={jurySearch}
+                    onChange={(e) => setJurySearch(e.target.value)}
+                    placeholder="Search jury..."
+                    className="w-48 h-9 pl-8 pr-3 rounded-full border border-slate-200 bg-white text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
                   />
-                ))}
+                </div>
               </div>
             )}
 
-            {/* Fairness Statement */}
-            <div className="rounded-xl border border-blue-100 bg-blue-50/60 px-5 py-4 flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-[#1D4ED8] shrink-0 mt-0.5" />
-              <p className="text-sm text-[#334155]">
-                <span className="font-semibold text-[#0F172A]">Fairness &amp; Independence:</span>{' '}
-                Jury members are expected to declare any conflict of interest and step aside from
-                that decision.
-              </p>
-            </div>
+            {/* Jury Cards Gallery */}
+            {initialJury.length > 0 && (
+              filteredJury.length === 0 ? (
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-10 text-center space-y-2">
+                  <Scale className="w-6 h-6 text-[#1D4ED8] mx-auto" />
+                  <h3 className="text-lg font-medium text-[#0F172A]">No matching jury members</h3>
+                  <p className="text-sm text-[#475569]">
+                    Try clearing your filter or search query.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+                  {filteredJury.map((member) => (
+                    <PortraitGalleryCard
+                      key={member.id}
+                      person={member}
+                      badgeLabel="Jury"
+                    />
+                  ))}
+                </div>
+              )
+            )}
 
             {/* Closing Jury Banner */}
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-8 sm:p-10 text-center space-y-5">

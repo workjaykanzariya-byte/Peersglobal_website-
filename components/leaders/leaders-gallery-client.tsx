@@ -14,7 +14,31 @@ function getInitials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
 }
 
-function LeaderPortraitCard({ leader }: { leader: WebsiteLeader }) {
+type GroupedLeader = WebsiteLeader & { roles: string[] }
+
+function dedupeLeaders(list: WebsiteLeader[]): GroupedLeader[] {
+  const map = new Map<string, GroupedLeader>()
+  for (const item of list) {
+    const key = item.id || `${item.name}-${item.company_name || ''}`
+    const existing = map.get(key)
+    if (!existing) {
+      map.set(key, {
+        ...item,
+        roles: item.role_name ? [item.role_name] : [],
+      })
+    } else {
+      if (item.role_name && !existing.roles.includes(item.role_name)) {
+        existing.roles.push(item.role_name)
+      }
+      if (!existing.profile_photo_url && item.profile_photo_url) {
+        existing.profile_photo_url = item.profile_photo_url
+      }
+    }
+  }
+  return Array.from(map.values())
+}
+
+function LeaderPortraitCard({ leader }: { leader: GroupedLeader }) {
   const [imgError, setImgError] = React.useState(false)
   const hasPhoto = Boolean(leader.profile_photo_url) && !imgError
   const location = [leader.city, leader.country].filter(Boolean).join(', ')
@@ -44,8 +68,8 @@ function LeaderPortraitCard({ leader }: { leader: WebsiteLeader }) {
 
       {/* Top role pill + optional LinkedIn on hover */}
       <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center rounded-full bg-white/90 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0F172A] shadow-2xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          {leader.role_name}
+        <span className="inline-flex items-center rounded-full bg-white/90 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0F172A] shadow-2xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-w-full truncate">
+          {leader.roles.join(' / ')}
         </span>
         {leader.linkedin_url && (
           <a
@@ -132,8 +156,11 @@ export function LeadersGalleryClient({
     fetchFiltered({ role_key: selectedRoleKey, city: cityQuery, search: searchQuery })
   }
 
-  const totalLeadersCount =
-    visibleRoles.reduce((sum, r) => sum + (r.leaders_count || 0), 0) || initialLeaders.length
+  const groupedLeaders = React.useMemo(() => dedupeLeaders(leaders), [leaders])
+  const totalLeadersCount = React.useMemo(
+    () => dedupeLeaders(initialLeaders).length,
+    [initialLeaders]
+  )
 
   return (
     <div className="min-h-screen bg-white text-[#0F172A]">
@@ -280,9 +307,9 @@ export function LeadersGalleryClient({
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
-              {leaders.map((leader) => (
+              {groupedLeaders.map((leader) => (
                 <LeaderPortraitCard
-                  key={`${leader.id}-${leader.role_key}`}
+                  key={leader.id}
                   leader={leader}
                 />
               ))}
