@@ -34,11 +34,10 @@
   margin: 0 0 1.75rem;
 }
 
-/* Headings — always clear floated images */
+/* Headings */
 .pg-article h2,
 .pg-article h3,
 .pg-article h4 {
-  clear: both;
   color: #0F172A;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -511,6 +510,17 @@
 /* ==========================================================================
    Admin Editor Exact Layout Rules (.pg-article-body)
    ========================================================================== */
+.pg-article.pg-article-body {
+  display: block;
+}
+.pg-article.pg-article-body h2,
+.pg-article.pg-article-body h3,
+.pg-article.pg-article-body h4,
+.pg-article.pg-article-body p,
+.pg-article.pg-article-body ul,
+.pg-article.pg-article-body ol {
+  clear: none;
+}
 .pg-article-body::after {
   content: "";
   display: table;
