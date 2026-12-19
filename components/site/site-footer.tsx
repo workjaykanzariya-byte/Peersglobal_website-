@@ -256,7 +256,7 @@ export function SiteFooter() {
               aria-label="Follow Peers Global on Facebook"
               className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="facebook" size={32} />
+              <SocialAnimatedIcon platform="facebook" size={38} />
             </a>
 
             {/* YouTube */}
@@ -267,7 +267,7 @@ export function SiteFooter() {
               aria-label="Subscribe to Peers Global on YouTube"
               className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="youtube" size={32} />
+              <SocialAnimatedIcon platform="youtube" size={38} />
             </a>
 
             {/* LinkedIn */}
@@ -278,7 +278,7 @@ export function SiteFooter() {
               aria-label="Connect with Peers Global on LinkedIn"
               className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="linkedin" size={32} />
+              <SocialAnimatedIcon platform="linkedin" size={38} />
             </a>
 
             {/* Instagram */}
@@ -289,7 +289,7 @@ export function SiteFooter() {
               aria-label="Follow Peers Global on Instagram"
               className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="instagram" size={32} />
+              <SocialAnimatedIcon platform="instagram" size={38} />
             </a>
           </div>
         </div>

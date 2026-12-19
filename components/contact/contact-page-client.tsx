@@ -837,8 +837,10 @@ export function ContactPageClient() {
                       ) ? (
                         <SocialAnimatedIcon
                           platform={soc.name.toLowerCase() as SocialPlatform}
-                          size={32}
+                          size={38}
                         />
+                      ) : soc.name.startsWith('X') ? (
+                        <SocialAnimatedIcon platform="x" size={38} />
                       ) : (
                         <span className={`inline-block w-2.5 h-2.5 rounded-full bg-gradient-to-tr ${soc.iconColor}`} />
                       )}
