@@ -158,7 +158,7 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
             </div>
           ) : post.content_html ? (
             <div
-              className="pg-article"
+              className="pg-article pg-article-body"
               dangerouslySetInnerHTML={{ __html: enhanceArticleHtml(post.content_html) }}
             />
           ) : (
