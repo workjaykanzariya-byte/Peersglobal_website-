@@ -232,7 +232,7 @@ export function LeadersSpotlightSection() {
 
         {/* Section Header (Matching Mindvalley centered format with Microsoft Typography) */}
         <div className="flex flex-col items-center text-center max-w-3xl mb-12 sm:mb-16">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0078D4] mb-3 block">
+          <span className="pg-section-eyebrow text-[#0078D4] mb-3 block">
             MEET OUR LEADERS &amp; MENTORS
           </span>
           <h2 className="font-sans text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold text-slate-900 leading-[1.16] tracking-tight">
@@ -765,7 +765,7 @@ export function PhilosophySection() {
       <div className="shell flex flex-col items-center text-center">
 
         {/* Eyebrow */}
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 mb-3 block">
+        <span className="pg-section-eyebrow text-slate-600 mb-3 block">
           OUR PHILOSOPHY
         </span>
 
@@ -1227,7 +1227,7 @@ export function CirclesSection() {
         {/* ─── Section Header (Clean Microsoft Typography & Top CTA) ─── */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 sm:mb-12">
           <div className="flex flex-col gap-3 max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0078D4]">
+            <span className="pg-section-eyebrow text-[#0078D4]">
               THE 18 CIRCLES
             </span>
             <h2 className="font-sans text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slate-900 tracking-tight leading-[1.16]">
@@ -1465,7 +1465,7 @@ export function CirclesSection() {
         {/* ─── 4 Core Tenets: How a Circle Works (Embedded Elegant Row) ─── */}
         <div className="mt-14 sm:mt-16 pt-10 border-t border-slate-200">
           <div className="text-center mb-8">
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0078D4]">
+            <span className="pg-section-eyebrow text-[#0078D4]">
               THE CIRCLE RHYTHM
             </span>
             <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
@@ -2262,7 +2262,7 @@ export function LsrSection() {
               {/* Eyebrow */}
               <div className="flex items-center gap-2 mb-3">
                 <span className="h-[2px] w-6 bg-[#0078D4] rounded-full" />
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0078D4]">
+                <span className="pg-section-eyebrow text-[#0078D4]">
                   THE FRAMEWORK
                 </span>
               </div>
@@ -2948,7 +2948,7 @@ export function MasterclassesSection() {
 
         {/* ── Section Header (Exact Mindvalley-style Centered Layout with Segoe UI Hierarchy) ── */}
         <div className="flex flex-col items-center text-center mx-auto mb-10 sm:mb-14">
-          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-slate-700 mb-3.5 block">
+          <span className="pg-section-eyebrow text-slate-700 mb-3.5 block">
             MINDVALLEY MEDITATIONS
           </span>
 
@@ -3493,7 +3493,7 @@ export function OutcomesSection() {
             {/* Eyebrow */}
             <div className="flex items-center gap-2 mb-3">
               <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">
+              <span className="pg-section-eyebrow text-[#1D4ED8]">
                 PRACTICAL IMPACT
               </span>
             </div>
@@ -3937,7 +3937,7 @@ export function MissionSection() {
             {/* Eyebrow */}
             <div className="flex items-center gap-2 mb-3.5">
               <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full shadow-[0_0_8px_#1D4ED8]" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#60A5FA]">
+              <span className="pg-section-eyebrow text-[#60A5FA]">
                 THE 1 MILLION MISSION
               </span>
             </div>
@@ -4601,7 +4601,7 @@ export function LeadershipSection() {
               {/* Eyebrow */}
               <div className="flex items-center gap-3">
                 <span className="h-0.5 w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">
+                <span className="pg-section-eyebrow text-[#1D4ED8]">
                   LEADERSHIP
                 </span>
               </div>
@@ -4809,7 +4809,7 @@ export function EventsSection() {
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
               <span className="h-0.5 w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">
+              <span className="pg-section-eyebrow text-[#1D4ED8]">
                 CALENDAR &amp; GATHERINGS
               </span>
             </div>
@@ -5301,7 +5301,7 @@ export function ClosingSection() {
           {/* Eyebrow with horizontal dash */}
           <div className="flex items-center gap-2.5">
             <span className="h-[1.5px] w-6 bg-white/70" />
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/90">
+            <span className="pg-section-eyebrow text-white/90">
               Final Call
             </span>
           </div>

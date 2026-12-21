@@ -324,7 +324,7 @@ export function IndustryDirectorClient() {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   STAGE 04 — SECTOR ECOSYSTEM
                 </span>
               </div>
@@ -478,7 +478,7 @@ export function IndustryDirectorClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mb-12">
             <div className="mb-3">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                 THREE DIMENSIONS
               </span>
             </div>
@@ -525,7 +525,7 @@ export function IndustryDirectorClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 ECOSYSTEM HEALTH
               </span>
             </div>
@@ -629,7 +629,7 @@ export function IndustryDirectorClient() {
             <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     PERSPECTIVE EVOLUTION
                   </span>
                 </div>
@@ -718,7 +718,7 @@ export function IndustryDirectorClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 OPERATIONAL SCOPE
               </span>
             </div>
@@ -798,7 +798,7 @@ export function IndustryDirectorClient() {
                 <div className="p-8 sm:p-9 rounded-[calc(1.5rem-1px)] bg-white h-full flex flex-col justify-between space-y-6">
                   <div>
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                      <span className="pg-section-eyebrow brand-gradient-text">
                         CANDIDACY FIT
                       </span>
                     </div>
@@ -834,7 +834,7 @@ export function IndustryDirectorClient() {
                 <div className="p-8 sm:p-9 rounded-[calc(1.5rem-1px)] bg-white h-full flex flex-col justify-between space-y-6">
                   <div>
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                      <span className="pg-section-eyebrow brand-gradient-text">
                         THE FIELD OF POSSIBILITY
                       </span>
                     </div>
@@ -870,7 +870,7 @@ export function IndustryDirectorClient() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 FREQUENTLY ASKED QUESTIONS
               </span>
             </div>

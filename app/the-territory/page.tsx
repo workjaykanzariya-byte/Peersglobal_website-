@@ -301,7 +301,7 @@ export default function TheTerritoryPage() {
             <div className="lg:col-span-6 flex flex-col justify-center">
               {/* Eyebrow */}
               <div className="flex items-center gap-2.5 mb-3">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Why Structure Matters
                 </span>
               </div>
@@ -652,7 +652,7 @@ export default function TheTerritoryPage() {
             <div className="lg:col-span-6 flex flex-col justify-center">
 
               {/* Badge 02 THE CITY */}
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+              <p className="pg-section-eyebrow brand-gradient-text mb-4">
                 THE CITY
               </p>
 
@@ -967,7 +967,7 @@ export default function TheTerritoryPage() {
             {/* Left Column: Text & Features */}
             <div className="lg:col-span-6">
               {/* Badge 06 GLOBAL */}
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+              <p className="pg-section-eyebrow brand-gradient-text mb-4">
                 GLOBAL
               </p>
 
@@ -1140,7 +1140,7 @@ export default function TheTerritoryPage() {
               <div className="lg:col-span-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2.5 mb-3.5">
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       Growing the Territory
                     </span>
                   </div>

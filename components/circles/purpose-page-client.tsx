@@ -455,7 +455,7 @@ export function PurposePageClient() {
             {/* Left Narrative */}
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   PERSPECTIVE BEYOND YOUR SECTOR
                 </span>
               </div>
@@ -502,7 +502,7 @@ export function PurposePageClient() {
                 <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/20 rounded-full blur-[60px] pointer-events-none" />
                 <div className="absolute bottom-0 left-0 w-40 h-40 bg-rose-500/20 rounded-full blur-[50px] pointer-events-none" />
                 <div className="relative z-10">
-                  <span className="text-[11px] uppercase tracking-widest brand-gradient-text font-bold block mb-2">
+                  <span className="pg-section-eyebrow brand-gradient-text block mb-2">
                     THE AMBITION YOU SHARE
                   </span>
                   <h3 className="font-serif text-2xl sm:text-3xl font-normal leading-snug mb-4">
@@ -550,7 +550,7 @@ export function PurposePageClient() {
 
           <div className="text-center max-w-3xl mx-auto mb-14">
             <div className="inline-flex items-center gap-2 mb-3">
-              <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 TEN PURPOSE &amp; GOAL CIRCLES
               </span>
             </div>
@@ -809,7 +809,7 @@ export function PurposePageClient() {
             {/* Narrative text */}
             <div className="lg:col-span-6 space-y-5">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold tracking-[0.2em] uppercase brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   PURPOSE CAN CROSS INDUSTRY
                 </span>
               </div>
@@ -993,7 +993,7 @@ export function PurposePageClient() {
             {/* Left: Who Belongs In A Purpose Circle? */}
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   WHO BELONGS IN A PURPOSE CIRCLE?
                 </span>
               </div>
@@ -1025,7 +1025,7 @@ export function PurposePageClient() {
             {/* Right: Purpose Creates New Conversations */}
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   PURPOSE CREATES NEW CONVERSATIONS
                 </span>
               </div>
@@ -1098,7 +1098,7 @@ export function PurposePageClient() {
 
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 mb-3">
-              <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 FREQUENTLY ASKED QUESTIONS
               </span>
             </div>
@@ -1159,7 +1159,7 @@ export function PurposePageClient() {
               <div className="lg:col-span-7 space-y-6">
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       THE QUESTION THAT MATTERS
                     </span>
                   </div>

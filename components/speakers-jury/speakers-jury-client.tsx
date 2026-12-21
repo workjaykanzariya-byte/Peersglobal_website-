@@ -246,12 +246,9 @@ export function SpeakersJuryClient({
       {/* Top Hero & Section Switcher */}
       <section className="bg-white py-14 sm:py-20 border-b border-slate-100">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5">
-            <Mic className="w-3.5 h-3.5 text-[#1D4ED8]" />
-            <span className="text-[12px] font-bold uppercase tracking-[1.4px] brand-gradient-text">
-              Speakers &amp; Jury
-            </span>
-          </div>
+          <p className="pg-section-eyebrow brand-gradient-text">
+            Speakers &amp; Jury
+          </p>
 
           <h1 className="text-4xl sm:text-[54px] lg:text-[60px] lg:leading-[67px] font-medium tracking-[-1.5px] text-[#0F172A]">
             Voices That Have Built Something{' '}
@@ -295,7 +292,7 @@ export function SpeakersJuryClient({
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-12">
             {/* Section Intro */}
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[1.4px] brand-gradient-text">
+              <p className="pg-section-eyebrow brand-gradient-text">
                 Speakers
               </p>
               <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0F172A]">
@@ -313,16 +310,36 @@ export function SpeakersJuryClient({
                 What a Peers Global Masterclass Offers
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {MASTERCLASS_OFFERS.map((offer) => (
+                {MASTERCLASS_OFFERS.map((offer, idx) => (
                   <div
                     key={offer.title}
-                    className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 space-y-2"
+                    className="animated-glow-card group !rounded-2xl shadow-xs hover:shadow-xl transition-all h-full"
                   >
-                    <div className="flex items-center gap-2 text-[#1D4ED8]">
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                      <h4 className="text-base font-medium text-[#0F172A]">{offer.title}</h4>
+                    <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+                      <defs>
+                        <linearGradient id={`sjOfferGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#1D4ED8" />
+                          <stop offset="100%" stopColor="#E11D48" />
+                        </linearGradient>
+                      </defs>
+                      <rect
+                        x="0"
+                        y="0"
+                        width="100%"
+                        height="100%"
+                        rx="15"
+                        ry="15"
+                        className={`animated-border-path ${idx % 2 === 1 ? 'animated-border-path-2' : ''}`}
+                        style={{ stroke: `url(#sjOfferGrad-${idx})` }}
+                      />
+                    </svg>
+                    <div className="relative z-10 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 space-y-2 h-full">
+                      <div className="flex items-center gap-2 text-[#1D4ED8]">
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                        <h4 className="text-base font-medium text-[#0F172A]">{offer.title}</h4>
+                      </div>
+                      <p className="text-sm leading-relaxed text-[#475569]">{offer.description}</p>
                     </div>
-                    <p className="text-sm leading-relaxed text-[#475569]">{offer.description}</p>
                   </div>
                 ))}
               </div>
@@ -415,7 +432,7 @@ export function SpeakersJuryClient({
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-12">
             {/* Section Intro */}
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[1.4px] brand-gradient-text">
+              <p className="pg-section-eyebrow brand-gradient-text">
                 Juries
               </p>
               <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0F172A]">
@@ -431,18 +448,38 @@ export function SpeakersJuryClient({
             <div className="space-y-4">
               <h3 className="text-lg font-medium text-[#0F172A]">How Our Jury Evaluates</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {JURY_CRITERIA.map((item) => {
+                {JURY_CRITERIA.map((item, idx) => {
                   const Icon = item.icon
                   return (
                     <div
                       key={item.title}
-                      className="rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-2.5"
+                      className="animated-glow-card group !rounded-2xl shadow-xs hover:shadow-xl transition-all h-full"
                     >
-                      <div className="w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center text-[#1D4ED8]">
-                        <Icon className="w-4 h-4" />
+                      <svg className="animated-border-svg !rounded-2xl" aria-hidden="true">
+                        <defs>
+                          <linearGradient id={`sjJuryGrad-${idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#1D4ED8" />
+                            <stop offset="100%" stopColor="#E11D48" />
+                          </linearGradient>
+                        </defs>
+                        <rect
+                          x="0"
+                          y="0"
+                          width="100%"
+                          height="100%"
+                          rx="15"
+                          ry="15"
+                          className={`animated-border-path ${idx % 2 === 1 ? 'animated-border-path-2' : ''}`}
+                          style={{ stroke: `url(#sjJuryGrad-${idx})` }}
+                        />
+                      </svg>
+                      <div className="relative z-10 rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-2.5 h-full">
+                        <div className="w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center text-[#1D4ED8]">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <h4 className="text-base font-medium text-[#0F172A]">{item.title}</h4>
+                        <p className="text-sm leading-relaxed text-[#475569]">{item.description}</p>
                       </div>
-                      <h4 className="text-base font-medium text-[#0F172A]">{item.title}</h4>
-                      <p className="text-sm leading-relaxed text-[#475569]">{item.description}</p>
                     </div>
                   )
                 })}

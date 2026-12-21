@@ -146,7 +146,7 @@ export function FounderClient() {
               {/* Left Column: Manifesto & Details */}
               <div className="lg:col-span-7 space-y-6">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     FOUNDER PROFILE &amp; VISION
                   </span>
                 </div>
@@ -368,7 +368,7 @@ export function FounderClient() {
           <div className="max-w-3xl flex flex-col items-start space-y-5">
 
               <div className="inline-flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   CONNECT WITH THE FOUNDER
                 </span>
               </div>

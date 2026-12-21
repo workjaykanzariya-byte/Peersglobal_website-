@@ -173,7 +173,7 @@ export function PeersCoinClient() {
 
                 <div>
                   <div className="mb-1">
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       CONTRIBUTION CYCLE
                     </span>
                   </div>
@@ -233,7 +233,7 @@ export function PeersCoinClient() {
 
                 <div>
                   <div className="mb-1">
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       THE MARKETPLACE
                     </span>
                   </div>
@@ -297,9 +297,9 @@ export function PeersCoinClient() {
           {/* Gradient Border Wrap */}
           <div className="group relative rounded-3xl p-[1px] bg-rose-200/80 hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:to-[#E11D48] transition-all duration-300 shadow-sm hover:shadow-md">
             <div className="p-8 sm:p-12 rounded-[23px] bg-white group-hover:bg-[#FAFBFD] transition-colors duration-300 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600 uppercase tracking-wider">
-                <Lock className="w-3.5 h-3.5" /> FUNDAMENTAL BOUNDARY
-              </div>
+              <p className="pg-section-eyebrow brand-gradient-text">
+                FUNDAMENTAL BOUNDARY
+              </p>
 
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-950 leading-tight">
                 COINS CANNOT BE PURCHASED
@@ -352,7 +352,7 @@ export function PeersCoinClient() {
             <div className="lg:col-span-6 space-y-6">
               <div>
                 <div className="mb-1">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     ANOTHER LANGUAGE OF APPRECIATION
                   </span>
                 </div>
@@ -549,7 +549,7 @@ export function PeersCoinClient() {
             {/* Mission Content */}
             <div className="flex flex-col items-start space-y-5">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.22em] text-sky-400">
+                <span className="pg-section-eyebrow text-sky-400">
                   CONTRIBUTE. EARN. EXPERIENCE.
                 </span>
               </div>

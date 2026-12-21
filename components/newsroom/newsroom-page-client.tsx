@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -328,7 +328,7 @@ export function NewsroomPageClient() {
                 
                 {/* Eyebrow label without dash */}
                 <div className="mb-3.5">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     PUBLIC RECORD &amp; PRESS SECRETARIAT
                   </span>
                 </div>
@@ -437,7 +437,7 @@ export function NewsroomPageClient() {
             <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
               <div className="space-y-2.5">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     LATEST DEVELOPMENTS
                   </span>
                 </div>
@@ -548,7 +548,7 @@ export function NewsroomPageClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-slate-200/60">
             <div className="max-w-2xl space-y-2.5">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   PRESS RELEASES
                 </span>
               </div>
@@ -633,7 +633,7 @@ export function NewsroomPageClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
             <div className="space-y-2">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   IN THE MEDIA
                 </span>
               </div>
@@ -804,7 +804,7 @@ export function NewsroomPageClient() {
           
           <div className="space-y-2 max-w-3xl">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 OUR MEDIA ECOSYSTEM
               </span>
             </div>
@@ -886,7 +886,7 @@ export function NewsroomPageClient() {
           
           <div className="max-w-3xl space-y-3">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 FACTSHEET &amp; MEDIA KIT
               </span>
             </div>
@@ -983,7 +983,7 @@ export function NewsroomPageClient() {
             <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
               <div className="space-y-2.5">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     FOR JOURNALISTS &amp; MEDIA
                   </span>
                 </div>
@@ -1197,10 +1197,9 @@ export function NewsroomPageClient() {
               
               {/* Left Column: Charter & Philosophy */}
               <div className="lg:col-span-5 space-y-4 text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50/80 border border-blue-200/80 text-xs font-bold uppercase tracking-wider">
-                  <ShieldCheck className="w-3.5 h-3.5 [stroke:url(#newsBrandGrad)]" />
-                  <span className="brand-gradient-text">STANDARDS &amp; GOVERNANCE</span>
-                </div>
+                <p className="pg-section-eyebrow brand-gradient-text">
+                  STANDARDS &amp; GOVERNANCE
+                </p>
 
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight">
                   A NOTE ON ACCURACY
@@ -1319,7 +1318,7 @@ export function NewsroomPageClient() {
           <div className="max-w-3xl flex flex-col items-start space-y-3.5">
 
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   FOR THE MEDIA
                 </span>
               </div>

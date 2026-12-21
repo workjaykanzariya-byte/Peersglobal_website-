@@ -14,7 +14,7 @@ export function QuestSection() {
 
       <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
         {/* Eyebrow */}
-        <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+        <p className="pg-section-eyebrow brand-gradient-text mb-4">
           THE LEADERSHIP PATHWAY
         </p>
 

@@ -273,7 +273,7 @@ export function TheIdeaClient() {
             {/* Left Column: 4 Realities */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE QUIET SIDE OF BUILDING
                 </span>
               </div>
@@ -374,7 +374,7 @@ export function TheIdeaClient() {
 
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
             <div className="inline-flex items-center">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE PROBLEM NOBODY TALKS ABOUT
               </span>
             </div>
@@ -535,7 +535,7 @@ export function TheIdeaClient() {
             {/* Left Narrative */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   WHERE THE IDEA CAME FROM
                 </span>
               </div>
@@ -673,7 +673,7 @@ export function TheIdeaClient() {
 
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <div className="inline-flex items-center">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE CORE PHILOSOPHY
               </span>
             </div>
@@ -832,7 +832,7 @@ export function TheIdeaClient() {
             {/* Left Column Narrative */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   PEERS ARE PARTNERS IN BUSINESS AND FRIENDS IN LIFE
                 </span>
               </div>
@@ -978,7 +978,7 @@ export function TheIdeaClient() {
 
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <div className="inline-flex items-center">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 FROM A NETWORK TO A LEADERSHIP ORGANISATION
               </span>
             </div>
@@ -1087,7 +1087,7 @@ export function TheIdeaClient() {
             <div className="lg:col-span-6 p-8 sm:p-10 rounded-[32px] bg-white border border-cool-grey-250 shadow-sm flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="flex items-center">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     YOUR INNER BOARD
                   </span>
                 </div>
@@ -1184,7 +1184,7 @@ export function TheIdeaClient() {
           {/* Header */}
           <div className="max-w-4xl mx-auto text-center space-y-6 mb-16">
             <div className="inline-flex items-center">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 WHY COLLABORATION MATTERS
               </span>
             </div>
@@ -1469,7 +1469,7 @@ export function TheIdeaClient() {
           {/* Top Block: The Idea In One Sentence */}
           <div className="text-center space-y-8">
             <div className="inline-flex items-center">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE IDEA IN ONE SENTENCE
               </span>
             </div>
@@ -1606,7 +1606,7 @@ export function TheIdeaClient() {
 
             <div className="relative space-y-4">
               <div className="flex items-center">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   IF THIS IDEA SPEAKS TO YOU
                 </span>
               </div>

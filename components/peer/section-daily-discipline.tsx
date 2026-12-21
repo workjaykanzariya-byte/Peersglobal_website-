@@ -360,7 +360,7 @@ export function SectionDailyDiscipline() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="inline-flex items-center gap-2">
-                      <span className="text-2xs font-bold uppercase tracking-widest brand-gradient-text">
+                      <span className="pg-section-eyebrow text-2xs brand-gradient-text">
                         EVENING REFLECTION
                       </span>
                     </div>

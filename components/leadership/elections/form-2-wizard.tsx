@@ -1792,7 +1792,7 @@ export function Form2Wizard({
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48]" />
 
               <div className="border-b border-slate-100 pb-4">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Final Scrutiny Check
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">

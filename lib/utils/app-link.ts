@@ -19,7 +19,12 @@ export function isMobileDevice(): boolean {
  */
 export function isAppDeepLink(url?: string | null): boolean {
   if (!url || typeof url !== 'string') return false
-  return url.includes('peersunity.com/share') || url.includes('peersunity.com/app') || url === '/download'
+  return (
+    url.startsWith('peersunity://') ||
+    url.includes('peersunity.com/share') ||
+    url.includes('peersunity.com/app') ||
+    url === '/download'
+  )
 }
 
 /**
@@ -113,6 +118,26 @@ export function handleSmartAppDownload(
   if (typeof window === 'undefined') return
 
   if (isMobileDevice() && targetUrl && isAppDeepLink(targetUrl)) {
+    const storeUrl = getSmartAppUrl()
+    if (targetUrl.startsWith('peersunity://')) {
+      let didHide = false
+      const onHide = () => {
+        didHide = true
+        document.removeEventListener('visibilitychange', onHide)
+        window.removeEventListener('pagehide', onHide)
+      }
+      document.addEventListener('visibilitychange', onHide)
+      window.addEventListener('pagehide', onHide)
+      window.location.href = targetUrl
+      setTimeout(() => {
+        document.removeEventListener('visibilitychange', onHide)
+        window.removeEventListener('pagehide', onHide)
+        if (!didHide && document.visibilityState === 'visible') {
+          window.location.href = storeUrl
+        }
+      }, 1500)
+      return
+    }
     window.location.href = targetUrl
     return
   }

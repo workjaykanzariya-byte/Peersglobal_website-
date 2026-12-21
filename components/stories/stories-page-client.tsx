@@ -196,12 +196,9 @@ export function StoriesPageClient() {
               
               <div className="lg:col-span-6 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 mb-3">
-                    <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] animate-pulse" />
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] bg-clip-text text-transparent">
-                      THE AUTHENTICITY PLEDGE
-                    </span>
-                  </div>
+                  <p className="pg-section-eyebrow brand-gradient-text mb-3">
+                    THE AUTHENTICITY PLEDGE
+                  </p>
                   <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-slate-900 tracking-tight leading-tight">
                     Real People. Real Businesses. Real Collaboration.
                   </h2>
@@ -306,12 +303,9 @@ export function StoriesPageClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="max-w-3xl mb-12 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80">
-              <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] bg-clip-text text-transparent">
-                PUBLICATION INTEGRITY
-              </span>
-            </div>
+            <p className="pg-section-eyebrow brand-gradient-text">
+              PUBLICATION INTEGRITY
+            </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-tight">
               The People Behind the Story
             </h2>
@@ -373,12 +367,9 @@ export function StoriesPageClient() {
             {/* Left: MORE THAN BUSINESS */}
             <div className="lg:col-span-6 space-y-6">
               <div>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 mb-3">
-                  <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] animate-pulse" />
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] bg-clip-text text-transparent">
-                    BEYOND TRANSACTIONS
-                  </span>
-                </div>
+                <p className="pg-section-eyebrow brand-gradient-text mb-3">
+                  BEYOND TRANSACTIONS
+                </p>
                 <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-slate-900 tracking-tight leading-tight">
                   More Than Business
                 </h2>
@@ -471,12 +462,9 @@ export function StoriesPageClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="max-w-3xl mb-12 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80">
-              <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] bg-clip-text text-transparent">
-                THE COLLABORATION ARC
-              </span>
-            </div>
+            <p className="pg-section-eyebrow brand-gradient-text">
+              THE COLLABORATION ARC
+            </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-tight">
               From Connection to Collaboration
             </h2>
@@ -531,7 +519,7 @@ export function StoriesPageClient() {
 
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
                 <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] animate-pulse" />
-                <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                   THE NEXT CHAPTER
                 </span>
               </div>

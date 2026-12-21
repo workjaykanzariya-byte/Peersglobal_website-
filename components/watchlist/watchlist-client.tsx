@@ -287,7 +287,7 @@ export function WatchlistClient() {
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-2">
                 <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   PRACTITIONER TOOLKIT
                 </span>
               </div>
@@ -377,7 +377,7 @@ export function WatchlistClient() {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     THE GOLD STANDARD
                   </span>
                 </div>
@@ -464,7 +464,7 @@ export function WatchlistClient() {
           <div className="max-w-3xl mb-14">
             <div className="flex items-center gap-2 mb-1">
               <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 CATEGORIES
               </span>
             </div>
@@ -521,7 +521,7 @@ export function WatchlistClient() {
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   A PRACTITIONER'S LIBRARY
                 </span>
               </div>
@@ -662,7 +662,7 @@ export function WatchlistClient() {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     THE PROMISE
                   </span>
                 </div>
@@ -738,7 +738,7 @@ export function WatchlistClient() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="inline-flex items-center gap-2">
             <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-            <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+            <span className="pg-section-eyebrow brand-gradient-text">
               CONTRIBUTE TO THE WATCHLIST
             </span>
             <span className="h-[2px] w-6 bg-gradient-to-r from-[#E11D48] to-[#1D4ED8] rounded-full" />
@@ -796,7 +796,7 @@ export function WatchlistClient() {
           <div className="max-w-3xl flex flex-col items-start space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
               <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                 TESTED IN REAL BUSINESSES
               </span>
             </div>

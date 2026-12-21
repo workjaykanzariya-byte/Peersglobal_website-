@@ -138,10 +138,9 @@ export function CaseStudiesSection() {
 
           {/* Center Content Box (Figma specification) */}
           <div className="col-span-4 flex flex-col items-center text-center px-4 z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/60 text-blue-700 text-xs font-semibold mb-4 tracking-wide uppercase">
-              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+            <p className="pg-section-eyebrow brand-gradient-text mb-4">
               Verified Member Case Studies
-            </div>
+            </p>
 
             {/* Stat */}
             <h2 className="text-6xl sm:text-7xl font-bold tracking-tight text-slate-900 leading-none mb-3">

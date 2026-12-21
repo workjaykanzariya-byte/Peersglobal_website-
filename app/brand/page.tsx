@@ -37,7 +37,7 @@ export default function BrandHubPage() {
         {/* 1. HERO OVERVIEW SECTION                                                  */}
         {/* ========================================================================= */}
         <section id="overview" className="space-y-6 scroll-mt-36">
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text">
+          <p className="pg-section-eyebrow brand-gradient-text">
             OFFICIAL BRAND GUIDELINES
           </p>
 
@@ -121,7 +121,7 @@ export default function BrandHubPage() {
         <section id="featured-guidelines" className="space-y-6 scroll-mt-36">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+              <p className="pg-section-eyebrow brand-gradient-text mb-1">
                 DOCUMENTATION DIRECTORY
               </p>
               <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -250,7 +250,7 @@ export default function BrandHubPage() {
         {/* ========================================================================= */}
         <section id="getting-started" className="space-y-6 pt-4 border-t border-slate-100 scroll-mt-36">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+            <p className="pg-section-eyebrow brand-gradient-text mb-1">
               FOUNDATIONAL PRINCIPLES
             </p>
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -306,7 +306,7 @@ export default function BrandHubPage() {
           <div className="relative p-[2px] rounded-2xl bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] shadow-md hover:shadow-lg transition-all">
             <div className="w-full h-full bg-white rounded-[14px] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-2 text-center md:text-left">
-                <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text">
+                <p className="pg-section-eyebrow brand-gradient-text">
                   OFFICIAL MASTER DOCUMENT • V1.1
                 </p>
                 <h3 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900">

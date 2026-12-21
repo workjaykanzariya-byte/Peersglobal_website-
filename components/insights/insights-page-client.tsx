@@ -300,7 +300,7 @@ export function InsightsPageClient() {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   LIVED EXPERIENCE BEFORE THEORY
                 </span>
               </div>
@@ -393,7 +393,7 @@ export function InsightsPageClient() {
             <div className="lg:col-span-6 space-y-6">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     THE PHILOSOPHY
                   </span>
                 </div>
@@ -454,7 +454,7 @@ export function InsightsPageClient() {
           
           <div className="max-w-3xl mb-14">
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 CURATED TOPICS
               </span>
             </div>
@@ -545,7 +545,7 @@ export function InsightsPageClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   KNOWLEDGE REPOSITORY
                 </span>
               </div>
@@ -658,7 +658,7 @@ export function InsightsPageClient() {
             <div className="lg:col-span-6 space-y-6">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     THE REALITY
                   </span>
                 </div>
@@ -727,7 +727,7 @@ export function InsightsPageClient() {
       <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="inline-flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+            <span className="pg-section-eyebrow brand-gradient-text">
               CONTRIBUTE YOUR LESSONS
             </span>
           </div>
@@ -779,7 +779,7 @@ export function InsightsPageClient() {
           <div className="max-w-3xl flex flex-col items-start space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
               <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                 KNOWLEDGE THAT TRAVELS
               </span>
             </div>

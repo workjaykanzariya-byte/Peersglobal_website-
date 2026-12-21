@@ -310,7 +310,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-2">
                 <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   COMMUNITY GATHERINGS & EXPERIENCES
                 </span>
               </div>
@@ -412,7 +412,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
           <div className="max-w-3xl mb-12">
             <div className="flex items-center gap-2 mb-1">
               <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE ANNUAL EXPERIENCE MAP
               </span>
             </div>
@@ -465,7 +465,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
           <div className="max-w-3xl mb-14">
             <div className="flex items-center gap-2 mb-1">
               <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE 8 SIGNATURE FORMATS
               </span>
             </div>
@@ -528,7 +528,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
           <div className="max-w-3xl mb-12">
             <div className="flex items-center gap-2 mb-1">
               <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 PARTICIPATION GUIDELINES
               </span>
             </div>
@@ -628,7 +628,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
           <div className="max-w-3xl mb-10">
             <div className="flex items-center gap-2 mb-1">
               <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 LIVE CALENDAR
               </span>
             </div>
@@ -838,7 +838,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     THE PHILOSOPHY
                   </span>
                 </div>
@@ -906,7 +906,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
           <div className="mb-10">
             <div className="flex items-center gap-2 mb-1">
               <HelpCircle className="w-5 h-5 text-[#0062D2]" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 FREQUENTLY ASKED QUESTIONS
               </span>
             </div>
@@ -973,7 +973,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
           <div className="max-w-3xl flex flex-col items-start space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
               <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                 AN ONGOING JOURNEY
               </span>
             </div>

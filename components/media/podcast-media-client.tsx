@@ -577,7 +577,7 @@ export function PodcastMediaClient() {
             </button>
 
             <div className="mb-6 space-y-1">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#0062D2]">
+              <span className="pg-section-eyebrow text-[#0062D2]">
                 NOMINATE AN ENTREPRENEUR
               </span>
               <h3 className="text-2xl font-bold text-slate-900 leading-tight">

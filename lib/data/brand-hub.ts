@@ -400,6 +400,18 @@ export const BRAND_ASSETS: BrandAsset[] = [
     description: 'Complete 13-page official master brand specifications, color codes, and usage rules.',
   },
   {
+    id: 'logo-primary-full-color',
+    title: 'Peers Global Primary Logo (Color)',
+    category: 'logo',
+    format: 'PNG',
+    dimensions: '1080 × 1080 px',
+    fileSize: '82 KB',
+    downloadUrl: '/brand/logos/peers-global-primary-logo.png',
+    previewUrl: '/brand/logos/peers-global-primary-logo.png',
+    description: 'Official full-color Peers Global emblem and wordmark lockup on solid white.',
+    bgPreview: 'white',
+  },
+  {
     id: 'logo-horizontal-color',
     title: 'Primary Horizontal Logo (Color)',
     category: 'logo',

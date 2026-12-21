@@ -591,7 +591,7 @@ export function AwardNominationForm() {
         ) : (
           <div className="flex flex-col gap-6">
             <header className="px-1">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500 mb-2">Peers Global Awards</p>
+              <p className="pg-section-eyebrow text-slate-500 mb-2">Peers Global Awards</p>
               <h1 className="text-3xl sm:text-4xl tracking-tight text-[#0F172A] leading-tight">
                 Nominate for an <span className="brand-gradient-text">Award</span>
               </h1>

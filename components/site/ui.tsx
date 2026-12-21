@@ -142,7 +142,7 @@ export function Eyebrow({
     gradient: 'brand-gradient-text font-bold',
   }
   return (
-    <p className={cn('eyebrow flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em]', tones[tone], className)}>
+    <p className={cn('eyebrow pg-section-eyebrow flex items-center gap-2', tones[tone], className)}>
       {children}
     </p>
   )

@@ -1293,7 +1293,7 @@ export function ApplyToLeadClient() {
                     <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 via-indigo-600/15 to-rose-600/20 blur-2xl pointer-events-none" />
                     <div className="relative z-10 flex items-center gap-2">
                       <Sparkles className="size-4 stroke-[url(#brandIconGradDark)] text-[#38BDF8]" />
-                      <span className="text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                      <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                         BEFORE YOU SUBMIT
                       </span>
                     </div>
@@ -1351,7 +1351,7 @@ export function ApplyToLeadClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12 space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent">
                 ROUTING & REVIEW
               </span>
             </div>
@@ -1437,7 +1437,7 @@ export function ApplyToLeadClient() {
               <div className="lg:col-span-7 space-y-6">
                 <div className="space-y-3">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent">
+                    <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent">
                       NO FIXED ASSUMPTIONS
                     </span>
                   </div>
@@ -1542,7 +1542,7 @@ export function ApplyToLeadClient() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl flex flex-col items-start space-y-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                 PEERS GLOBAL LEADERSHIP
               </span>
             </div>

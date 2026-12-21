@@ -363,7 +363,7 @@ export default function TheCurrencyPage() {
             <div className="lg:col-span-6 flex flex-col items-start">
               
               {/* Eyebrow */}
-              <div className="flex items-center gap-2.5 text-xs font-bold tracking-[0.22em] uppercase mb-4">
+              <div className="pg-section-eyebrow flex items-center gap-2.5 mb-4">
                 <span className="brand-gradient-text">SIMPLE. FAIR. MEANINGFUL.</span>
               </div>
 
@@ -483,7 +483,7 @@ export default function TheCurrencyPage() {
               <div className="relative z-10 bg-white rounded-3xl sm:rounded-[32px] p-7 sm:p-10 border border-slate-200/90 shadow-[0_15px_45px_rgba(15,23,42,0.06)]">
 
                 {/* Eyebrow */}
-                <div className="flex items-center gap-2.5 text-xs font-bold tracking-[0.22em] uppercase mb-2">
+                <div className="pg-section-eyebrow flex items-center gap-2.5 mb-2">
                   <span className="brand-gradient-text">FOUR SIMPLE STEPS</span>
                 </div>
 
@@ -632,7 +632,7 @@ export default function TheCurrencyPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Eyebrow */}
-          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase mb-3">
+          <div className="pg-section-eyebrow flex items-center gap-2 mb-3">
             <span className="brand-gradient-text">VISIBLE. RECOGNISED. REAL.</span>
           </div>
 
@@ -763,7 +763,7 @@ export default function TheCurrencyPage() {
       <section className="relative py-20 sm:py-28 bg-[#F8FAFC] text-slate-900 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           
-          <div className="inline-flex items-center gap-3 text-xs font-bold tracking-[0.22em] uppercase mb-4">
+          <div className="pg-section-eyebrow inline-flex items-center gap-3 mb-4">
             <span className="brand-gradient-text">MORE THAN A NUMBER</span>
           </div>
 
@@ -866,7 +866,7 @@ export default function TheCurrencyPage() {
             {/* Left Column: PEER STANDING (6 cols) */}
             <div className="lg:col-span-6 flex flex-col justify-between h-full">
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase mb-2">
+                <div className="pg-section-eyebrow flex items-center gap-2 mb-2">
                   <span className="brand-gradient-text">PEER STANDING</span>
                 </div>
                 <h2 className="font-serif text-3xl sm:text-4xl font-normal text-slate-900 tracking-tight mb-4">
@@ -958,7 +958,7 @@ export default function TheCurrencyPage() {
 
             {/* Right Column: PEERS COIN (6 cols) */}
             <div className="lg:col-span-6 bg-[#F8FAFC] rounded-2xl p-7 sm:p-9 border border-slate-200/80 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase mb-2">
+              <div className="pg-section-eyebrow flex items-center gap-2 mb-2">
                 <span className="brand-gradient-text">PEERS COIN</span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-normal text-slate-900 tracking-tight mb-4">
@@ -1243,7 +1243,7 @@ export default function TheCurrencyPage() {
 
               {/* Eyebrow */}
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   OUR MISSION
                 </span>
               </div>

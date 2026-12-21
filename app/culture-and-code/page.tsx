@@ -396,7 +396,7 @@ export default function CultureAndCodePage() {
           <div className="space-y-8">
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <div className="inline-flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE ARCHITECTURE OF TRUST
                 </span>
               </div>
@@ -525,7 +525,7 @@ export default function CultureAndCodePage() {
 
             <div className="relative space-y-4">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   WHY A WRITTEN CODE?
                 </span>
               </div>
@@ -568,7 +568,7 @@ export default function CultureAndCodePage() {
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <div className="inline-flex items-center gap-2.5">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE BEHAVIOURAL FOUNDATION
               </span>
             </div>
@@ -664,7 +664,7 @@ export default function CultureAndCodePage() {
             {/* Left Narrative Column */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   EVERYDAY BEHAVIOUR
                 </span>
               </div>
@@ -770,7 +770,7 @@ export default function CultureAndCodePage() {
               {/* Left Column: Heading & Narrative */}
               <div className="lg:col-span-7 space-y-5">
                 <div className="inline-flex items-center gap-2.5">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     HUMAN DIGNITY
                   </span>
                 </div>
@@ -835,7 +835,7 @@ export default function CultureAndCodePage() {
               {/* Left Column: Heading & Narrative */}
               <div className="lg:col-span-7 space-y-5">
                 <div className="inline-flex items-center gap-2.5">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     GIVE-FIRST IS A CULTURAL PRACTICE
                   </span>
                 </div>
@@ -901,7 +901,7 @@ export default function CultureAndCodePage() {
           
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <div className="inline-flex items-center gap-2.5">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE RITUALS
               </span>
             </div>
@@ -932,7 +932,7 @@ export default function CultureAndCodePage() {
               {/* Left Column: Heading & Context */}
               <div className="lg:col-span-7 space-y-6">
                 <div className="inline-flex items-center gap-2.5">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     HOW STANDARDS ARE UPHELD
                   </span>
                 </div>
@@ -990,7 +990,7 @@ export default function CultureAndCodePage() {
           <div className="space-y-8">
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <div className="inline-flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   WHAT THIS CULTURE PROTECTS
                 </span>
               </div>
@@ -1054,7 +1054,7 @@ export default function CultureAndCodePage() {
 
             <div className="relative z-10 max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   CULTURE IS EVERYDAY
                 </span>
               </div>
@@ -1152,7 +1152,7 @@ export default function CultureAndCodePage() {
             {/* Left Column: Code and Language Harmony */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE HARMONY OF CODE &amp; LANGUAGE
                 </span>
               </div>
@@ -1246,7 +1246,7 @@ export default function CultureAndCodePage() {
             <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2.5">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     THIS IS THE STANDARD
                   </span>
                 </div>
@@ -1336,7 +1336,7 @@ export default function CultureAndCodePage() {
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-8 space-y-6">
                 <div className="inline-flex items-center gap-2.5">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     EXPERIENCE PEERS GLOBAL
                   </span>
                 </div>

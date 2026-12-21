@@ -347,7 +347,7 @@ export default function TenWaysOfCollaborationPage() {
             {/* Left Story Column */}
             <div className="lg:col-span-7 flex flex-col justify-center">
               <div className="flex items-center mb-3">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Our Belief
                 </span>
               </div>
@@ -459,7 +459,7 @@ export default function TenWaysOfCollaborationPage() {
           {/* Centered Section Header */}
           <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
             {/* Eyebrow */}
-            <div className="inline-flex items-center justify-center text-xs sm:text-[13px] font-bold tracking-[0.22em] uppercase mb-3">
+            <div className="pg-section-eyebrow inline-flex items-center justify-center sm:text-[13px] mb-3">
               <span className="brand-gradient-text">10 WAYS TO COLLABORATE</span>
             </div>
 
@@ -572,7 +572,7 @@ export default function TenWaysOfCollaborationPage() {
             {/* Left Headline */}
             <div className="lg:col-span-7">
               <div className="flex items-center mb-3">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   A Stronger Tomorrow
                 </span>
               </div>
@@ -616,7 +616,7 @@ export default function TenWaysOfCollaborationPage() {
             <div className="lg:col-span-5 flex flex-col justify-center">
               {/* Eyebrow */}
               <div className="flex items-center mb-3">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Built for Real Entrepreneurs
                 </span>
               </div>
@@ -957,7 +957,7 @@ export default function TenWaysOfCollaborationPage() {
 
         <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="flex items-center justify-center mb-4">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+            <span className="pg-section-eyebrow brand-gradient-text">
               The Next Step
             </span>
           </div>

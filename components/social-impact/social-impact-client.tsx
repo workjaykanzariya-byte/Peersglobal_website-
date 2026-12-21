@@ -138,7 +138,7 @@ export function SocialImpactClient() {
               {/* Left Column: Manifesto & Details */}
               <div className="lg:col-span-7 space-y-6">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     EVIDENCED SOCIAL IMPACT &amp; FOUNDATION
                   </span>
                 </div>
@@ -281,7 +281,7 @@ export function SocialImpactClient() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   GLOBAL STANDARDS
                 </span>
               </div>
@@ -365,7 +365,7 @@ export function SocialImpactClient() {
           
           <div className="max-w-2xl space-y-2">
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 SYSTEMIC PIPELINE
               </span>
             </div>
@@ -434,7 +434,7 @@ export function SocialImpactClient() {
           <div className="max-w-3xl flex flex-col items-start space-y-4">
 
               <div className="inline-flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE SOCIAL IMPACT MISSION
                 </span>
               </div>

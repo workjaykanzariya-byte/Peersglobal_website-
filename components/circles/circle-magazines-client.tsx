@@ -248,7 +248,7 @@ export function CircleMagazinesClient() {
                   <BookOpen className="size-5 stroke-[url(#brandIconGrad)] text-[#1D4ED8]" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text block">
+                  <span className="pg-section-eyebrow brand-gradient-text block">
                     Permanent Record
                   </span>
                   <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-900 group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:via-[#6366F1] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent transition-all leading-snug">
@@ -285,7 +285,7 @@ export function CircleMagazinesClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Contents &amp; Architecture
               </span>
             </div>
@@ -348,7 +348,7 @@ export function CircleMagazinesClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Member Benefit
               </span>
             </div>
@@ -425,7 +425,7 @@ export function CircleMagazinesClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Archival Directory
                 </span>
               </div>
@@ -532,7 +532,7 @@ export function CircleMagazinesClient() {
           {/* Who produces them card */}
           <div className="p-7 sm:p-8 rounded-3xl bg-[#FAFBFD] border border-slate-200/90 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-left">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <div className="pg-section-eyebrow flex items-center gap-2 brand-gradient-text">
                 Editorial Ownership
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
@@ -613,7 +613,7 @@ export function CircleMagazinesClient() {
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="inline-flex items-center gap-2.5">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+            <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
               Peers Global Ecosystem
             </span>
           </div>

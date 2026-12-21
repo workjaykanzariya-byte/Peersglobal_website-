@@ -162,7 +162,7 @@ export function BringToMyCityClient() {
                 {/* Eyebrow with brand gradient bar */}
                 <div className="flex items-center gap-3 mb-4">
                   <span className="h-0.5 w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     EXPANSION CHARTERS
                   </span>
                 </div>
@@ -248,7 +248,7 @@ export function BringToMyCityClient() {
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="h-[2px] w-5 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
+                  <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
                     Living Movement
                   </span>
                 </div>
@@ -289,7 +289,7 @@ export function BringToMyCityClient() {
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
+                  <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
                     Expression of Interest
                   </span>
                 </div>
@@ -326,7 +326,7 @@ export function BringToMyCityClient() {
           <div className="max-w-3xl space-y-3">
             <div className="flex items-center gap-2">
               <span className="h-[2px] w-5 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
                 Engagement Pathways
               </span>
             </div>
@@ -435,7 +435,7 @@ export function BringToMyCityClient() {
           <div className="max-w-3xl space-y-3">
             <div className="flex items-center gap-2">
               <span className="h-[2px] w-5 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
                 Ground Realities
               </span>
             </div>
@@ -484,7 +484,7 @@ export function BringToMyCityClient() {
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="h-[2px] w-5 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
+                  <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
                     Organic Foundation
                   </span>
                 </div>
@@ -524,7 +524,7 @@ export function BringToMyCityClient() {
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="h-[2px] w-5 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
+                  <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
                     Founder Profile
                   </span>
                 </div>
@@ -564,7 +564,7 @@ export function BringToMyCityClient() {
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <div className="flex items-center justify-center gap-2">
               <span className="h-[2px] w-5 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
                 City Registration
               </span>
               <span className="h-[2px] w-5 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
@@ -769,7 +769,7 @@ export function BringToMyCityClient() {
           <div className="space-y-4">
             <div className="flex items-center justify-center gap-2.5">
               <span className="h-[1.5px] w-6 bg-white/70" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/90">
+              <span className="pg-section-eyebrow text-white/90">
                 FINAL CALL TO ACTION
               </span>
               <span className="h-[1.5px] w-6 bg-white/70" />

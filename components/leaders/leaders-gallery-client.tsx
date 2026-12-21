@@ -182,12 +182,9 @@ export function LeadersGalleryClient({
       {/* Hero Section */}
       <section className="bg-white py-14 sm:py-20 border-b border-slate-100">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 text-center space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5">
-            <Users className="w-3.5 h-3.5 text-[#1D4ED8]" />
-            <span className="text-[12px] font-bold uppercase tracking-[1.4px] brand-gradient-text">
-              Leadership Gallery
-            </span>
-          </div>
+          <p className="pg-section-eyebrow brand-gradient-text">
+            Leadership Gallery
+          </p>
 
           <h1 className="text-4xl sm:text-[54px] lg:text-[60px] lg:leading-[67px] font-medium tracking-[-1.5px] text-[#0F172A]">
             The Leaders Behind{' '}

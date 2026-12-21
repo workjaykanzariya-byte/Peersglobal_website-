@@ -411,7 +411,7 @@ export function PeerDirectoryClient({ initialMembers = [] }: PeerDirectoryClient
             {/* Left Title & Kicker */}
             <div className="space-y-1.5 max-w-xl">
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold tracking-widest uppercase text-slate-400">
+                <span className="pg-section-eyebrow text-slate-400">
                   UNITY COMMUNITY
                 </span>
                 <span className="w-8 h-[1px] bg-slate-300 inline-block" />
@@ -937,7 +937,7 @@ export function PeerDirectoryClient({ initialMembers = [] }: PeerDirectoryClient
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Narrative */}
             <div className="lg:col-span-5 space-y-5">
-              <span className="text-xs font-bold uppercase tracking-widest brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 — PROFILE BLUEPRINT —
               </span>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-950 tracking-tight leading-tight">

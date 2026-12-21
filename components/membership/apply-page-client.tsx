@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -258,7 +258,7 @@ export function ApplyPageClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 HOW TO JOIN
               </span>
             </div>
@@ -295,7 +295,7 @@ export function ApplyPageClient() {
                         {step.num}
                       </span>
                       <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] text-white shadow-2xs">
-                        STEP 0{step.num}
+                        STEP {Number(step.num)}
                       </span>
                     </div>
 
@@ -310,7 +310,7 @@ export function ApplyPageClient() {
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
-                    <span className="text-slate-400">Phase 0{step.num} of 06</span>
+                    <span className="text-slate-400">Phase {Number(step.num)} of 6</span>
                     <span className="inline-flex items-center gap-1 brand-gradient-text opacity-0 group-hover:opacity-100 group-hover:translate-x-1.5 transition-all duration-300 font-semibold">
                       Explore Details &rarr;
                     </span>
@@ -376,7 +376,7 @@ export function ApplyPageClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 TRANSPARENCY IS RESPECT
               </span>
             </div>
@@ -470,7 +470,7 @@ export function ApplyPageClient() {
               <div className="space-y-6">
                 <div>
                   <div className="mb-3">
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       GROWTH AT YOUR PACE
                     </span>
                   </div>

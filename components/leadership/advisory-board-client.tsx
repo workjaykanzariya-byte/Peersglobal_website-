@@ -324,7 +324,7 @@ export function AdvisoryBoardClient() {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE POWER OF SHARED WISDOM
                 </span>
               </div>
@@ -406,7 +406,7 @@ export function AdvisoryBoardClient() {
             <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-xl hover:border-blue-200/80 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     ACCESSIBLE PERSPECTIVE
                   </span>
                 </div>
@@ -448,7 +448,7 @@ export function AdvisoryBoardClient() {
             <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-xl hover:border-blue-200/80 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     LOCAL CONNECTION
                   </span>
                 </div>
@@ -498,7 +498,7 @@ export function AdvisoryBoardClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE FIVE DIMENSIONS
               </span>
             </div>
@@ -582,7 +582,7 @@ export function AdvisoryBoardClient() {
                 <div>
                   <div className="flex items-center gap-2 mb-3">
                     <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       CONVERSATIONAL ELEVATION
                     </span>
                   </div>
@@ -659,7 +659,7 @@ export function AdvisoryBoardClient() {
                 <div>
                   <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md mb-3">
                     <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
-                    <span className="text-[11px] font-bold tracking-[0.2em] uppercase bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                    <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                       DECISION FRAMEWORK
                     </span>
                   </div>
@@ -715,7 +715,7 @@ export function AdvisoryBoardClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 PATTERN RECOGNITION
               </span>
             </div>
@@ -792,7 +792,7 @@ export function AdvisoryBoardClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE ADVISORY COUNCIL
               </span>
             </div>
@@ -892,7 +892,7 @@ export function AdvisoryBoardClient() {
           
           <div className="text-center space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 FREQUENTLY ASKED QUESTIONS
               </span>
             </div>

@@ -198,7 +198,7 @@ export function PeersStoreClient({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 pb-6">
             <div>
               <div className="mb-1">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   UNITY STORE API INTEGRATED
                 </span>
               </div>
@@ -754,7 +754,7 @@ export function PeersStoreClient({
       {/* ========================================================================= */}
       <section className="relative py-20 md:py-24 px-6 md:px-12 bg-white overflow-hidden">
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+          <p className="pg-section-eyebrow brand-gradient-text mb-4">
             GOVERNED COLLABORATION &amp; HONEST MERIT
           </p>
 
@@ -805,7 +805,7 @@ export function PeersStoreClient({
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl flex flex-col items-start space-y-4">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                 — READY TO REDEEM? —
               </span>
             </div>

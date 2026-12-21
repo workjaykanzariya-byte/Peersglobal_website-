@@ -72,7 +72,7 @@ export function WhatIsPeersGlobalSection() {
       <div className="shell flex flex-col items-center text-center">
         
         {/* Eyebrow */}
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 mb-4 block">
+        <span className="pg-section-eyebrow text-slate-600 mb-4 block">
           WHAT IS PEERS GLOBAL
         </span>
 
@@ -239,7 +239,7 @@ export function HowPeersGlobalWorksSection() {
       <div className="shell flex flex-col items-center">
         
         {/* Eyebrow */}
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2 block text-center">
+        <span className="pg-section-eyebrow text-slate-600 mb-2 block text-center">
           OUR ECOSYSTEM
         </span>
 
@@ -454,7 +454,7 @@ export function CirclesPathwaysSection() {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-400 block mb-2">
+            <span className="pg-section-eyebrow text-blue-400 block mb-2">
               CURATED INDUSTRY MASTERMINDS
             </span>
             <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight leading-tight">
@@ -482,7 +482,7 @@ export function CirclesPathwaysSection() {
             </div>
 
             {/* Tag */}
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-400 block mb-2">
+            <span className="pg-section-eyebrow text-blue-400 block mb-2">
               {activeCircle.category} · {activeCircle.badge}
             </span>
 
@@ -649,7 +649,7 @@ export function MeetMentorsSection() {
       <div className="shell flex flex-col items-center text-center">
         
         {/* Eyebrow */}
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 mb-3 block">
+        <span className="pg-section-eyebrow text-slate-600 mb-3 block">
           MEET YOUR MENTORS &amp; LEADERSHIP
         </span>
 

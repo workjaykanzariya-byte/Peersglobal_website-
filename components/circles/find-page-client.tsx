@@ -378,7 +378,7 @@ export function FindPageClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">TWO WAYS TO BEGIN</span>
+            <span className="pg-section-eyebrow brand-gradient-text">TWO WAYS TO BEGIN</span>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -404,7 +404,7 @@ export function FindPageClient() {
               <div className="absolute -bottom-20 -left-20 w-48 h-48 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
 
               <div className="relative z-10 flex items-center gap-3 mb-2">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#38BDF8] to-[#FB7185] bg-clip-text text-transparent">01 — START WITH UNITY</span>
+                <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] to-[#FB7185] bg-clip-text text-transparent">01 — START WITH UNITY</span>
               </div>
               <h3 className="relative z-10 font-serif text-2xl sm:text-3xl font-bold text-white mb-4 leading-snug">
                 Start With Unity
@@ -453,7 +453,7 @@ export function FindPageClient() {
             {/* 02 Tell Us About Yourself */}
             <div className="p-8 sm:p-10 rounded-3xl bg-[#F0F7FF] border border-[#DCEBFE] flex flex-col">
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">02 — TELL US ABOUT YOURSELF</span>
+                <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">02 — TELL US ABOUT YOURSELF</span>
               </div>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0F172A] mb-4 leading-snug">
                 Tell Us About Yourself
@@ -485,7 +485,7 @@ export function FindPageClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">SIX QUICK QUESTIONS</span>
+            <span className="pg-section-eyebrow brand-gradient-text">SIX QUICK QUESTIONS</span>
           </div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
@@ -582,7 +582,7 @@ export function FindPageClient() {
 
                   {/* Step header */}
                   <div className="flex items-center justify-between px-8 pt-6 pb-2">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                    <span className="pg-section-eyebrow text-slate-400">
                       Step {step} of {totalSteps}
                     </span>
                     <span className="text-xs font-bold text-[#0062D2]">{progress}%</span>
@@ -831,7 +831,7 @@ export function FindPageClient() {
 
           <div className="max-w-3xl space-y-3 text-left">
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">WHAT HAPPENS NEXT</span>
+              <span className="pg-section-eyebrow brand-gradient-text">WHAT HAPPENS NEXT</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-tight">
               What Happens Next?
@@ -904,7 +904,7 @@ export function FindPageClient() {
       <section className="py-16 sm:py-20 bg-[#F8FAFC] border-b border-slate-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 mb-3">
-            <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">NO PRESSURE</span>
+            <span className="pg-section-eyebrow brand-gradient-text">NO PRESSURE</span>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#0F172A] tracking-tight leading-tight mb-4">
@@ -950,7 +950,7 @@ export function FindPageClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">START WITH UNITY</span>
+            <span className="pg-section-eyebrow brand-gradient-text">START WITH UNITY</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -1008,7 +1008,7 @@ export function FindPageClient() {
             {/* Left Column: Heading & Narrative */}
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase text-sky-400">
+                <span className="pg-section-eyebrow text-sky-400">
                   THE PHILOSOPHY
                 </span>
               </div>
@@ -1086,7 +1086,7 @@ export function FindPageClient() {
             {/* Left */}
             <div className="lg:col-span-5">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">COMMON QUESTIONS</span>
+                <span className="pg-section-eyebrow brand-gradient-text">COMMON QUESTIONS</span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#0F172A] tracking-tight leading-tight mb-4">
                 Frequently asked questions
@@ -1151,7 +1151,7 @@ export function FindPageClient() {
             {/* Left Column: Heading, Core Narrative & Actions */}
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">FIND WHERE YOU BELONG</span>
+                <span className="pg-section-eyebrow brand-gradient-text">FIND WHERE YOU BELONG</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-white tracking-tight leading-[1.12]">

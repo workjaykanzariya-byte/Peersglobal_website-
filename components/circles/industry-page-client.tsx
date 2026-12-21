@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -349,7 +349,7 @@ export function IndustryPageClient() {
       <section className="py-16 sm:py-20 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">WHY SECTOR MATTERS</span>
+            <span className="pg-section-eyebrow brand-gradient-text">WHY SECTOR MATTERS</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -406,7 +406,7 @@ export function IndustryPageClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">NINE INDUSTRY CIRCLES</span>
+                <span className="pg-section-eyebrow brand-gradient-text">NINE INDUSTRY CIRCLES</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight leading-snug text-slate-900">
                 PEERS GLOBAL brings entrepreneurs together through nine Industry Circles.
@@ -482,7 +482,7 @@ export function IndustryPageClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-left space-y-3">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">WHAT AN INDUSTRY CIRCLE GIVES YOU</span>
+              <span className="pg-section-eyebrow brand-gradient-text">WHAT AN INDUSTRY CIRCLE GIVES YOU</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight leading-snug text-slate-900">
               An Industry Circle is not simply a list of entrepreneurs from the same sector. <span className="font-semibold text-slate-700 text-lg sm:text-xl lg:text-2xl block mt-1.5">It is a relationship environment built around shared context.</span>
@@ -535,7 +535,7 @@ export function IndustryPageClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">ONE SEAT PER CATEGORY</span>
+                <span className="pg-section-eyebrow brand-gradient-text">ONE SEAT PER CATEGORY</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight leading-snug text-slate-900">
                 One seat per category
@@ -572,7 +572,7 @@ export function IndustryPageClient() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-left space-y-2">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">THE INDUSTRY CIRCLE GRID</span>
+              <span className="pg-section-eyebrow brand-gradient-text">THE INDUSTRY CIRCLE GRID</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight leading-snug text-slate-900">
               Find the environment closest to the business you are building.
@@ -618,7 +618,7 @@ export function IndustryPageClient() {
           <div className="space-y-6">
             <div className="text-left space-y-2">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">WHO JOINS AN INDUSTRY CIRCLE</span>
+                <span className="pg-section-eyebrow brand-gradient-text">WHO JOINS AN INDUSTRY CIRCLE</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight leading-snug text-slate-900">
                 Who joins an Industry Circle?
@@ -646,7 +646,7 @@ export function IndustryPageClient() {
           <div className="space-y-8 pt-10 border-t border-slate-200">
             <div className="text-left space-y-2">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">WHAT HAPPENS INSIDE</span>
+                <span className="pg-section-eyebrow brand-gradient-text">WHAT HAPPENS INSIDE</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-bold tracking-tight leading-snug text-slate-900">
                 Your industry is only the starting point.
@@ -795,9 +795,9 @@ export function IndustryPageClient() {
             <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-80 h-80 bg-rose-500/15 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 max-w-3xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text bg-gradient-to-r from-blue-500/15 via-indigo-500/15 to-rose-500/15 px-3.5 py-1 rounded-full border border-blue-500/25 inline-block">
+              <p className="pg-section-eyebrow text-white/80">
                 STARTING POINT NOT LIMIT
-              </span>
+              </p>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
                 Your industry is your starting point—not your limit.
               </h3>
@@ -827,9 +827,9 @@ export function IndustryPageClient() {
 
           {/* If your industry has no circle */}
           <div className="p-7 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-4">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text bg-gradient-to-r from-blue-500/10 via-indigo-500/10 to-rose-500/10 px-3 py-1 rounded-full border border-blue-500/20 inline-block">
+            <p className="pg-section-eyebrow brand-gradient-text">
               EMERGING SECTORS
-            </span>
+            </p>
             <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
               If your industry has no Circle
             </h3>
@@ -862,7 +862,7 @@ export function IndustryPageClient() {
           {/* Header */}
           <div className="max-w-3xl mx-auto text-center space-y-3">
             <div className="inline-flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">FREQUENTLY ASKED QUESTIONS</span>
+              <span className="pg-section-eyebrow brand-gradient-text">FREQUENTLY ASKED QUESTIONS</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight leading-snug text-slate-900">
               Frequently Asked Questions
@@ -935,7 +935,7 @@ export function IndustryPageClient() {
       <section className="py-16 sm:py-20 bg-[#FAFBFD] border-b border-slate-100 text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex items-center justify-center gap-2 mb-2">
-            <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">THE REAL VALUE</span>
+            <span className="pg-section-eyebrow brand-gradient-text">THE REAL VALUE</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-950">
             The most important thing an Industry Circle gives you <span className="font-semibold text-slate-700">may not be a referral.</span>

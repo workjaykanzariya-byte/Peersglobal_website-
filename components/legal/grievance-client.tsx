@@ -240,7 +240,7 @@ export function GrievanceClient() {
             <div className="lg:col-span-7 p-7 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Jurisdiction &amp; Redressal Scope
                   </span>
                 </div>
@@ -283,7 +283,7 @@ export function GrievanceClient() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Timebound Redressal Protocol
                   </span>
                 </div>
@@ -387,7 +387,7 @@ export function GrievanceClient() {
             {/* Left Column: Headings & Governance Links */}
             <div className="lg:col-span-7 space-y-4 text-left">
               <div className="inline-flex items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   FAIR RESOLUTION &amp; TRUST
                 </span>
               </div>

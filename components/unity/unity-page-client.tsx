@@ -355,7 +355,7 @@ export function UnityPageClient() {
             <div className="lg:col-span-6 space-y-6">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Purpose-Built Environment
                   </span>
                 </div>
@@ -429,7 +429,7 @@ export function UnityPageClient() {
           
           <div className="max-w-3xl mb-10 sm:mb-12">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 The 12 Core Modules
               </span>
             </div>
@@ -660,7 +660,7 @@ export function UnityPageClient() {
               <div className="lg:col-span-7 space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md mb-3">
-                    <span className="text-[11px] font-bold tracking-[0.2em] uppercase bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                    <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                       The Philosophy of Unity
                     </span>
                   </div>
@@ -775,7 +775,7 @@ export function UnityPageClient() {
           <div className="mb-8 sm:mb-10">
             <div className="flex items-center gap-2 mb-2">
               <HelpCircle className="size-4 stroke-[url(#brandIconGrad)] text-[#1D4ED8]" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Frequently Asked Questions
               </span>
             </div>
@@ -839,7 +839,7 @@ export function UnityPageClient() {
             {/* Header & Tag */}
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
-                <span className="text-[11px] font-bold tracking-[0.2em] uppercase bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                   Digital Home
                 </span>
               </div>

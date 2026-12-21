@@ -362,7 +362,7 @@ export function CircleDirectorClient() {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   STAGE 03 — LEAD THE CIRCLE
                 </span>
               </div>
@@ -458,7 +458,7 @@ export function CircleDirectorClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 LEADERSHIP STRUCTURE
               </span>
             </div>
@@ -568,7 +568,7 @@ export function CircleDirectorClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE SEVEN RESPONSIBILITIES
               </span>
             </div>
@@ -650,7 +650,7 @@ export function CircleDirectorClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 CONTINUITY & STEWARDSHIP
               </span>
             </div>
@@ -716,7 +716,7 @@ export function CircleDirectorClient() {
             <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-[#FAFBFD] border border-slate-200/90 shadow-2xs flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     PERSPECTIVE & MATURITY
                   </span>
                 </div>
@@ -910,7 +910,7 @@ export function CircleDirectorClient() {
           
           <div className="text-center space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 FREQUENTLY ASKED QUESTIONS
               </span>
             </div>
