@@ -180,7 +180,7 @@ export function InitiativesPageClient() {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE ECOSYSTEM
                 </span>
               </div>
@@ -268,7 +268,7 @@ export function InitiativesPageClient() {
           
           <div className="max-w-3xl mb-12">
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE 6 PLATFORMS
               </span>
             </div>
@@ -449,7 +449,7 @@ export function InitiativesPageClient() {
             <div className="lg:col-span-6 space-y-6">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     EVERY BUILDER BELONGS
                   </span>
                 </div>
@@ -526,7 +526,7 @@ export function InitiativesPageClient() {
           <div className="max-w-3xl flex flex-col items-start space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
               <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                 EXPLORE THE ECOSYSTEM
               </span>
             </div>

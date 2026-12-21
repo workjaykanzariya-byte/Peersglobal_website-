@@ -51,7 +51,7 @@ export default async function AwardWinnersPage() {
     <main className="min-h-screen bg-[#F6F8FC] py-14 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto space-y-10">
         <div className="text-center space-y-2">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7C3AED]">
+          <p className="pg-section-eyebrow text-[#7C3AED]">
             Peers Global Awards
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">

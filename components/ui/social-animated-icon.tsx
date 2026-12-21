@@ -1,12 +1,14 @@
 import React from 'react'
 
-export type SocialPlatform = 'facebook' | 'instagram' | 'youtube' | 'linkedin'
+export type SocialPlatform = 'facebook' | 'instagram' | 'youtube' | 'linkedin' | 'whatsapp' | 'x'
 
 const SOCIAL_GIF_PATHS: Record<SocialPlatform, string> = {
   facebook: '/images/social/facebook.gif',
   instagram: '/images/social/instagram.gif',
   youtube: '/images/social/youtube.gif',
   linkedin: '/images/social/linkedin.gif',
+  whatsapp: '/images/social/whatsapp.gif',
+  x: '/images/social/x.gif',
 }
 
 export function SocialAnimatedIcon({

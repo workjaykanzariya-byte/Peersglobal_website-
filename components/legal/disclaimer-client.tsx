@@ -293,7 +293,7 @@ export function DisclaimerClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="flex items-center justify-center">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 STATUTORY DISCLOSURES &amp; BOUNDARIES
               </span>
             </div>
@@ -390,7 +390,7 @@ export function DisclaimerClient() {
             {/* Left Col (5 cols): Statement & Authority */}
             <div className="lg:col-span-5 space-y-4 text-left">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] text-white/90">
+                <span className="pg-section-eyebrow text-white/90">
                   Institutional Governance &amp; Integrity
                 </span>
               </div>

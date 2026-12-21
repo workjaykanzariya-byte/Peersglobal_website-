@@ -64,7 +64,7 @@ export function WhoIsAPeerClient() {
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
           {/* Eyebrow matching Leadership Pathway standard */}
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+          <p className="pg-section-eyebrow brand-gradient-text mb-4">
             WHO IS A PEER
           </p>
 
@@ -150,7 +150,7 @@ export function WhoIsAPeerClient() {
       <section className="py-16 sm:py-20 lg:py-24 bg-slate-50/70 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+            <p className="pg-section-eyebrow brand-gradient-text mb-4">
               GROWTH FRAMEWORK
             </p>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -268,7 +268,7 @@ export function WhoIsAPeerClient() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 space-y-4">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+            <p className="pg-section-eyebrow brand-gradient-text mb-4">
               CORE ATTRIBUTES
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
@@ -511,7 +511,7 @@ export function WhoIsAPeerClient() {
       <section className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+            <p className="pg-section-eyebrow brand-gradient-text mb-4">
               BEHAVIOURAL STANDARD
             </p>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -558,7 +558,7 @@ export function WhoIsAPeerClient() {
       <section className="py-16 sm:py-20 lg:py-24 bg-slate-50/70 border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+            <p className="pg-section-eyebrow brand-gradient-text mb-4">
               ETHICAL FOUNDATIONS
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -661,7 +661,7 @@ export function WhoIsAPeerClient() {
                 className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3"
               >
                 <div>
-                  <span className="text-2xs font-extrabold uppercase tracking-widest text-slate-400">
+                  <span className="pg-section-eyebrow text-2xs font-extrabold text-slate-400">
                     With
                   </span>
                   <h3 className="text-base font-extrabold text-slate-900">{card.with}</h3>
@@ -703,7 +703,7 @@ export function WhoIsAPeerClient() {
       <section className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+            <p className="pg-section-eyebrow brand-gradient-text mb-4">
               THE PEER PROMISE
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -792,7 +792,7 @@ export function WhoIsAPeerClient() {
       <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-slate-50 to-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
           <div>
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+            <p className="pg-section-eyebrow brand-gradient-text mb-4">
               JOIN THE ECOSYSTEM
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">

@@ -41,7 +41,7 @@ export default function BrandAssetsPage() {
       <div className="flex-1 px-5 sm:px-8 md:px-10 py-8 sm:py-12 max-w-6xl w-full space-y-12 min-w-0">
         {/* Header */}
         <div className="space-y-3 pb-6 border-b border-slate-100">
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text">
+          <p className="pg-section-eyebrow brand-gradient-text">
             RESOURCES &amp; DOWNLOADS
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -106,7 +106,7 @@ export default function BrandAssetsPage() {
             <div className="relative p-[2px] rounded-2xl bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] shadow-md hover:shadow-lg transition-all">
               <div className="w-full h-full bg-white rounded-[14px] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="space-y-2 text-center md:text-left">
-                  <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text">
+                  <p className="pg-section-eyebrow brand-gradient-text">
                     OFFICIAL MASTER DOCUMENT • V1.1
                   </p>
                   <h3 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900">
@@ -138,7 +138,7 @@ export default function BrandAssetsPage() {
         {/* ========================================================================= */}
         <section id="logo-assets" className="space-y-6 scroll-mt-36">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+            <p className="pg-section-eyebrow brand-gradient-text mb-1">
               APPROVED LOGO PACKAGES
             </p>
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -163,7 +163,7 @@ export default function BrandAssetsPage() {
         {/* ========================================================================= */}
         <section id="asset-specs" className="space-y-4 pt-4 border-t border-slate-100">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+            <p className="pg-section-eyebrow brand-gradient-text mb-1">
               FILE SPECIFICATIONS &amp; HELP
             </p>
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">

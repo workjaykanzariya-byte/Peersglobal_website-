@@ -171,6 +171,7 @@ export const HEADER_NAV: NavItem[] = [
     },
     children: [
       { label: 'Unity Overview', href: '/unity', desc: 'The unified platform & operating system', phase: 1 },
+      { label: 'Speed Networking', href: '/speed-networking', desc: 'Structured 1-to-1 conversations inside Unity', phase: 1 },
       { label: 'Peer Standing', href: '/peer-standing', desc: 'Relational standing & community access', phase: 1 },
       { label: 'Life Impact Score', href: '/life-impact-score', desc: '1 Action = 1 Life Impacted tracking', phase: 1 },
       { label: 'Peers Coin', href: '/peers-coin', desc: 'Earned by helping peers, redeem in marketplace', phase: 1 },
@@ -193,6 +194,7 @@ export const HEADER_NAV: NavItem[] = [
     children: [
       // { label: 'Events & Summits', href: '/events', desc: 'Monthly meetings, conclaves & retreats', phase: 1 },
       { label: 'Peer Relationships', href: '/peer-relationships', desc: 'Named Peers, verified numbers, real outcomes', phase: 1 },
+      { label: 'Speed Networking', href: '/speed-networking', desc: 'One-to-one video rounds to meet and collaborate', phase: 1 },
       { label: 'Posts', href: '/posts', desc: 'Ideas worth sharing and community articles', phase: 1 },
       { label: 'Speakers & Jury', href: '/speakers-jury', desc: 'Practitioners, mentors, and independent jury members', phase: 1 },
       { label: 'Blog & Insights', href: '/insights', desc: 'Written by entrepreneurs who built the thing', phase: 1 },

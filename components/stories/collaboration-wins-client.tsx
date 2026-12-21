@@ -593,7 +593,7 @@
 //           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 //             {/* Left Narrative */}
 //             <div className="lg:col-span-6 space-y-5">
-//               <span className="text-xs font-bold uppercase tracking-widest text-[#0062D2]">
+//               <span className="pg-section-eyebrow text-[#0062D2]">
 //                 — THE BIGGER PICTURE —
 //               </span>
 //               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-950 tracking-tight leading-tight">
@@ -680,7 +680,7 @@
 //               {/* Header & Live Indicator */}
 //               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2">
 //                 <div>
-//                   <span className="text-xs font-bold uppercase tracking-widest text-[#0062D2]">
+//                   <span className="pg-section-eyebrow text-[#0062D2]">
 //                     — THIS MONTH’S WINS —
 //                   </span>
 //                   <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-950 mt-1">
@@ -1008,7 +1008,7 @@
 //           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 //             {/* Left Copy */}
 //             <div className="lg:col-span-8 space-y-5">
-//               <span className="text-xs font-bold uppercase tracking-widest text-sky-200">
+//               <span className="pg-section-eyebrow text-sky-200">
 //                 — BUILD A STRONGER TOMORROW —
 //               </span>
 

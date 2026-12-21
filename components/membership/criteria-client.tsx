@@ -264,7 +264,7 @@ export function CriteriaClient() {
           
           <div className="text-left max-w-3xl space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 PART ONE · COMMUNITY ACCESS
               </span>
             </div>
@@ -368,7 +368,7 @@ export function CriteriaClient() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-5">
               <div>
                 <div className="mb-1.5">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Process
                   </span>
                 </div>
@@ -476,7 +476,7 @@ export function CriteriaClient() {
           
           <div className="text-left max-w-3xl space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 PART TWO · INNER BOARD
               </span>
             </div>
@@ -560,7 +560,7 @@ export function CriteriaClient() {
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 COMMON QUESTIONS
               </span>
             </div>

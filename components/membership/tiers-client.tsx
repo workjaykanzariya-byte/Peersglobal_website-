@@ -200,7 +200,7 @@ export function TiersClient() {
 
           <div className="text-left max-w-3xl space-y-2">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 How Membership Works
               </span>
             </div>
@@ -331,7 +331,7 @@ export function TiersClient() {
 
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Membership Options
               </span>
             </div>
@@ -527,7 +527,7 @@ export function TiersClient() {
           {/* Section Header */}
           <div className="max-w-3xl mb-10 sm:mb-12">
             <div className="mb-3">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 What You Invest
               </span>
             </div>
@@ -623,7 +623,7 @@ export function TiersClient() {
           {/* Section Header */}
           <div className="max-w-3xl mb-10 sm:mb-12">
             <div className="mb-3">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 What You Receive
               </span>
             </div>
@@ -712,7 +712,7 @@ export function TiersClient() {
             {/* Left Box: What no subscription buys */}
             <div className="rounded-3xl bg-white border border-slate-200/90 p-7 sm:p-9 shadow-2xs space-y-5">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Our Code
                 </span>
               </div>
@@ -773,7 +773,7 @@ export function TiersClient() {
             {/* Right Box: Fees and terms */}
             <div className="rounded-3xl bg-white border border-slate-200/90 p-7 sm:p-9 shadow-2xs space-y-5">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Terms &amp; Conditions
                 </span>
               </div>
@@ -841,7 +841,7 @@ export function TiersClient() {
             <div className="lg:col-span-7 rounded-3xl bg-[#FAFBFD] border border-slate-200/90 p-7 sm:p-9 flex flex-col justify-between space-y-6 shadow-2xs">
               <div className="space-y-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     The LSR Growth Model
                   </span>
                 </div>
@@ -898,7 +898,7 @@ export function TiersClient() {
 
               <div className="relative z-10 space-y-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
-                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase bg-linear-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                  <span className="pg-section-eyebrow bg-linear-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                     Get Started
                   </span>
                 </div>

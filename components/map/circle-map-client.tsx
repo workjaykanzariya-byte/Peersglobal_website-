@@ -361,7 +361,7 @@ export function CircleMapClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-2">
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   CITY DIRECTORY
                 </span>
               </div>
@@ -470,7 +470,7 @@ export function CircleMapClient() {
             {/* Left Content (7 cols) */}
             <div className="lg:col-span-7 space-y-5">
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   GEOGRAPHY &amp; ACCOUNTABILITY
                 </span>
               </div>
@@ -584,7 +584,7 @@ export function CircleMapClient() {
               {/* Left Column: Narrative & Insights */}
               <div className="lg:col-span-7 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
-                  <span className="text-[11px] font-bold tracking-[0.22em] uppercase bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                  <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                     EXPAND THE HORIZON
                   </span>
                 </div>
@@ -714,7 +714,7 @@ export function CircleMapClient() {
             
             <div className="flex max-w-3xl flex-col gap-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE MAP
                 </span>
               </div>

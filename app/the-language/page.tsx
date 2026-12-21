@@ -366,7 +366,7 @@ export default function TheLanguagePage() {
               {/* Left Column: Heading */}
               <div className="lg:col-span-7 space-y-6">
                 <div className="inline-flex items-center gap-2.5">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     MORE THAN VOCABULARY
                   </span>
                 </div>
@@ -413,7 +413,7 @@ export default function TheLanguagePage() {
           
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <div className="inline-flex items-center gap-2.5">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE 10 DEFINING CONCEPTS
               </span>
             </div>
@@ -449,7 +449,7 @@ export default function TheLanguagePage() {
                         <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="url(#langGrad01)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       01 — PEER
                     </span>
                   </div>
@@ -520,7 +520,7 @@ export default function TheLanguagePage() {
                         <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" stroke="url(#langGrad02)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       02 — CIRCLE
                     </span>
                   </div>
@@ -575,7 +575,7 @@ export default function TheLanguagePage() {
                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke="url(#langGrad03)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       03 — POWERHOUSE
                     </span>
                   </div>
@@ -620,7 +620,7 @@ export default function TheLanguagePage() {
                         <path d="m15 18-2-2" stroke="url(#langGrad04)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       04 — GIVE-FIRST
                     </span>
                   </div>
@@ -661,7 +661,7 @@ export default function TheLanguagePage() {
                         <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" stroke="url(#langGrad05)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       05 — LIFE IMPACTOR
                     </span>
                   </div>
@@ -699,7 +699,7 @@ export default function TheLanguagePage() {
                         <path d="M6 10h10" stroke="url(#langGrad06)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       06 — LSR
                     </span>
                   </div>
@@ -768,7 +768,7 @@ export default function TheLanguagePage() {
                         <path d="M12 18h.01" stroke="url(#langGrad07)" strokeWidth="2" strokeLinecap="round" />
                       </svg>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       07 — UNITY
                     </span>
                   </div>
@@ -816,7 +816,7 @@ export default function TheLanguagePage() {
                         <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" stroke="url(#langGrad08)" strokeWidth="2" />
                       </svg>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       08 — MINDMELD
                     </span>
                   </div>
@@ -853,7 +853,7 @@ export default function TheLanguagePage() {
                         <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="url(#langGrad09)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       09 — CONFIDENTIAL FORUM
                     </span>
                   </div>
@@ -891,7 +891,7 @@ export default function TheLanguagePage() {
                         <polyline points="2 12 12 17 22 12" stroke="url(#langGrad10)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       10 — THE 10 FORMS OF COLLABORATION
                     </span>
                   </div>
@@ -1035,7 +1035,7 @@ export default function TheLanguagePage() {
           
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <div className="inline-flex items-center gap-2.5">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 QUICK LEXICON GUIDE
               </span>
             </div>
@@ -1111,7 +1111,7 @@ export default function TheLanguagePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-7 space-y-5">
                 <div className="inline-flex items-center gap-2.5">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     THE POWER OF LANGUAGE
                   </span>
                 </div>
@@ -1164,7 +1164,7 @@ export default function TheLanguagePage() {
               {/* Left Column: Heading & Cultural Context */}
               <div className="lg:col-span-5 space-y-4">
                 <div className="inline-flex items-center gap-2.5">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     LIVING THE WORDS
                   </span>
                 </div>

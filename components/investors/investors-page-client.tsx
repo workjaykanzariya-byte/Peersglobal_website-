@@ -163,7 +163,7 @@ export function InvestorsPageClient() {
             
             {/* Eyebrow */}
             <div className="flex items-center gap-2.5 mb-4">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-rose-400">
+              <span className="pg-section-eyebrow text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-rose-400">
                 INVESTORS &amp; CAPITAL PARTNERS
               </span>
             </div>
@@ -261,7 +261,7 @@ export function InvestorsPageClient() {
             <div className="space-y-6">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Market Context
                   </span>
                 </div>
@@ -328,7 +328,7 @@ export function InvestorsPageClient() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 System Architecture
               </span>
             </div>
@@ -380,7 +380,7 @@ export function InvestorsPageClient() {
             <div className="space-y-6">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Compounding Value
                   </span>
                 </div>
@@ -426,7 +426,7 @@ export function InvestorsPageClient() {
             <div className="p-8 sm:p-10 rounded-3xl bg-[#FAFBFD] border border-slate-200 shadow-sm space-y-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Flywheel Dynamics
                   </span>
                 </div>
@@ -477,7 +477,7 @@ export function InvestorsPageClient() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12">
           <div className="max-w-2xl mx-auto space-y-3">
             <div className="flex items-center justify-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 LSR Framework
               </span>
             </div>
@@ -554,7 +554,7 @@ export function InvestorsPageClient() {
           <div className="space-y-8">
             <div className="max-w-3xl space-y-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Trajectory &amp; Governance
                 </span>
               </div>
@@ -617,7 +617,7 @@ export function InvestorsPageClient() {
           <div className="space-y-8 pt-8 border-t border-slate-200">
             <div className="max-w-3xl space-y-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Long-Term Lifecycle
                 </span>
               </div>
@@ -656,7 +656,7 @@ export function InvestorsPageClient() {
             <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Generational Target
                   </span>
                 </div>
@@ -701,7 +701,7 @@ export function InvestorsPageClient() {
             <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Strategic Differentiation
                   </span>
                 </div>
@@ -746,7 +746,7 @@ export function InvestorsPageClient() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Governance &amp; Transparency
               </span>
             </div>
@@ -801,7 +801,7 @@ export function InvestorsPageClient() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-10">
           <div className="max-w-2xl mx-auto space-y-3">
             <div className="flex items-center justify-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Mutual Due Diligence
               </span>
             </div>
@@ -848,7 +848,7 @@ export function InvestorsPageClient() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <div className="flex items-center justify-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Dialogue &amp; Alignment
               </span>
             </div>
@@ -1039,7 +1039,7 @@ export function InvestorsPageClient() {
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
           <div className="space-y-4">
             <div className="flex items-center justify-center">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/90">
+              <span className="pg-section-eyebrow text-white/90">
                 INTERESTED IN THE JOURNEY?
               </span>
             </div>

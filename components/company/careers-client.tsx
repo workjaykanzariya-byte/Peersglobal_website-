@@ -227,7 +227,7 @@ export function CareersClient() {
 
                 {/* Eyebrow label without dash line */}
                 <div className="flex items-center gap-2.5 mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     CAREERS AT PEERS GLOBAL
                   </span>
                 </div>
@@ -321,7 +321,7 @@ export function CareersClient() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-slate-200/80">
             <div className="max-w-2xl space-y-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   MINDSET &amp; STANDARDS
                 </span>
               </div>
@@ -451,7 +451,7 @@ export function CareersClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
           <div className="max-w-2xl space-y-2 pb-4 border-b border-slate-200/80">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 ENVIRONMENT &amp; ETHOS
               </span>
             </div>
@@ -529,7 +529,7 @@ export function CareersClient() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-slate-200/80">
             <div className="max-w-2xl space-y-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   CURRENT OPPORTUNITIES
                 </span>
               </div>
@@ -626,7 +626,7 @@ export function CareersClient() {
             <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Evolution &amp; Fit
                   </span>
                 </div>
@@ -656,7 +656,7 @@ export function CareersClient() {
             <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Authenticity Over Polish
                   </span>
                 </div>
@@ -702,7 +702,7 @@ export function CareersClient() {
             <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     APPLICATION DESK
                   </span>
                 </div>
@@ -1008,7 +1008,7 @@ export function CareersClient() {
 
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2">
-              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE PEERS GLOBAL INVITATION
               </span>
             </div>

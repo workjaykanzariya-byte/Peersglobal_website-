@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -291,7 +291,7 @@ export function MembershipPageClient() {
           
           <div className="text-left max-w-3xl space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 The 8 Reasons
               </span>
             </div>
@@ -370,7 +370,7 @@ export function MembershipPageClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <div className="flex items-center justify-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 The Core Engine
               </span>
             </div>
@@ -500,7 +500,7 @@ export function MembershipPageClient() {
           
           <div className="text-left max-w-3xl space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 The Value System
               </span>
             </div>
@@ -574,7 +574,7 @@ export function MembershipPageClient() {
               {/* Left Column: Heading, intro, and quote */}
               <div className="lg:col-span-6 space-y-6">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
-                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                  <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                     Individual Relationship
                   </span>
                 </div>
@@ -657,7 +657,7 @@ export function MembershipPageClient() {
           <div className="space-y-6">
             <div className="text-left max-w-3xl space-y-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Community Code
                 </span>
               </div>
@@ -724,7 +724,7 @@ export function MembershipPageClient() {
               <div className="lg:col-span-7 space-y-5 flex flex-col justify-between">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       The Transformation
                     </span>
                   </div>
@@ -791,9 +791,9 @@ export function MembershipPageClient() {
                 <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl pointer-events-none" />
                 
                 <div className="space-y-4 relative z-10">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/60 brand-gradient-text text-[11px] font-bold tracking-wider uppercase">
-                    <span>✦ Get Started</span>
-                  </div>
+                  <p className="text-xs font-bold uppercase tracking-[1.4px] brand-gradient-text">
+                    Get Started
+                  </p>
 
                   <h4 className="text-2xl sm:text-[26px] font-bold text-slate-900 tracking-tight leading-snug">
                     Your journey begins with a conversation
@@ -847,7 +847,7 @@ export function MembershipPageClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl flex flex-col items-start space-y-4">
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                   You Were Never Meant To Build Alone
                 </span>
               </div>

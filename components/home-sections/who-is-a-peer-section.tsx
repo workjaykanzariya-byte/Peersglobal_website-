@@ -42,7 +42,7 @@ export function WhoIsAPeerHomeSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header container */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text mb-4">
+          <p className="pg-section-eyebrow brand-gradient-text mb-4">
             WHO IS A PEER?
           </p>
 
@@ -72,7 +72,7 @@ export function WhoIsAPeerHomeSection() {
                   <span className="text-4xl sm:text-5xl font-black brand-gradient-text leading-none">
                     {card.letter}
                   </span>
-                  <span className="text-xs font-mono font-bold tracking-widest uppercase brand-gradient-text">
+                  <span className="pg-section-eyebrow font-mono brand-gradient-text">
                     Quality 0{idx + 1}
                   </span>
                 </div>

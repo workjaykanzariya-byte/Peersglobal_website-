@@ -327,7 +327,7 @@ export function LeadershipLadderClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 DEVELOPMENT &amp; GROWTH
               </span>
             </div>
@@ -411,7 +411,7 @@ export function LeadershipLadderClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE SIX STAGES
               </span>
             </div>
@@ -546,7 +546,7 @@ export function LeadershipLadderClient() {
           <div className="space-y-8">
             <div className="text-center max-w-3xl mx-auto space-y-3">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE SYSTEM OF RESPONSIBILITY
                 </span>
               </div>
@@ -665,7 +665,7 @@ export function LeadershipLadderClient() {
               <div className="space-y-6">
                 <div>
                   <div className="mb-3">
-                    <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       HONEST REALITY
                     </span>
                   </div>
@@ -707,7 +707,7 @@ export function LeadershipLadderClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE ENDURING RETURN
               </span>
             </div>

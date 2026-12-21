@@ -195,7 +195,7 @@ export function BlogsPageClient() {
         <div className="shell flex flex-col gap-12">
           <div className="border-b border-[var(--border)] pb-6">
             <div>
-              <span className="text-xs font-mono text-primary font-bold uppercase tracking-widest">
+              <span className="pg-section-eyebrow font-mono text-primary">
                 Official Knowledge Hub
               </span>
               <h2 className="display text-2xl sm:text-3xl font-semibold text-foreground mt-1">

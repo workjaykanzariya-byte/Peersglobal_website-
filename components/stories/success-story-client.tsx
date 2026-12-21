@@ -293,10 +293,9 @@ export function SuccessStoryClient() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 text-xs font-bold uppercase tracking-wider text-slate-700 shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#E11D48]" />
-            <span>Proof Over Promise • Verified Outcomes</span>
-          </div>
+          <p className="pg-section-eyebrow brand-gradient-text">
+            Proof Over Promise • Verified Outcomes
+          </p>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-slate-950 tracking-tight max-w-4xl mx-auto leading-[1.12]">
             Real Founders. Real Scale.{' '}
@@ -661,10 +660,9 @@ export function SuccessStoryClient() {
 
               {/* Bottom Action Area (Matching "✦ CAST YOUR VOTE / Your endorsement matters" in Image 2) */}
               <div className="pt-2 pb-2 text-center space-y-3">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-blue-50 text-[#1D4ED8] border border-blue-200/80 shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                  <span>EXPERIENCE PEERS GLOBAL</span>
-                </div>
+                <p className="pg-section-eyebrow brand-gradient-text">
+                  EXPERIENCE PEERS GLOBAL
+                </p>
 
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-950 tracking-tight">
                   Your breakthrough matters

@@ -477,7 +477,7 @@ export function MemberFaqClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-slate-100">
             <div className="max-w-2xl space-y-3">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   COMPLETE DIRECTORY
                 </span>
               </div>
@@ -655,7 +655,7 @@ export function MemberFaqClient() {
               </div>
 
               <div className="space-y-2">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   WE ARE HERE TO HELP
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent transition-all leading-snug">

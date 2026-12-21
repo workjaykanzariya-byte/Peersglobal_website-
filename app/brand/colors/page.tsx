@@ -61,7 +61,7 @@ export default function BrandColorsPage() {
       <div className="flex-1 px-5 sm:px-8 md:px-10 py-8 sm:py-12 max-w-6xl w-full space-y-12 min-w-0">
         {/* Header */}
         <div className="space-y-3 pb-6 border-b border-slate-100">
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text">
+          <p className="pg-section-eyebrow brand-gradient-text">
             VISUAL IDENTITY • COLOR SYSTEM
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -77,7 +77,7 @@ export default function BrandColorsPage() {
         {/* 1. COLOR OVERVIEW                                                         */}
         {/* ========================================================================= */}
         <section id="overview" className="space-y-4 scroll-mt-36">
-          <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+          <p className="pg-section-eyebrow brand-gradient-text mb-1">
             COLOR HIERARCHY &amp; SPECIFICATIONS
           </p>
           <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -96,7 +96,7 @@ export default function BrandColorsPage() {
         {/* ========================================================================= */}
         <section id="primary-colors" className="space-y-6 scroll-mt-36">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+            <p className="pg-section-eyebrow brand-gradient-text mb-1">
               PRIMARY CORE PALETTE
             </p>
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -119,7 +119,7 @@ export default function BrandColorsPage() {
         {/* ========================================================================= */}
         <section id="secondary-colors" className="space-y-6 scroll-mt-36">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+            <p className="pg-section-eyebrow brand-gradient-text mb-1">
               SECONDARY &amp; ACCENT PALETTE
             </p>
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -142,7 +142,7 @@ export default function BrandColorsPage() {
         {/* ========================================================================= */}
         <section id="digital-gradient" className="space-y-6 scroll-mt-36">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+            <p className="pg-section-eyebrow brand-gradient-text mb-1">
               DIGITAL HORIZON GRADIENT
             </p>
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -160,7 +160,7 @@ export default function BrandColorsPage() {
               className="h-36 w-full p-6 flex flex-col justify-between text-white"
               style={{ background: DIGITAL_GRADIENT.css }}
             >
-              <span className="text-[11px] font-bold uppercase tracking-widest text-white/90">
+              <span className="pg-section-eyebrow text-white/90">
                 CSS LINEAR GRADIENT (135°)
               </span>
               <div>
@@ -199,7 +199,7 @@ export default function BrandColorsPage() {
         {/* ========================================================================= */}
         <section id="accessibility" className="space-y-6 scroll-mt-36">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+            <p className="pg-section-eyebrow brand-gradient-text mb-1">
               ACCESSIBILITY &amp; CONTRAST RATIOS
             </p>
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">

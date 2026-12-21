@@ -138,7 +138,7 @@ export function TermsOfUseClient() {
           <div className="min-h-[480px] lg:min-h-[540px] flex items-center py-14 sm:py-20">
             <div className="max-w-3xl flex flex-col items-start text-left">
               <div className="flex items-center gap-3 mb-4">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   LEGAL AGREEMENT &amp; GOVERNANCE
                 </span>
               </div>
@@ -352,7 +352,7 @@ export function TermsOfUseClient() {
             {/* Left Column: Heading, Ethos & Punchline */}
             <div className="lg:col-span-7 flex flex-col items-start space-y-3.5">
               <div className="inline-flex items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   STATUTORY GOVERNANCE &amp; TRUST
                 </span>
               </div>

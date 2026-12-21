@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -84,13 +84,10 @@ export function MeditationsSection() {
   return (
     <section className="fd-med-menu !py-20 md:!py-28" id="fd-med-menu" aria-label="The 1 Million Mission">
       <div className="max-w-5xl mx-auto px-6 md:px-12 text-center flex flex-col items-center gap-6 mb-14">
-        {/* Eyebrow badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 shadow-xs">
-          <span className="w-2 h-2 rounded-full bg-[#E11D48] animate-pulse" />
-          <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#E11D48]">
-            THE 1 MILLION MISSION
-          </span>
-        </div>
+        {/* Eyebrow */}
+        <p className="pg-section-eyebrow brand-gradient-text">
+          THE 1 MILLION MISSION
+        </p>
 
         {/* Headline */}
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0F131A] leading-[1.18] max-w-3xl">

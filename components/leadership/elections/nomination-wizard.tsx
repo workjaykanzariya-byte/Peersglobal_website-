@@ -704,7 +704,7 @@ export function NominationWizard({ campaign, scopes, formTemplate }: NominationW
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+            <div className="pg-section-eyebrow brand-gradient-text">
               Leadership Selection Portal
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">

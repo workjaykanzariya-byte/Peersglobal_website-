@@ -234,7 +234,7 @@ export default function OneMillionMissionPage() {
           {/* The Number That Matters */}
           <div className="space-y-8">
             <div className="max-w-4xl space-y-3">
-              <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.22em] uppercase">
+              <div className="pg-section-eyebrow inline-flex items-center gap-2.5">
                 <span className="brand-gradient-text">THE NUMBER THAT MATTERS</span>
               </div>
 
@@ -330,7 +330,7 @@ export default function OneMillionMissionPage() {
 
               {/* Left Column: Heading & Core Narrative */}
               <div className="lg:col-span-6 space-y-6">
-                <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.22em] uppercase">
+                <div className="pg-section-eyebrow inline-flex items-center gap-2.5">
                   <span className="brand-gradient-text">WHY ONE MILLION?</span>
                 </div>
 
@@ -392,7 +392,7 @@ export default function OneMillionMissionPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
 
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.22em] uppercase">
+            <div className="pg-section-eyebrow inline-flex items-center gap-2.5">
               <span className="brand-gradient-text">THE IMPACT PRINCIPLE</span>
             </div>
 
@@ -460,7 +460,7 @@ export default function OneMillionMissionPage() {
           {/* Architecture flow */}
           <div className="space-y-8">
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.22em] uppercase">
+              <div className="pg-section-eyebrow inline-flex items-center gap-2.5">
                 <span className="brand-gradient-text">THE ARCHITECTURE</span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-950">
@@ -494,7 +494,7 @@ export default function OneMillionMissionPage() {
           {/* Impact Multiplies */}
           <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 space-y-6 shadow-sm relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48]" />
-            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase">
+            <div className="pg-section-eyebrow inline-flex items-center gap-2">
               <span className="brand-gradient-text">COMPOUNDING CONTRIBUTION</span>
             </div>
 
@@ -526,7 +526,7 @@ export default function OneMillionMissionPage() {
 
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase">
+              <div className="pg-section-eyebrow inline-flex items-center gap-2">
                 <span className="brand-gradient-text">TRANSFORMATION</span>
               </div>
 
@@ -567,7 +567,7 @@ export default function OneMillionMissionPage() {
             <div className="lg:col-span-5">
               <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-lg space-y-6 relative overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48]" />
-                <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase">
+                <div className="pg-section-eyebrow inline-flex items-center gap-2">
                   <span className="brand-gradient-text">WHERE WE ARE</span>
                 </div>
                 <h3 className="font-serif text-2xl font-bold text-slate-950">
@@ -599,7 +599,7 @@ export default function OneMillionMissionPage() {
           <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 shadow-sm space-y-8 relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48]" />
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase">
+              <div className="pg-section-eyebrow inline-flex items-center gap-2">
                 <span className="brand-gradient-text">YOUR PART IN IT</span>
               </div>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-950">
@@ -633,7 +633,7 @@ export default function OneMillionMissionPage() {
           {/* What does it mean to be a Life Impactor? */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2.5">
-              <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.22em] uppercase">
+              <div className="pg-section-eyebrow inline-flex items-center gap-2.5">
                 <span className="brand-gradient-text">THE PURPOSE</span>
               </div>
 
@@ -759,7 +759,7 @@ export default function OneMillionMissionPage() {
           <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 shadow-sm space-y-8 relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48]" />
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase">
+              <div className="pg-section-eyebrow inline-flex items-center gap-2">
                 <span className="brand-gradient-text">THE COLLECTIVE PLEDGE</span>
               </div>
 
@@ -800,7 +800,7 @@ export default function OneMillionMissionPage() {
             <div className="absolute -top-24 -left-24 size-60 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -right-24 size-60 rounded-full bg-rose-500/10 blur-3xl pointer-events-none" />
 
-            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase">
+            <div className="pg-section-eyebrow inline-flex items-center gap-2">
               <span className="brand-gradient-text">JOIN THE MOVEMENT</span>
             </div>
 

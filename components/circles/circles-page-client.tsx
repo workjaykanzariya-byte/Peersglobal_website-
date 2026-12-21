@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState, useMemo } from 'react'
 import Image from 'next/image'
@@ -466,7 +466,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
           {/* Eyebrow */}
           <div className="flex items-center gap-2 mb-3">
             <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] rounded-full" />
-            <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">YOUR INNER BOARD</span>
+            <span className="pg-section-eyebrow brand-gradient-text">YOUR INNER BOARD</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-16">
@@ -543,7 +543,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
           <div className="pt-10 border-t border-slate-100">
             <div className="text-left max-w-3xl mb-10">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">THE 4-PART EXPERIENCE</span>
+                <span className="pg-section-eyebrow brand-gradient-text">THE 4-PART EXPERIENCE</span>
               </div>
               <h3 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-slate-950 mb-3">
                 The meeting has a rhythm
@@ -680,9 +680,9 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
             />
 
             <div className="relative z-10 max-w-4xl space-y-4">
-              <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold uppercase tracking-wider brand-gradient-text backdrop-blur-md">
+              <p className="pg-section-eyebrow text-white/80">
                 DEEPER LEARNING FORMAT
-              </span>
+              </p>
               <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
                 The Circle Mini-Conference
               </h3>
@@ -720,7 +720,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
           
           {/* Eyebrow: — TRUSTED & FOCUSED — */}
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">TRUSTED & FOCUSED</span>
+            <span className="pg-section-eyebrow brand-gradient-text">TRUSTED & FOCUSED</span>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-950 tracking-tight leading-tight mb-2">
@@ -840,7 +840,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">FIND THE RIGHT FIT</span>
+                <span className="pg-section-eyebrow brand-gradient-text">FIND THE RIGHT FIT</span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-950 tracking-tight leading-tight">
                 Two ways to find your Circle
@@ -940,7 +940,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
           <div>
             <div className="text-left max-w-3xl mb-10">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">PARTICIPATION & RECIPROCITY</span>
+                <span className="pg-section-eyebrow brand-gradient-text">PARTICIPATION & RECIPROCITY</span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-slate-950 mb-3">
                 What members actively share
@@ -1094,7 +1094,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
             <div className="lg:col-span-6 p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">GUEST PROTOCOL</span>
+                  <span className="pg-section-eyebrow brand-gradient-text">GUEST PROTOCOL</span>
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
                   What a guest experiences
@@ -1134,7 +1134,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
             <div className="lg:col-span-6 p-8 sm:p-10 rounded-3xl bg-rose-50/40 border border-rose-200/80 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold tracking-[0.22em] uppercase text-rose-700">CIRCLE BOUNDARIES</span>
+                  <span className="pg-section-eyebrow text-rose-700">CIRCLE BOUNDARIES</span>
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
                   What is not allowed
@@ -1201,7 +1201,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
           <div className="p-8 sm:p-12 rounded-3xl bg-white border border-slate-200 space-y-8">
             <div className="max-w-3xl">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">CONTINUOUS ENGAGEMENT</span>
+                <span className="pg-section-eyebrow brand-gradient-text">CONTINUOUS ENGAGEMENT</span>
               </div>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
                 The meeting is not the whole experience
@@ -1391,7 +1391,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <div className="text-left max-w-2xl">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">EXPLORE CIRCLES</span>
+                <span className="pg-section-eyebrow brand-gradient-text">EXPLORE CIRCLES</span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight mb-2 text-slate-950">
                 The 18 Circles
@@ -1637,7 +1637,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
           
           <div className="text-left mb-12">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">WHAT MAKES A CIRCLE DIFFERENT</span>
+              <span className="pg-section-eyebrow brand-gradient-text">WHAT MAKES A CIRCLE DIFFERENT</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-slate-950">
               More than meetings. A movement.

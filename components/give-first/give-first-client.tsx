@@ -66,7 +66,7 @@ export function GiveFirstClient() {
               {/* Eyebrow badge */}
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-200">
+                <span className="pg-section-eyebrow text-slate-200">
                   How We Collaborate · The Founding Principle
                 </span>
               </div>
@@ -525,7 +525,7 @@ export function GiveFirstClient() {
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="flex items-center justify-center gap-2.5">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/90">
+            <span className="pg-section-eyebrow text-white/90">
               THE PEERS GLOBAL INVITATION
             </span>
           </div>

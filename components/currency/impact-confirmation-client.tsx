@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -110,7 +110,7 @@ export function ImpactConfirmationClient() {
             
             {/* Eyebrow */}
             <div className="flex items-center">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+              <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                 BILATERAL INTEGRITY ENGINE
               </span>
             </div>
@@ -229,7 +229,7 @@ export function ImpactConfirmationClient() {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent">
+                <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent">
                   INTEGRITY FIRST
                 </span>
               </div>
@@ -353,9 +353,9 @@ export function ImpactConfirmationClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold tracking-wider text-blue-700 uppercase">
-              <span>VERIFICATION LIFECYCLE</span>
-            </div>
+            <p className="pg-section-eyebrow brand-gradient-text">
+              VERIFICATION LIFECYCLE
+            </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-tight">
               The 4-stage confirmation{' '}
               <span className="bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent">
@@ -457,7 +457,7 @@ export function ImpactConfirmationClient() {
               <div className="space-y-6">
                 <div>
                   <div className="flex items-center mb-3">
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent">
+                    <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent">
                       FOUNDATION OF ACCOUNTABILITY
                     </span>
                   </div>
@@ -513,7 +513,7 @@ export function ImpactConfirmationClient() {
               <div className="relative z-10 space-y-6">
                 <div>
                   <div className="flex items-center mb-3">
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                    <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                       OUTCOMES OF TRUST
                     </span>
                   </div>
@@ -570,9 +570,9 @@ export function ImpactConfirmationClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold tracking-wider text-blue-700 uppercase">
-              <span>STANDARDIZED IMPACT LEDGER</span>
-            </div>
+            <p className="pg-section-eyebrow brand-gradient-text">
+              STANDARDIZED IMPACT LEDGER
+            </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-tight">
               Standard impact values for{' '}
               <span className="bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent">
@@ -640,7 +640,7 @@ export function ImpactConfirmationClient() {
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
           <div className="space-y-4">
             <div className="flex items-center justify-center">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/90">
+              <span className="pg-section-eyebrow text-white/90">
                 BE THE ENTREPRENEUR WHO GIVES
               </span>
             </div>

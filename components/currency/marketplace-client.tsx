@@ -262,7 +262,7 @@ export function MarketplaceClient() {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
               <div>
-                <span className="text-xs font-bold tracking-[0.22em] uppercase brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   COMMUNITY REDEMPTION
                 </span>
               </div>
@@ -363,7 +363,7 @@ export function MarketplaceClient() {
           
           <div className="max-w-3xl mb-12">
             <div className="mb-1">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE MECHANISM
               </span>
             </div>
@@ -500,7 +500,7 @@ export function MarketplaceClient() {
           
           <div className="max-w-3xl mb-12">
             <div className="mb-1">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE 5 DEPARTMENTS
               </span>
             </div>
@@ -711,7 +711,7 @@ export function MarketplaceClient() {
             <div className="lg:col-span-6 space-y-6">
               <div>
                 <div className="mb-1">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     INTEGRITY OVER NOISE
                   </span>
                 </div>
@@ -812,7 +812,7 @@ export function MarketplaceClient() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-6">
 
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-sky-400">
+              <span className="pg-section-eyebrow text-sky-400">
                 READY TO EXPLORE?
               </span>
 

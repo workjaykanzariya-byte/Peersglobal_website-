@@ -63,10 +63,9 @@ export function CircleRolesClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100/80 text-xs font-bold uppercase tracking-wider text-[#0062D2]">
-                <Crown className="w-3.5 h-3.5" />
+              <p className="pg-section-eyebrow brand-gradient-text">
                 Governed Leadership Structure
-              </div>
+              </p>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-[#0D1F47] tracking-tight leading-[1.08]">
                 Roles Inside a Circle
               </h1>
@@ -150,7 +149,7 @@ export function CircleRolesClient() {
       <section className="py-16 md:py-24 border-b border-slate-200/80 bg-[#FBFCFE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#0062D2] font-bold mb-2">
+            <div className="pg-section-eyebrow inline-flex items-center gap-2 text-[#0062D2] mb-2">
               <span className="w-6 h-[1.5px] bg-[#0062D2]" />
               Executive Stewardship
             </div>
@@ -237,7 +236,7 @@ export function CircleRolesClient() {
       <section className="py-16 md:py-24 border-b border-slate-200/80 bg-[#FBFCFE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#0062D2] font-bold mb-2">
+            <div className="pg-section-eyebrow inline-flex items-center gap-2 text-[#0062D2] mb-2">
               <span className="w-6 h-[1.5px] bg-[#0062D2]" />
               Operational Engine
             </div>
@@ -398,7 +397,7 @@ export function CircleRolesClient() {
       <section className="py-16 md:py-24 border-b border-slate-200/80 bg-[#FBFCFE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#0062D2] font-bold mb-2">
+            <div className="pg-section-eyebrow inline-flex items-center gap-2 text-[#0062D2] mb-2">
               <span className="w-6 h-[1.5px] bg-[#0062D2]" />
               Special Projects
             </div>

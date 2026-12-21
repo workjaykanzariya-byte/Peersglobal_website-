@@ -273,7 +273,7 @@ export function MembershipTermsClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE FOUNDATIONAL COMPACT
               </span>
             </div>
@@ -339,7 +339,7 @@ export function MembershipTermsClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-slate-200/80">
             <div className="max-w-2xl space-y-3">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   FORMAL ARTICLES
                 </span>
               </div>

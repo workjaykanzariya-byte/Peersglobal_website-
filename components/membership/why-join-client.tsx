@@ -281,7 +281,7 @@ export function WhyJoinClient() {
                 {/* Eyebrow */}
                 <div className="flex items-center gap-3 mb-4">
                   <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48]" />
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     MORE THAN A MEMBERSHIP
                   </span>
                 </div>
@@ -343,7 +343,7 @@ export function WhyJoinClient() {
             <div className="lg:col-span-6 flex flex-col items-start">
               <div className="flex items-center gap-3 mb-3">
                 <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48]" />
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   WHAT YOU ARE JOINING
                 </span>
               </div>
@@ -487,7 +487,7 @@ export function WhyJoinClient() {
           <div className="text-center max-w-2xl mx-auto mb-14">
             <div className="inline-flex items-center gap-3 mb-3">
               <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48]" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 THE VALUE SYSTEM
               </span>
               <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48]" />
@@ -554,7 +554,7 @@ export function WhyJoinClient() {
             <div>
               <div className="flex items-center gap-3 mb-3">
                 <span className="h-[2px] w-6 bg-gradient-to-r from-[#1D4ED8] to-[#E11D48]" />
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   EIGHT REASONS
                 </span>
               </div>
@@ -644,7 +644,7 @@ export function WhyJoinClient() {
               <div className="absolute top-0 right-0 size-72 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
 
               <div>
-                <div className="flex items-center gap-2 text-sky-400 text-xs font-bold tracking-[0.2em] uppercase mb-4">
+                <div className="pg-section-eyebrow flex items-center gap-2 text-sky-400 mb-4">
                   <Sparkles className="size-4 text-sky-400" />
                   <span>THE FOUNDATIONAL FRAMEWORK</span>
                 </div>

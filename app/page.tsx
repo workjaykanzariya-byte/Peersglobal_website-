@@ -4,6 +4,7 @@ import { HeroSection } from '@/components/home-sections/hero-section'
 import { WhatIsSection } from '@/components/home-sections/what-is-section'
 import { WhoIsAPeerHomeSection } from '@/components/home-sections/who-is-a-peer-section'
 import { LocalCirclesBanner } from '@/components/home-sections/local-circles-banner'
+import { SpeedNetworkingTeaser } from '@/components/home-sections/speed-networking-teaser'
 import { HowItWorksSection } from '@/components/home-sections/how-it-works-section'
 import { PathwayCardsSection } from '@/components/home-sections/pathway-cards-section'
 import { QuestSection } from '@/components/home-sections/quest-section'
@@ -53,6 +54,9 @@ export default function HomePage() {
 
       {/* 4. Partner logos / Local CEO Groups Banner */}
       <LocalCirclesBanner />
+
+      {/* Speed Networking Teaser */}
+      <SpeedNetworkingTeaser />
 
       {/* Who We Are Section */}
       <TrustedWorldwideSection />

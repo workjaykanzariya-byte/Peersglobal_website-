@@ -28,7 +28,7 @@ export default function BrandTypographyPage() {
       <div className="flex-1 px-5 sm:px-8 md:px-10 py-8 sm:py-12 max-w-6xl w-full space-y-12 min-w-0">
         {/* Header */}
         <div className="space-y-3 pb-6 border-b border-slate-100">
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest brand-gradient-text">
+          <p className="pg-section-eyebrow brand-gradient-text">
             VISUAL IDENTITY • TYPOGRAPHY
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -46,7 +46,7 @@ export default function BrandTypographyPage() {
         {/* ========================================================================= */}
         <section id="overview" className="space-y-4">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+            <p className="pg-section-eyebrow brand-gradient-text mb-1">
               THE TWO-TYPEFACE SYSTEM
             </p>
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">
@@ -75,7 +75,7 @@ export default function BrandTypographyPage() {
         {/* ========================================================================= */}
         <section id="font-families" className="space-y-6">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest brand-gradient-text mb-1">
+            <p className="pg-section-eyebrow brand-gradient-text mb-1">
               OFFICIAL FONT FAMILIES
             </p>
             <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 tracking-tight">

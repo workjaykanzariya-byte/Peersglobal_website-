@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -281,7 +281,7 @@ export function PartnerPageClient() {
                 
                 {/* Eyebrow without dash bar */}
                 <div className="flex items-center gap-2.5 mb-4">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     PARTNER WITH US
                   </span>
                 </div>
@@ -397,7 +397,7 @@ export function PartnerPageClient() {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Alignment &amp; Purpose
               </span>
             </div>
@@ -520,7 +520,7 @@ export function PartnerPageClient() {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Engagement Models
               </span>
             </div>
@@ -596,10 +596,9 @@ export function PartnerPageClient() {
             <div className="group/card relative rounded-3xl p-[1px] bg-slate-200/80 hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:to-[#E11D48] transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
               <div className="p-8 rounded-[23px] bg-white flex flex-col justify-between space-y-6 h-full">
                 <div className="space-y-4">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700">
-                    <ShieldAlert className="w-4 h-4 text-rose-600" />
+                  <p className="pg-section-eyebrow brand-gradient-text">
                     PROTECTING TRUST
-                  </div>
+                  </p>
                   <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-950">
                     PARTNERSHIP IS NOT ACCESS
                   </h2>
@@ -673,7 +672,7 @@ export function PartnerPageClient() {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Active Collaborators
               </span>
             </div>
@@ -761,10 +760,9 @@ export function PartnerPageClient() {
             {/* SPONSORSHIP */}
             <div id="sponsorship" className="space-y-6 scroll-mt-24">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-blue-50/80 to-rose-50/80 border border-slate-200 text-xs font-bold mb-3">
-                  <Gift className="w-4 h-4 [stroke:url(#partnerBrandGrad)]" />
-                  <span className="brand-gradient-text">SPONSORSHIP</span>
-                </div>
+                <p className="pg-section-eyebrow brand-gradient-text mb-3">
+                  SPONSORSHIP
+                </p>
                 <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-950 mb-2">
                   Support something worth building.
                 </h2>
@@ -794,10 +792,9 @@ export function PartnerPageClient() {
             {/* ADVERTISE WITH US */}
             <div id="advertising" className="space-y-6 scroll-mt-24">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-blue-50/80 to-rose-50/80 border border-slate-200 text-xs font-bold mb-3">
-                  <Megaphone className="w-4 h-4 [stroke:url(#partnerBrandGrad)]" />
-                  <span className="brand-gradient-text">ADVERTISE WITH US</span>
-                </div>
+                <p className="pg-section-eyebrow brand-gradient-text mb-3">
+                  ADVERTISE WITH US
+                </p>
                 <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-950 mb-2">
                   Visibility has a place. But not everywhere.
                 </h2>
@@ -842,7 +839,7 @@ export function PartnerPageClient() {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12">
           <div className="max-w-2xl mx-auto space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 Clarity Protects Trust
               </span>
             </div>
@@ -972,7 +969,7 @@ export function PartnerPageClient() {
             <div className="space-y-6">
               <div>
                 <div className="mb-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Standards of Collaboration
                   </span>
                 </div>
@@ -1007,7 +1004,7 @@ export function PartnerPageClient() {
               <div className="p-8 rounded-[23px] bg-white flex flex-col justify-between space-y-6 h-full relative overflow-hidden">
                 <div className="space-y-4">
                   <div className="mb-2">
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                    <span className="pg-section-eyebrow brand-gradient-text">
                       Our Integrity Pledge
                     </span>
                   </div>
@@ -1043,7 +1040,7 @@ export function PartnerPageClient() {
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_70%_50%_at_50%_50%,rgba(29,78,216,0.04),transparent_60%)]" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+            <span className="pg-section-eyebrow brand-gradient-text">
               The Foundation of True Partnership
             </span>
           </div>
@@ -1095,7 +1092,7 @@ export function PartnerPageClient() {
               
               <div className="space-y-3">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     DIALOGUE &amp; EVALUATION
                   </span>
                 </div>
@@ -1390,7 +1387,7 @@ export function PartnerPageClient() {
             {/* Left Column: Heading, Ethos & Punchline */}
             <div className="lg:col-span-7 flex flex-col items-start space-y-3.5">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE PEERS GLOBAL INVITATION
                 </span>
               </div>

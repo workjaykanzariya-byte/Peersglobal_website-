@@ -51,10 +51,9 @@ export function HowACircleWorksClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100/80 text-xs font-bold uppercase tracking-wider text-[#0062D2]">
-                <Layers className="w-3.5 h-3.5" />
+              <p className="pg-section-eyebrow brand-gradient-text">
                 Collaborative Mechanics
-              </div>
+              </p>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-[#0D1F47] tracking-tight leading-[1.08]">
                 How a Circle Works
               </h1>

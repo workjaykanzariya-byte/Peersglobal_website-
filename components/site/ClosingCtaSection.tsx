@@ -191,7 +191,7 @@ export function ClosingCtaSection({
           {/* Eyebrow */}
           {eyebrow && (
             <div className="flex items-center">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 {eyebrow}
               </span>
             </div>

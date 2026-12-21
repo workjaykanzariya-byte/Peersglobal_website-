@@ -264,7 +264,7 @@ export function SecurityClient() {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="flex items-center justify-center">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 DEFENSE-IN-DEPTH ARCHITECTURE
               </span>
             </div>
@@ -334,7 +334,7 @@ export function SecurityClient() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Governance &amp; Audits
                   </span>
                 </div>
@@ -410,7 +410,7 @@ export function SecurityClient() {
             {/* Left Col (5 cols): Statement & Authority */}
             <div className="lg:col-span-5 space-y-4 text-left">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] text-white/90">
+                <span className="pg-section-eyebrow text-white/90">
                   Infrastructure Trust &amp; Privacy
                 </span>
               </div>

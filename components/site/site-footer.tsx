@@ -107,6 +107,7 @@ export function SiteFooter() {
         { label: 'Speak at Peers Global', href: '/events/speak' },
         { label: 'Speakers & Jury', href: '/speakers-jury' },
         { label: 'Peer Relationships & Wins', href: '/peer-relationships' },
+        { label: 'Speed Networking', href: '/speed-networking' },
         { label: 'Awards & Recognition', href: '/awards' },
         { label: 'Podcast & Media', href: '/media' },
         { label: 'Vyapaar Jagat TV', href: 'https://www.youtube.com/@VyapaarJagatTV', external: true },
@@ -143,7 +144,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-3.5 max-w-2xl text-left items-start">
             {/* Eyebrow */}
             <div className="flex items-center">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 FINAL CALL
               </span>
             </div>
@@ -256,7 +257,7 @@ export function SiteFooter() {
               aria-label="Follow Peers Global on Facebook"
               className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="facebook" size={32} />
+              <SocialAnimatedIcon platform="facebook" size={38} />
             </a>
 
             {/* YouTube */}
@@ -267,7 +268,7 @@ export function SiteFooter() {
               aria-label="Subscribe to Peers Global on YouTube"
               className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="youtube" size={32} />
+              <SocialAnimatedIcon platform="youtube" size={38} />
             </a>
 
             {/* LinkedIn */}
@@ -278,7 +279,7 @@ export function SiteFooter() {
               aria-label="Connect with Peers Global on LinkedIn"
               className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="linkedin" size={32} />
+              <SocialAnimatedIcon platform="linkedin" size={38} />
             </a>
 
             {/* Instagram */}
@@ -289,7 +290,7 @@ export function SiteFooter() {
               aria-label="Follow Peers Global on Instagram"
               className="inline-flex items-center justify-center transition-transform hover:scale-110"
             >
-              <SocialAnimatedIcon platform="instagram" size={32} />
+              <SocialAnimatedIcon platform="instagram" size={38} />
             </a>
           </div>
         </div>

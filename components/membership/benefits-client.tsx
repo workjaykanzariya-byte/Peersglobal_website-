@@ -308,7 +308,7 @@ export function BenefitsClient() {
           
           <div className="text-left max-w-3xl space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 ANNUAL CALENDAR
               </span>
             </div>
@@ -392,7 +392,7 @@ export function BenefitsClient() {
 
           <div className="text-left max-w-3xl space-y-2">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 GROWTH &amp; WISDOM
               </span>
             </div>
@@ -518,7 +518,7 @@ export function BenefitsClient() {
           
           <div className="text-left max-w-3xl space-y-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 MEDIA ECOSYSTEM
               </span>
             </div>
@@ -566,7 +566,7 @@ export function BenefitsClient() {
             <div className="p-7 rounded-3xl !bg-[linear-gradient(135deg,rgb(6,17,44)_0%,rgb(19,7,31)_50%,rgb(38,5,19)_100%)] text-white shadow-xl border border-white/10 relative overflow-hidden flex flex-col justify-between space-y-4">
               <div className="absolute -top-10 -right-10 size-40 rounded-full bg-linear-to-br from-[#38BDF8]/20 via-[#818CF8]/20 to-[#FB7185]/20 blur-xl pointer-events-none" />
               <div className="space-y-2 relative z-10">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] bg-linear-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                <span className="pg-section-eyebrow bg-linear-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                   THE PURPOSE
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold text-white">Known for Meaning</h3>
@@ -593,7 +593,7 @@ export function BenefitsClient() {
           <div className="space-y-8">
             <div className="text-left max-w-3xl space-y-2">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   BELONGING
                 </span>
               </div>
@@ -681,7 +681,7 @@ export function BenefitsClient() {
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-8 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] bg-linear-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                  <span className="pg-section-eyebrow bg-linear-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                     RECOGNITION &amp; LEADERSHIP
                   </span>
                 </div>
@@ -747,7 +747,7 @@ export function BenefitsClient() {
           {/* Part A: The LSR Growth Model */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="mb-1">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 The Core Engine
               </span>
             </div>
@@ -906,7 +906,7 @@ export function BenefitsClient() {
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-slate-200/80 shadow-2xs">
                   <span className="size-1.5 rounded-full bg-linear-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185]" />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     Mindset Shift
                   </span>
                 </div>
@@ -943,7 +943,7 @@ export function BenefitsClient() {
 
               <div className="relative z-10 space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] bg-linear-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
+                  <span className="pg-section-eyebrow bg-linear-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
                     INDIVIDUAL JOURNEYS
                   </span>
                 </div>

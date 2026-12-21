@@ -277,7 +277,7 @@ export function ContactPageClient() {
 
                 {/* Eyebrow without dash bar */}
                 <div className="flex items-center gap-2.5 mb-4">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     DIRECT HUMAN SECRETARIAT
                   </span>
                 </div>
@@ -448,7 +448,7 @@ export function ContactPageClient() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col items-center text-center space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 INTELLIGENT HUMAN ROUTING
               </span>
             </div>
@@ -544,7 +544,7 @@ export function ContactPageClient() {
           {/* Section Header */}
           <div className="flex flex-col items-center text-center space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 DIRECT DESK TRANSMISSION
               </span>
             </div>
@@ -677,7 +677,7 @@ export function ContactPageClient() {
             <div className="space-y-6">
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                  <span className="pg-section-eyebrow brand-gradient-text">
                     OPEN DOORS
                   </span>
                 </div>
@@ -750,7 +750,7 @@ export function ContactPageClient() {
           <div className="p-8 sm:p-12 rounded-3xl bg-[#FAFBFD] border border-slate-200/90 max-w-4xl mx-auto space-y-6 shadow-xs">
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   FORMAL GOVERNANCE
                 </span>
               </div>
@@ -789,7 +789,7 @@ export function ContactPageClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-slate-200/60">
             <div className="max-w-2xl space-y-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   Verified Digital Presence
                 </span>
               </div>
@@ -837,8 +837,10 @@ export function ContactPageClient() {
                       ) ? (
                         <SocialAnimatedIcon
                           platform={soc.name.toLowerCase() as SocialPlatform}
-                          size={32}
+                          size={38}
                         />
+                      ) : soc.name.startsWith('X') ? (
+                        <SocialAnimatedIcon platform="x" size={38} />
                       ) : (
                         <span className={`inline-block w-2.5 h-2.5 rounded-full bg-gradient-to-tr ${soc.iconColor}`} />
                       )}
@@ -915,7 +917,7 @@ export function ContactPageClient() {
             {/* Left Column: Heading, Ethos & Punchline */}
             <div className="lg:col-span-7 flex flex-col items-start space-y-3.5">
               <div className="inline-flex items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   WE ARE LISTENING
                 </span>
               </div>

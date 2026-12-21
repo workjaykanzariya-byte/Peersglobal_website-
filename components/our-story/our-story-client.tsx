@@ -140,7 +140,7 @@ export function OurStoryClient() {
               {/* Eyebrow Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-900/60 via-indigo-900/50 to-rose-900/60 backdrop-blur-md border border-white/20 shadow-lg">
                 <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] animate-pulse" />
-                <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
+                <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
                   OUR STORY &amp; FOUNDATION
                 </span>
               </div>
@@ -283,7 +283,7 @@ export function OurStoryClient() {
             {/* Left Column */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   BEFORE THERE WAS A COMMUNITY
                 </span>
               </div>
@@ -362,7 +362,7 @@ export function OurStoryClient() {
                 </div>
 
                 <div className="relative z-10 space-y-3">
-                  <span className="text-xs font-mono uppercase tracking-widest bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent font-extrabold block">
+                  <span className="pg-section-eyebrow font-mono bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent font-extrabold block">
                     THE STARTING POINT
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-serif font-bold leading-snug">
@@ -400,7 +400,7 @@ export function OurStoryClient() {
             {/* Left Box: The Story Nobody Would Publish */}
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE REAL HUMAN STORIES
                 </span>
               </div>
@@ -437,7 +437,7 @@ export function OurStoryClient() {
             {/* Right Box: Why A Community? */}
             <div id="why-a-community" className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   BEYOND PLATFORMS
                 </span>
               </div>
@@ -515,7 +515,7 @@ export function OurStoryClient() {
             {/* Left: Why Peers? */}
             <div className="lg:col-span-5 space-y-6">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE WORD MATTERED
                 </span>
               </div>
@@ -557,7 +557,7 @@ export function OurStoryClient() {
             {/* Right: What We Built */}
             <div id="what-we-built" className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE ARCHITECTURE
                 </span>
               </div>
@@ -627,7 +627,7 @@ export function OurStoryClient() {
           
           <div className="max-w-3xl space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+              <span className="pg-section-eyebrow brand-gradient-text">
                 ACCURATE MEMORY &amp; MILESTONES
               </span>
             </div>
@@ -703,7 +703,7 @@ export function OurStoryClient() {
             {/* Where We Are Now */}
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   CURRENT REALITY
                 </span>
               </div>
@@ -743,7 +743,7 @@ export function OurStoryClient() {
             {/* What We Are Building Toward */}
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] brand-gradient-text">
+                <span className="pg-section-eyebrow brand-gradient-text">
                   THE HORIZON
                 </span>
               </div>
