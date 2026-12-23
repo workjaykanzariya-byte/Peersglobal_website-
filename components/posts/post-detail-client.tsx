@@ -77,7 +77,7 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
         <header className="max-w-[820px] mx-auto px-4 sm:px-6 text-center space-y-5">
           <Link
             href={`/posts/category/${post.category.slug}`}
-            className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1D4ED8] hover:bg-blue-100 transition-colors"
+            className="pg-section-eyebrow brand-gradient-text hover:opacity-80 transition-opacity"
           >
             {post.category.name}
           </Link>
