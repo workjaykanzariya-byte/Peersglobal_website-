@@ -94,8 +94,6 @@ export function PostDetailClient({ post, related }: { post: PostItem; related: P
 
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-slate-500 pt-1">
             <span>{formatDate(post.published_at)}</span>
-            <span>·</span>
-            <span>{post.reading_time_minutes} min read</span>
           </div>
         </header>
 

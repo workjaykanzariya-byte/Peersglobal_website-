@@ -71,7 +71,6 @@ export function PostCard({ post }: { post: PostItem }) {
         <p className="text-[12px] font-medium text-slate-500">
           {post.category.name}
           {shortDate ? `, ${shortDate}` : ''}
-          {post.reading_time_minutes ? `, ${post.reading_time_minutes} min read` : ''}
         </p>
 
         <h3 className="text-[18px] leading-[25px] font-medium text-[#0F172A] line-clamp-2 group-hover:text-[#1D4ED8] transition-colors">
