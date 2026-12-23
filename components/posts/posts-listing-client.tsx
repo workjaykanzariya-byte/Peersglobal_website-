@@ -230,9 +230,6 @@ export function PostsListingClient({
                     {formatShortDate(featurePost.published_at)
                       ? `, ${formatShortDate(featurePost.published_at)}`
                       : ''}
-                    {featurePost.reading_time_minutes
-                      ? `, ${featurePost.reading_time_minutes} min read`
-                      : ''}
                   </p>
 
                   <h2 className="text-2xl sm:text-[32px] sm:leading-[38px] font-medium tracking-[-0.6px] text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
