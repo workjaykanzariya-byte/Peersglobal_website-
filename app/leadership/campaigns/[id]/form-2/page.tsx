@@ -13,8 +13,8 @@ export default async function Form2CampaignRedirectPage({ params, searchParams }
   const nominationId = resolvedSearch.nomination || resolvedSearch.id || resolvedSearch.candidate || ''
 
   if (nominationId) {
-    redirect(`https://peersunity.com/leadership/form-2/${encodeURIComponent(nominationId)}`)
+    redirect(`https://unity.peersglobal.com/leadership/form-2/${encodeURIComponent(nominationId)}`)
   }
 
-  redirect('https://peersunity.com/leadership/form-2')
+  redirect('https://unity.peersglobal.com/leadership/form-2')
 }

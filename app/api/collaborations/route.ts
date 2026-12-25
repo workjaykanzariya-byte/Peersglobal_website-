@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import pool from '@/lib/db'
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://peersunity.com'
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://unity.peersglobal.com'
 
 export interface CollaborationStory {
   id: string | number

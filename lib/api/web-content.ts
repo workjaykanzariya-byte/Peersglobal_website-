@@ -4,7 +4,7 @@
  * Connects to Unity App backend REST APIs (Dev Server first, then Production).
  */
 
-const RAW_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://peersunity.com'
+const RAW_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://unity.peersglobal.com'
 const BASE_URL = RAW_BASE_URL.replace(/\/+$/, '')
 
 export interface ApiGalleryPhoto {
@@ -96,7 +96,7 @@ export function resolveImageUrl(imagePath?: string): string {
   if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
     return imagePath
   }
-  const prefix = BASE_URL || 'https://peersunity.com'
+  const prefix = BASE_URL || 'https://unity.peersglobal.com'
   return `${prefix}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`
 }
 

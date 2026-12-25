@@ -16,7 +16,10 @@ export interface SuccessStory {
   createdAt?: string;
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://peersunity.com';
+import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
+
+const PRODUCTION_UNITY_ORIGIN = 'https://unity.peersglobal.com'
+const API_BASE_URL = UNITY_API_ORIGIN || PRODUCTION_UNITY_ORIGIN
 
 // Extract YouTube Video ID from any standard format
 export function extractYoutubeId(url?: string): string | null {
@@ -277,16 +280,20 @@ export const FALLBACK_STORIES: SuccessStory[] = [
 // Fetch active success stories with multi-level endpoint resilience
 export async function fetchSuccessStories(limit = 0): Promise<SuccessStory[]> {
   const query = limit > 0 ? `?limit=${limit}` : `?limit=200`;
-  const endpoints = [
-    // 1. Next.js internal proxy route
-    `/api/web-success-stories${query}`,
-    // 2. Production or custom backend URL
-    `${API_BASE_URL}/api/v1/web/success-stories${query}`,
-    // 3. Alternative route prefix
-    `${API_BASE_URL}/api/v1/web-success-stories${query}`,
-    // 4. Local dev backend fallback
-    `http://localhost:8000/api/v1/web/success-stories${query}`,
-  ];
+  const endpoints = Array.from(
+    new Set([
+      // 1. Next.js internal proxy route
+      `/api/web-success-stories${query}`,
+      // 2. Configured Unity API origin
+      `${API_BASE_URL}/api/v1/web/success-stories${query}`,
+      `${API_BASE_URL}/api/v1/web-success-stories${query}`,
+      // 3. Production Unity API fallback
+      `${PRODUCTION_UNITY_ORIGIN}/api/v1/web/success-stories${query}`,
+      `${PRODUCTION_UNITY_ORIGIN}/api/v1/web-success-stories${query}`,
+      // 4. Local dev backend fallback
+      `http://localhost:8000/api/v1/web/success-stories${query}`,
+    ])
+  )
 
   for (const endpoint of endpoints) {
     try {

@@ -633,15 +633,7 @@ export function SuccessStoryClient() {
               </div>
 
               {/* Dedicated Video Title Section Above Player */}
-              <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200/60 inline-flex items-center gap-1.5">
-                    <Play className="w-2.5 h-2.5 fill-current" />
-                    Video Case Study
-                  </span>
-                  <span className="text-slate-300">•</span>
-                  <span className="text-[11px] text-slate-500 font-medium">Watch Full Story</span>
-                </div>
+              <div className="pt-2 border-t border-slate-100">
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-950 leading-snug">
                   {resolveVideoTitle(selectedVideo)}
                 </h3>

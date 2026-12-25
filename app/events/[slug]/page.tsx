@@ -10,7 +10,7 @@ async function fetchEventDetails(slug: string): Promise<EventDetailData | null> 
 
   // 1. Fetch live from Unity backend API
   try {
-    const res = await fetch(`https://peersunity.com/api/v1/events/all?status=all`, {
+    const res = await fetch(`https://unity.peersglobal.com/api/v1/events/all?status=all`, {
       headers: { Accept: 'application/json' },
       cache: 'no-store',
     })

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { INITIAL_PAGE_MEDIA, PageMediaItem } from '@/lib/page-media-config'
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://peersunity.com'
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://unity.peersglobal.com'
 
 // In-memory cache for fast local persistence
 let localCache: PageMediaItem[] = [...INITIAL_PAGE_MEDIA]
