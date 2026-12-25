@@ -245,11 +245,11 @@ export const IN_MEMORY_VOTES: VoterEndorsement[] = [
 // In-memory OTP storage for rapid response & test reliability
 const memoryOtpStore: Record<string, { code: string; expiresAt: number }> = {}
 
-// Cache of remote candidates fetched from peersunity.com
+// Cache of remote candidates fetched from unity.peersglobal.com
 let remoteCandidatesCache: { candidates: CandidateProfile[]; expiresAt: number } | null = null
 
 /**
- * Fetch candidates live from peersunity.com backend
+ * Fetch candidates live from unity.peersglobal.com backend
  */
 export async function fetchRemoteCandidates(): Promise<CandidateProfile[]> {
   if (remoteCandidatesCache && remoteCandidatesCache.expiresAt > Date.now()) {
@@ -259,7 +259,7 @@ export async function fetchRemoteCandidates(): Promise<CandidateProfile[]> {
   const results: CandidateProfile[] = []
 
   try {
-    const baseUrls = ['https://peersunity.com/api/v1/leadership']
+    const baseUrls = ['https://unity.peersglobal.com/api/v1/leadership']
 
     for (const baseUrl of baseUrls) {
       try {
@@ -320,7 +320,7 @@ export async function fetchRemoteCandidates(): Promise<CandidateProfile[]> {
 
 /**
  * Find candidate by email across:
- * 1. Remote peersunity.com backend
+ * 1. Remote unity.peersglobal.com backend
  * 2. KNOWN_CANDIDATES catalog
  * 3. public.web_nominations table
  * 4. public.web_votes table

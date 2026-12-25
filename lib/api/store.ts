@@ -96,7 +96,7 @@ export interface StoreProductsResponse {
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_STORE_API_BASE_URL ||
   process.env.NEXT_PUBLIC_API_BASE_URL ||
-  'https://peersunity.com';
+  'https://unity.peersglobal.com';
 
 const API_VERSION_BASE = `${API_BASE_URL.replace(/\/+$/, '')}/api/v1`;
 
@@ -107,7 +107,7 @@ const DEFAULT_HEADERS = {
 
 /**
  * Resolves relative store image paths (e.g. /storage/store/products/...) to absolute URLs
- * using the backend API host (https://peersunity.com).
+ * using the backend API host (https://unity.peersglobal.com).
  */
 export function resolveStoreImageUrl(imagePath?: string | null): string {
   if (!imagePath) return '';
@@ -124,7 +124,7 @@ export function resolveStoreImageUrl(imagePath?: string | null): string {
   const base =
     process.env.NEXT_PUBLIC_STORE_API_BASE_URL ||
     process.env.NEXT_PUBLIC_API_BASE_URL ||
-    'https://peersunity.com';
+    'https://unity.peersglobal.com';
   return `${base.replace(/\/+$/, '')}${clean}`;
 }
 

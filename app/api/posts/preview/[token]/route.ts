@@ -11,7 +11,7 @@ export async function GET(
     const { token } = await params
     const origins = Array.from(
       new Set([
-        ...(UNITY_API_ORIGIN === 'https://peersunity.com'
+        ...(UNITY_API_ORIGIN === 'https://unity.peersglobal.com'
           ? ['https://unity.peersglobal.com', UNITY_API_ORIGIN]
           : [UNITY_API_ORIGIN, 'https://unity.peersglobal.com']),
       ])

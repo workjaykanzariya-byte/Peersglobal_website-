@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://peersunity.com';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://unity.peersglobal.com';
 const MEMBERS_TOKEN =
   process.env.NEXT_PUBLIC_MEMBERS_API_TOKEN ||
   '302|cO0VMR2dmr9j8c3JtIU9dfkuZfSfvzaCCF1GVxJAdc6fdd2d';
@@ -164,7 +164,7 @@ function normalizeProfile(profile: PeerMemberProfile): PeerMemberProfile {
 
 /**
  * Fetch all members — used for directory listings and circle rosters.
- * Uses cache: 'no-store' to always load live data from peersunity.com.
+ * Uses cache: 'no-store' to always load live data from unity.peersglobal.com.
  */
 export async function getAllMembers(): Promise<PeerMemberProfile[]> {
   try {

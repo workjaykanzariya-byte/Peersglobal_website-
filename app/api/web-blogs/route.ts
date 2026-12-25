@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://peersunity.com'
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://unity.peersglobal.com'
 
 export async function GET() {
   try {

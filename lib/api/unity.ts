@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://peersunity.com';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://unity.peersglobal.com';
 const MEMBERS_TOKEN = process.env.NEXT_PUBLIC_MEMBERS_API_TOKEN || '302|cO0VMR2dmr9j8c3JtIU9dfkuZfSfvzaCCF1GVxJAdc6fdd2d';
 
 // ==========================================
@@ -55,7 +55,7 @@ export async function fetchEvents(status: 'all' | 'upcoming' | 'live' | 'today' 
   try {
     let apiEvents: PeerEvent[] = [];
 
-    // 1. Fetch directly from live Unity backend API (peersunity.com/api/v1/events/all)
+    // 1. Fetch directly from live Unity backend API (unity.peersglobal.com/api/v1/events/all)
     try {
       const res = await fetch(`${API_BASE_URL}/api/v1/events/all?status=${status}`, {
         headers: { Accept: 'application/json' },
@@ -120,7 +120,7 @@ export async function fetchEvents(status: 'all' | 'upcoming' | 'live' | 'today' 
           formatted_start_at: '24 Sep 2026 06:00 AM',
           status: 'upcoming',
           registered_count: 42,
-          image_url: 'https://peersunity.com/api/v1/files/019fea4e-54a0-730d-abf6-06c9209de791',
+          image_url: 'https://unity.peersglobal.com/api/v1/files/019fea4e-54a0-730d-abf6-06c9209de791',
           location: 'Renaissance by Marriott Ahmedabad Hotel, Ahmedabad, Gujarat',
           meeting_link: null,
           circle: {
@@ -143,7 +143,7 @@ export async function fetchEvents(status: 'all' | 'upcoming' | 'live' | 'today' 
           formatted_start_at: '01 Oct 2026 08:00 AM',
           status: 'upcoming',
           registered_count: 58,
-          image_url: 'https://peersunity.com/api/v1/files/019fea49-0960-7314-ba7d-681a20e47cdd',
+          image_url: 'https://unity.peersglobal.com/api/v1/files/019fea49-0960-7314-ba7d-681a20e47cdd',
           location: 'Fortune Select SG Highway, Ahmedabad - Member ITC Hotels’ Group, Ahmedabad, Gujarat',
           meeting_link: null,
           circle: {

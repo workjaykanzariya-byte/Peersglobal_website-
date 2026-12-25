@@ -5,10 +5,10 @@ import { EVENTS, EventRecord } from '@/lib/data/events'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
-const UNITY_API_URL = 'https://peersunity.com/api/v1/events/all?status=upcoming'
+const UNITY_API_URL = 'https://unity.peersglobal.com/api/v1/events/all?status=upcoming'
 
 export async function GET() {
-  // 1. Try fetching live upcoming events from https://peersunity.com/api/v1/events/all?status=upcoming
+  // 1. Try fetching live upcoming events from https://unity.peersglobal.com/api/v1/events/all?status=upcoming
   try {
     const remoteRes = await fetch(UNITY_API_URL, {
       headers: {
