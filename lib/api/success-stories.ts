@@ -277,21 +277,25 @@ export const FALLBACK_STORIES: SuccessStory[] = [
   },
 ];
 
-// Fetch active success stories with multi-level endpoint resilience
-export async function fetchSuccessStories(limit = 0): Promise<SuccessStory[]> {
+// Fetch active success stories + total count with multi-level endpoint resilience
+export async function fetchSuccessStoriesWithCount(
+  limit = 0
+): Promise<{ stories: SuccessStory[]; totalCount: number }> {
   const query = limit > 0 ? `?limit=${limit}` : `?limit=200`;
   const endpoints = Array.from(
     new Set([
       // 1. Next.js internal proxy route
       `/api/web-success-stories${query}`,
-      // 2. Configured Unity API origin
-      `${API_BASE_URL}/api/v1/web/success-stories${query}`,
+      // 2. Configured Unity API origin (official homepage-media endpoint + alias)
+      `${API_BASE_URL}/api/v1/web/homepage-media/success-stories${query}`,
       `${API_BASE_URL}/api/v1/web-success-stories${query}`,
+      `${API_BASE_URL}/api/v1/web/success-stories${query}`,
       // 3. Production Unity API fallback
-      `${PRODUCTION_UNITY_ORIGIN}/api/v1/web/success-stories${query}`,
+      `${PRODUCTION_UNITY_ORIGIN}/api/v1/web/homepage-media/success-stories${query}`,
       `${PRODUCTION_UNITY_ORIGIN}/api/v1/web-success-stories${query}`,
+      `${PRODUCTION_UNITY_ORIGIN}/api/v1/web/success-stories${query}`,
       // 4. Local dev backend fallback
-      `http://localhost:8000/api/v1/web/success-stories${query}`,
+      `http://localhost:8000/api/v1/web/homepage-media/success-stories${query}`,
     ])
   )
 
@@ -318,7 +322,18 @@ export async function fetchSuccessStories(limit = 0): Promise<SuccessStory[]> {
             .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
           if (stories.length > 0) {
-            return limit > 0 ? stories.slice(0, limit) : stories;
+            const totalCount =
+              typeof json.totalCount === 'number'
+                ? json.totalCount
+                : typeof json.total === 'number'
+                ? json.total
+                : typeof json.count === 'number'
+                ? Math.max(json.count, stories.length)
+                : stories.length;
+            return {
+              stories: limit > 0 ? stories.slice(0, limit) : stories,
+              totalCount,
+            };
           }
         }
       }
@@ -328,5 +343,12 @@ export async function fetchSuccessStories(limit = 0): Promise<SuccessStory[]> {
   }
 
   // Gracefully fallback to curated leader stories
-  return limit > 0 ? FALLBACK_STORIES.slice(0, limit) : FALLBACK_STORIES;
+  const fallback = limit > 0 ? FALLBACK_STORIES.slice(0, limit) : FALLBACK_STORIES;
+  return { stories: fallback, totalCount: FALLBACK_STORIES.length };
+}
+
+// Fetch active success stories with multi-level endpoint resilience
+export async function fetchSuccessStories(limit = 0): Promise<SuccessStory[]> {
+  const { stories } = await fetchSuccessStoriesWithCount(limit);
+  return stories;
 }

@@ -23,8 +23,9 @@ export async function GET(req: Request) {
   const candidateUrls: string[] = [];
   for (const origin of getCandidateOrigins()) {
     candidateUrls.push(
-      `${origin}/api/v1/web/success-stories?limit=${limit}`,
-      `${origin}/api/v1/web-success-stories?limit=${limit}`
+      `${origin}/api/v1/web/homepage-media/success-stories`,
+      `${origin}/api/v1/web-success-stories`,
+      `${origin}/api/v1/web/success-stories`
     );
   }
   candidateUrls.push(
@@ -56,9 +57,16 @@ export async function GET(req: Request) {
 
           if (parsed.length > 0) {
             localMemoryCache = parsed;
+            const totalCount =
+              typeof json.total === 'number'
+                ? json.total
+                : typeof json.count === 'number'
+                ? Math.max(json.count, parsed.length)
+                : parsed.length;
             return NextResponse.json({
               success: true,
-              count: parsed.length,
+              count: totalCount,
+              totalCount,
               source: 'backend-api',
               data: isAll ? parsed : parsed.slice(0, limit),
             });

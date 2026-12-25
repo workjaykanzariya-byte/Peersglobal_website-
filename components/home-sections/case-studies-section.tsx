@@ -14,7 +14,7 @@ import {
   Award,
 } from 'lucide-react'
 import {
-  fetchSuccessStories,
+  fetchSuccessStoriesWithCount,
   SuccessStory,
   FALLBACK_STORIES,
   buildYoutubeEmbedUrl,
@@ -22,6 +22,7 @@ import {
 
 export function CaseStudiesSection() {
   const [stories, setStories] = useState<SuccessStory[]>(FALLBACK_STORIES)
+  const [totalStoriesCount, setTotalStoriesCount] = useState<number>(FALLBACK_STORIES.length)
   const [loading, setLoading] = useState(true)
   const [selectedStory, setSelectedStory] = useState<SuccessStory | null>(null)
   const [activeStoryIndex, setActiveStoryIndex] = useState<number>(0)
@@ -30,9 +31,10 @@ export function CaseStudiesSection() {
     let isMounted = true
     async function loadStories() {
       try {
-        const data = await fetchSuccessStories(12)
+        const { stories: data, totalCount } = await fetchSuccessStoriesWithCount(12)
         if (isMounted && Array.isArray(data) && data.length > 0) {
           setStories(data)
+          setTotalStoriesCount(totalCount)
         }
       } catch (err) {
         console.warn('Failed to load dynamic success stories, using fallback:', err)
@@ -139,12 +141,12 @@ export function CaseStudiesSection() {
           {/* Center Content Box (Figma specification) */}
           <div className="col-span-4 flex flex-col items-center text-center px-4 z-10">
             <p className="pg-section-eyebrow brand-gradient-text mb-4">
-              Verified Member Case Studies
+              Verified Members Success Stories
             </p>
 
             {/* Stat */}
             <h2 className="text-6xl sm:text-7xl font-bold tracking-tight text-slate-900 leading-none mb-3">
-              <span>25,000</span>
+              <span>{totalStoriesCount.toLocaleString('en-IN')}</span>
               <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-rose-600 bg-clip-text text-transparent font-extrabold ml-1">
                 +
               </span>
@@ -227,12 +229,11 @@ export function CaseStudiesSection() {
 
           {/* Center Copy */}
           <div className="flex flex-col items-center text-center py-8 px-4 max-w-lg">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              Verified Member Case Studies
-            </span>
+            <p className="pg-section-eyebrow brand-gradient-text mb-3">
+              Verified Members Success Stories
+            </p>
             <p className="text-5xl sm:text-6xl font-extrabold text-slate-900 tracking-tight mb-2">
-              <span>25,000</span>
+              <span>{totalStoriesCount.toLocaleString('en-IN')}</span>
               <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-rose-600 bg-clip-text text-transparent font-black ml-1">
                 +
               </span>
