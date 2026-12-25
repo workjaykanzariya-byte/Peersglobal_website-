@@ -77,11 +77,18 @@ async function fetchTableCountFromDb(
   }
 }
 
-async function fetchStatCount(path: string): Promise<number | null> {
+const PRODUCTION_UNITY_ORIGIN = 'https://unity.peersglobal.com'
+
+function getMetricOrigins(): string[] {
+  const list = [UNITY_API_ORIGIN, PRODUCTION_UNITY_ORIGIN].filter(Boolean)
+  return Array.from(new Set(list))
+}
+
+async function fetchStatCount(origin: string, path: string): Promise<number | null> {
   try {
     const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 3500)
-    const res = await fetch(`${UNITY_API_ORIGIN}${path}`, {
+    const timeoutId = setTimeout(() => controller.abort(), 4500)
+    const res = await fetch(`${origin}${path}`, {
       method: 'GET',
       headers: { Accept: 'application/json' },
       signal: controller.signal,
@@ -115,37 +122,40 @@ export async function GET() {
     source: 'fallback',
   }
 
-  // 1. Fetch all 5 dedicated public stats endpoints + ecosystem-metrics in parallel
-  const [lifeImpactsApi, peersApi, citiesApi, meetingsApi, dealsApi] = await Promise.all([
-    fetchStatCount('/api/v1/public/stats/life-impacts-count'),
-    fetchStatCount('/api/v1/public/stats/peers-count'),
-    fetchStatCount('/api/v1/public/stats/cities-count'),
-    fetchStatCount('/api/v1/public/stats/p2p-meetings-count'),
-    fetchStatCount('/api/v1/public/stats/business-deals-count'),
-  ])
+  // 1. Fetch from configured Unity API origin, falling back to production unity.peersglobal.com
+  const origins = getMetricOrigins()
 
-  const candidateUrls = [
-    `${UNITY_API_ORIGIN}/api/v1/public/ecosystem-metrics`,
-    `${UNITY_API_ORIGIN}/api/v1/web/ecosystem-metrics`,
-  ]
+  for (const origin of origins) {
+    const candidateUrls = [
+      `${origin}/api/v1/public/ecosystem-metrics`,
+      `${origin}/api/v1/web/ecosystem-metrics`,
+    ]
 
-  for (const url of candidateUrls) {
-    try {
-      const controller = new AbortController()
-      const timeoutId = setTimeout(() => controller.abort(), 3500)
+    for (const url of candidateUrls) {
+      try {
+        const controller = new AbortController()
+        const timeoutId = setTimeout(() => controller.abort(), 5000)
 
-      const res = await fetch(url, {
-        method: 'GET',
-        headers: { Accept: 'application/json' },
-        signal: controller.signal,
-        cache: 'no-store',
-      }).finally(() => clearTimeout(timeoutId))
+        const res = await fetch(url, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          signal: controller.signal,
+          cache: 'no-store',
+        }).finally(() => clearTimeout(timeoutId))
 
-      if (res.ok) {
+        if (!res.ok) continue
         const json = await res.json()
         const data = json.data || json
 
         if (data && typeof data === 'object') {
+          const [lifeImpactsApi, peersApi, citiesApi, meetingsApi, dealsApi] = await Promise.all([
+            fetchStatCount(origin, '/api/v1/public/stats/life-impacts-count'),
+            fetchStatCount(origin, '/api/v1/public/stats/peers-count'),
+            fetchStatCount(origin, '/api/v1/public/stats/cities-count'),
+            fetchStatCount(origin, '/api/v1/public/stats/p2p-meetings-count'),
+            fetchStatCount(origin, '/api/v1/public/stats/business-deals-count'),
+          ])
+
           const lifeImpacted = parseMetricField(
             lifeImpactsApi ?? data.life_impacted ?? data.lifeImpacted ?? data.liveImpacts ?? data.impactsCount,
             'Life impacted',
@@ -225,9 +235,9 @@ export async function GET() {
             }
           )
         }
+      } catch {
+        // Continue to next URL or origin
       }
-    } catch {
-      // Continue to next URL or DB fallback
     }
   }
 
@@ -318,7 +328,7 @@ export async function GET() {
     },
     {
       headers: {
-        'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
+        'Cache-Control': 'no-store',
       },
     }
   )
