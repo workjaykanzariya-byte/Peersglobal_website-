@@ -127,13 +127,6 @@ export function VoteClient({
             <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-[#E11D48]/5 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase">
-                <span className="h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
-                <span className="brand-gradient-text">
-                  OFFICIAL PUBLIC VOTING BOOTH
-                </span>
-              </div>
-
               <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-slate-900 leading-tight">
                 Cast Your Vote: <span className="brand-gradient-text">{campaign.name}</span>
               </h1>

@@ -4,7 +4,7 @@ import { ChevronLeft } from 'lucide-react'
 import { ResultsView } from '@/components/leadership/elections/results-view'
 
 export const metadata: Metadata = {
-  title: 'Candidate Private Results Portal | Peers Global',
+  title: 'Candidate Private Results Portal',
   description: 'Confidential candidate live results tracking and voting analytics.',
 }
 

@@ -11,6 +11,7 @@ export interface EcosystemStatItem {
 export interface EcosystemStatsData {
   lifeImpacted: EcosystemStatItem
   peers: EcosystemStatItem
+  circles: EcosystemStatItem
   leaders: EcosystemStatItem
   peerToPeerMeetings: EcosystemStatItem
   collaborationStories: EcosystemStatItem
@@ -25,6 +26,7 @@ export interface EcosystemStatsData {
 const DEFAULT_STATS: EcosystemStatsData = {
   lifeImpacted: { value: '0', label: 'Life impacted', raw: 0 },
   peers: { value: '0', label: 'Peers', raw: 0 },
+  circles: { value: '41+', label: 'Circles', raw: 41 },
   leaders: { value: '0', label: 'Leaders', raw: 0 },
   peerToPeerMeetings: { value: '0', label: 'Peer to Peer meetings', raw: 0 },
   collaborationStories: { value: '5000+', label: 'Collaboration stories', raw: 5000 },
@@ -70,6 +72,7 @@ export function useEcosystemStats() {
           if (d) {
             const lifeImpacted = mapField(d.lifeImpacted ?? d.liveImpacts, 'Life impacted')
             const peers = mapField(d.peers, 'Peers')
+            const circles = mapField(d.circles, 'Circles', '41+', 41)
             const leaders = mapField(d.leaders, 'Leaders')
             const peerToPeerMeetings = mapField(d.peerToPeerMeetings, 'Peer to Peer meetings')
             const collaborationStories = mapField(
@@ -88,6 +91,7 @@ export function useEcosystemStats() {
             const result: EcosystemStatsData = {
               lifeImpacted,
               peers,
+              circles,
               leaders,
               peerToPeerMeetings,
               collaborationStories,

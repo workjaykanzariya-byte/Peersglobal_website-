@@ -56,7 +56,7 @@ export const TIERS: Tier[] = [
       'Full Unity platform access — directory, referrals, event calendar',
       'Member directory across 11 cities and 19 Circles',
       'All national conclaves and city mixers at member pricing',
-      'Eligibility to apply to any Circle with an open category seat',
+      'Eligibility to apply to a Peers Global Circle',
       'VyapaarJagat digital edition',
     ],
     excludes: [

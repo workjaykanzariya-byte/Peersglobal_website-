@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { InvestorsPageClient } from '@/components/investors/investors-page-client'
 
 export const metadata: Metadata = {
-  title: 'Investors | Peers Global',
+  title: 'Investors',
   description:
     'Peers Global — building the infrastructure for entrepreneurial collaboration. Investor information and enquiries.',
   keywords: [

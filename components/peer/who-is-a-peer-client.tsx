@@ -98,7 +98,7 @@ export function WhoIsAPeerClient() {
             </GalaxyButton>
 
             <GalaxyButton
-              href="https://peersunity.com/share?type=verify_and_enter"
+              href="https://unity.peersglobal.com/share?type=verify_and_enter"
               target="_blank"
               rel="noopener noreferrer"
               data-analytics="hero-become-a-peer"
@@ -807,7 +807,7 @@ export function WhoIsAPeerClient() {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <GalaxyButton
-              href="https://peersunity.com/share?type=verify_and_enter"
+              href="https://unity.peersglobal.com/share?type=verify_and_enter"
               target="_blank"
               rel="noopener noreferrer"
               data-analytics="peer-at-heart-become-peer"
@@ -819,7 +819,7 @@ export function WhoIsAPeerClient() {
             </GalaxyButton>
 
             <GalaxyButton
-              href="https://peersunity.com/share?type=explore_circles"
+              href="https://unity.peersglobal.com/share?type=explore_circles"
               target="_blank"
               rel="noopener noreferrer"
               data-analytics="peer-at-heart-find-circle"

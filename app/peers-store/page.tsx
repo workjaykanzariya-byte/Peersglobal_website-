@@ -9,7 +9,7 @@ import {
 } from '@/lib/api/store'
 
 export const metadata: Metadata = {
-  title: 'Peers Store — Official Merchandise & Regalia | Peers Global',
+  title: 'Peers Store — Official Merchandise & Regalia',
   description:
     'The official store of the Peers Global ecosystem: Heritage Lapel Pins, handcrafted leather folios, numbered commemorative coins, and founder growth toolkits redeemable via Peers Coin.',
   keywords: [

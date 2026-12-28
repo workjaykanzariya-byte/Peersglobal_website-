@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { CircleRolesClient } from '@/components/circle-roles/circle-roles-client'
 
 export const metadata: Metadata = {
-  title: 'Roles Inside a Circle | Peers Global',
+  title: 'Roles Inside a Circle',
   description:
     'Who runs a Peers Global Circle — the Founder, the Director, three committees, their Chairs and Leaders, and the Project Chairs.',
   keywords: [

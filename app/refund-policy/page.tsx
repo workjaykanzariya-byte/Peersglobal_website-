@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { RefundPolicyClient } from '@/components/legal/refund-policy-client'
 
 export const metadata: Metadata = {
-  title: 'Refund & Cancellation Policy | Peers Global',
+  title: 'Refund & Cancellation Policy',
   description:
     'Policy regarding membership fees, event tickets, category reservations, and duplicate transaction handling.',
   keywords: [

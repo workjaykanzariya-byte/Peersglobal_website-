@@ -846,7 +846,7 @@ export function PhilosophySection() {
             {/* Bottom-Right CTA */}
             <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-6 z-10">
               <Link
-                href="https://peersunity.com/share?type=verify_and_enter"
+                href="https://unity.peersglobal.com/share?type=verify_and_enter"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-[4px] bg-[#0078D4] hover:bg-[#006cbd] px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors shadow-md"
@@ -1240,7 +1240,7 @@ export function CirclesSection() {
 
           <div className="flex items-center gap-3 shrink-0">
             <Link
-              href="https://peersunity.com/share?type=explore_circles"
+              href="https://unity.peersglobal.com/share?type=explore_circles"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-[4px] bg-[#0078D4] hover:bg-[#006cbd] text-white font-semibold px-6 py-3 text-sm shadow-sm transition-all active:scale-[0.98]"
@@ -2962,7 +2962,7 @@ export function MasterclassesSection() {
 
           <div className="mt-7 sm:mt-8">
             <Link
-              href="/lsr-framework"
+              href="/life-impact-score"
               className="inline-flex items-center gap-2 rounded-full bg-black hover:bg-slate-800 text-white font-semibold px-8 py-3.5 text-sm sm:text-base shadow-md transition-all active:scale-[0.98]"
             >
               <span>Explore Meditations</span>
@@ -3269,7 +3269,7 @@ export function MasterclassesSection() {
             {/* Action Buttons */}
             <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
               <Link
-                href="/lsr-framework"
+                href="/life-impact-score"
                 className="inline-flex items-center gap-2 rounded-full bg-black hover:bg-slate-800 text-white font-semibold px-6 py-2.5 text-xs sm:text-sm shadow-sm transition-colors"
               >
                 <span>Listen to Full Series</span>
@@ -4390,7 +4390,7 @@ export function UniverseSection() {
     { title: 'Unity App', desc: 'The digital ecosystem platform', href: '/unity', icon: Smartphone },
     // { title: 'Events', desc: 'Meetings, conclaves and the global summit', href: '/events', icon: CalendarDays },
     { title: 'Media', desc: 'Stories, podcasts and publications', href: '/stories', icon: Play },
-    { title: 'Learning', desc: 'Masterclasses and actionable playbooks', href: '/lsr-framework', icon: BookOpen },
+    { title: 'Learning', desc: 'Masterclasses and actionable playbooks', href: '/learning', icon: BookOpen },
     { title: 'Opportunities', desc: 'Business, partnerships and markets', href: '/outcomes', icon: TrendingUp },
     { title: 'Impact', desc: 'The 1 Million Mission', href: '/outcomes', icon: Target },
   ]
@@ -4775,7 +4775,7 @@ export function EventsSection() {
     if (!detailModalEvent) return
     setRegStatus('loading')
     try {
-      const res = await fetch(`https://peersunity.com/api/v1/public/events/${detailModalEvent.slug}/occurrences/${detailModalEvent.slug}/register`, {
+      const res = await fetch(`https://unity.peersglobal.com/api/v1/public/events/${detailModalEvent.slug}/occurrences/${detailModalEvent.slug}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ ...regForm, source: 'visitor_web' }),

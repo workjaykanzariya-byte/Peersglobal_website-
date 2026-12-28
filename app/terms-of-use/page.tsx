@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { TermsOfUseClient } from '@/components/legal/terms-of-use-client'
 
 export const metadata: Metadata = {
-  title: 'Terms of Use | Peers Global',
+  title: 'Terms of Use',
   description:
     'Terms and legal conditions governing the use of Peers Global website, mobile applications, and digital platforms.',
   keywords: [

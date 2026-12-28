@@ -8,7 +8,7 @@ export function FloatingWhatsApp() {
 
   return (
     <div
-      className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 pointer-events-auto"
+      className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5 pointer-events-auto"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -34,7 +34,7 @@ export function FloatingWhatsApp() {
         rel="noopener noreferrer"
         aria-label={`Chat with Peers Global on WhatsApp at ${SITE.whatsappDisplay}`}
         title={`Chat with Peers Global on WhatsApp (${SITE.whatsappDisplay})`}
-        className="group relative flex size-12 sm:size-13 items-center justify-center rounded-full bg-gradient-to-tr from-[#128C7E] via-[#25D366] to-[#25D366] text-white shadow-[0_4px_20px_rgba(37,211,102,0.45)] hover:shadow-[0_8px_30px_rgba(37,211,102,0.65)] hover:scale-110 active:scale-95 transition-all duration-300 border border-white/30 cursor-pointer"
+        className="group relative flex size-10 sm:size-13 items-center justify-center rounded-full bg-gradient-to-tr from-[#128C7E] via-[#25D366] to-[#25D366] text-white opacity-90 hover:opacity-100 shadow-[0_4px_20px_rgba(37,211,102,0.45)] hover:shadow-[0_8px_30px_rgba(37,211,102,0.65)] hover:scale-110 active:scale-95 transition-all duration-300 border border-white/30 cursor-pointer"
       >
         {/* Subtle Ambient Pulse Ring */}
         <span
@@ -45,7 +45,7 @@ export function FloatingWhatsApp() {
 
         {/* WhatsApp Official Vector Icon */}
         <svg
-          className="relative size-6 sm:size-7 fill-white transition-transform duration-300 group-hover:scale-110 drop-shadow-sm"
+          className="relative size-5 sm:size-7 fill-white transition-transform duration-300 group-hover:scale-110 drop-shadow-sm"
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"

@@ -339,7 +339,7 @@ export function MeetingExperienceClient() {
                 <div className="relative z-10 pt-6 border-t border-white/10 flex items-center justify-between">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#38BDF8] to-[#FB7185] bg-clip-text text-transparent">The Peers Principle</p>
-                    <p className="text-xs text-slate-400">Consistency across 500+ Circles</p>
+                    <p className="text-xs text-slate-400">Consistency across 41+ Circles</p>
                   </div>
                   <GalaxyButton
                     href="/the-idea"

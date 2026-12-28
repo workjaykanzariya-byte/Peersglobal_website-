@@ -149,7 +149,7 @@ export function CommunityGuidelinesClient() {
                 </GalaxyButton>
 
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=verify_and_enter"
+                  href="https://unity.peersglobal.com/share?type=verify_and_enter"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="secondary"
@@ -410,7 +410,7 @@ export function CommunityGuidelinesClient() {
               </GalaxyButton>
 
               <GalaxyButton
-                href="https://peersunity.com/share?type=membership"
+                href="https://unity.peersglobal.com/share?type=membership"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="secondary"

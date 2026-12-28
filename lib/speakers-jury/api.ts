@@ -6,8 +6,8 @@ function getApiOrigins(): string[] {
   const configured = UNITY_API_ORIGIN
   const isDeadOrDefault =
     !configured ||
-    configured === 'https://peersunity.com' ||
-    configured === 'https://dev.peersunity.com'
+    configured === 'https://unity.peersglobal.com' ||
+    configured === 'https://dev.unity.peersglobal.com'
   const list = isDeadOrDefault
     ? [PRODUCTION_API_ORIGIN, configured]
     : [configured, PRODUCTION_API_ORIGIN]

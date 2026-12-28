@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { PeersCoinClient } from '@/components/currency/peers-coin-client'
 
 export const metadata: Metadata = {
-  title: 'Peers Coin — Token of Recognition | Peers Global',
+  title: 'Peers Coin — Token of Recognition',
   description:
     'Peers Coin is one way Peers Global recognises the spirit of contribution. Earned through verified peer collaboration, never purchased.',
   keywords: [

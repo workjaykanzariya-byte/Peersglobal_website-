@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ExecutiveDirectorClient } from '@/components/leadership/executive-director-client'
 
 export const metadata: Metadata = {
-  title: 'Executive Director | Peers Global',
+  title: 'Executive Director',
   description:
     'Executive Directors carry territory at Peers Global — Area, District, State and Country. Building Circles, developing leaders and growing an entrepreneurial ecosystem.',
   keywords: [

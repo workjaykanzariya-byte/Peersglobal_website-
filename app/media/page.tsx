@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PodcastMediaClient } from '@/components/media/podcast-media-client'
 
 export const metadata: Metadata = {
-  title: 'Podcast & Media | Peers Global',
+  title: 'Podcast & Media',
   description:
     'The Peers Global podcast, Vyapaar Jagat TV, Circle magazines and media coverage of the community.',
   keywords: [

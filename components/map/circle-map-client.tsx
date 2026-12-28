@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState, useMemo } from 'react'
 import Link from 'next/link'
@@ -250,7 +250,7 @@ export function CircleMapClient() {
               {/* CTAs */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=explore_circles"
+                  href="https://unity.peersglobal.com/share?type=explore_circles"
                   target="_blank"
                   rel="noopener noreferrer"
                   size="default"
@@ -271,9 +271,9 @@ export function CircleMapClient() {
               {/* Stat Band */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg pt-6 border-t border-white/15">
                 {[
-                  { icon: Building2, value: '500+', label: 'Live Circles' },
-                  { icon: MapPin, value: '45+', label: 'Active Cities' },
-                  { icon: Globe, value: '100%', label: 'Real Ground Data' },
+                  { icon: Building2, value: '41+', label: 'Live Circles' },
+                  { icon: MapPin, value: '41', label: 'Active Cities' },
+                  { icon: Globe, value: '5', label: 'Countries' },
                 ].map((s) => {
                   const Icon = s.icon
                   return (
@@ -349,113 +349,6 @@ export function CircleMapClient() {
               )
             })}
           </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 2: FIND YOUR CITY (CITY DIRECTORY WITH LIVE DATA PRINCIPLES)
-          ========================================================================= */}
-      <section className="py-16 sm:py-24 border-b border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-2">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="pg-section-eyebrow brand-gradient-text">
-                  CITY DIRECTORY
-                </span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">
-                Find Your City
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                A community becomes real when you can see where its people gather. Explore the cities where Peers Global Circles are active.
-              </p>
-            </div>
-
-            {/* Controls: Region Tabs + Search */}
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200/80 shadow-2xs">
-                {(['all', 'india', 'international'] as const).map((tab) => (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveRegionTab(tab)}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold capitalize transition-all cursor-pointer ${
-                      activeRegionTab === tab
-                        ? 'bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] text-white shadow-md shadow-blue-500/25'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-                    }`}
-                  >
-                    {tab === 'all' ? 'All Locations' : tab === 'india' ? 'India' : 'International'}
-                  </button>
-                ))}
-              </div>
-
-              <div className="relative w-full sm:w-64">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Search city or state..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8]"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50 to-rose-50 border border-blue-100 text-xs text-slate-700 max-w-xl">
-            <strong className="bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48] bg-clip-text text-transparent font-bold">Data Accuracy Rule:</strong> The city directory reflects live data only. If a city has no live Circle, it is not presented as though one is already operating there.
-          </div>
-
-          {/* Directory Grid with Animated Glow Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {filteredCities.map((city, idx) => (
-              <div
-                key={city.name}
-                className="animated-glow-card group !rounded-3xl cursor-pointer"
-                tabIndex={0}
-                role="article"
-              >
-                <svg className="animated-border-svg" aria-hidden="true">
-  <defs>
-                    <linearGradient id={`cityGrad${idx}`} x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#1D4ED8" />
-                      <stop offset="50%" stopColor="#6366F1" />
-                      <stop offset="100%" stopColor="#E11D48" />
-                    </linearGradient>
-                  </defs>
-  <rect x="0" y="0" width="100%" height="100%" rx="23" ry="23" className="animated-border-path"  />
-</svg>
-
-                <div className="p-5 sm:p-6 rounded-[calc(1.5rem-1.5px)] bg-[#FAFBFD] group-hover:bg-white transition-colors flex flex-col justify-between h-full min-h-[160px]">
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[11px] font-bold text-[#1D4ED8] group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:via-[#6366F1] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent bg-gradient-to-r from-blue-50/90 via-indigo-50/70 to-rose-50/90 border border-blue-200/80 px-3 py-1 rounded-full shadow-2xs transition-all">
-                        {city.circles} Live Circles
-                      </span>
-                      <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                    </div>
-
-                    <h3 className="text-lg font-bold text-slate-900 group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:via-[#6366F1] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent transition-all duration-200">
-                      {city.name}
-                    </h3>
-                    <p className="text-xs text-slate-500 group-hover:text-slate-700 transition-colors mt-0.5">{city.state}</p>
-                  </div>
-
-                  <div className="pt-4 mt-4 border-t border-slate-200/80 flex items-center justify-between text-xs">
-                    <span className="text-slate-600 font-medium group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:via-[#6366F1] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent group-hover:font-semibold transition-all">
-                      {city.members}+ Active Members
-                    </span>
-                    <span className="text-[#1D4ED8] font-bold inline-flex items-center group-hover:scale-110 transition-transform">
-                      <CheckCircle2 className="size-3.5 stroke-[url(#brandIconGrad)]" />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
         </div>
       </section>
 
@@ -731,13 +624,13 @@ export function CircleMapClient() {
               </p>
 
               <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-2xl">
-                Explore the map. Discover the community. Find where you belong across 45+ cities and international chapters.
+                Explore the map. Discover the community. Find where you belong across 41 cities and 5 countries.
               </p>
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center gap-4">
               <GalaxyButton
-                href="https://peersunity.com/share?type=explore_circles"
+                href="https://unity.peersglobal.com/share?type=explore_circles"
                 target="_blank"
                 rel="noopener noreferrer"
                 size="default"

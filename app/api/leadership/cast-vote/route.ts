@@ -118,7 +118,7 @@ export async function POST(req: Request) {
       }
     } catch {}
 
-    // Call live REST API: POST https://peersunity.com/api/v1/leadership/public/votes
+    // Call live REST API: POST https://unity.peersglobal.com/api/v1/leadership/public/votes
     // Spec Flow A: Direct Candidate Endorsement Vote (No OTP)
     const livePayload = {
       campaign_id: cleanCampaignId,

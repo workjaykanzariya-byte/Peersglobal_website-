@@ -4,7 +4,7 @@ import { JuryPortalClient } from '@/components/leadership/jury/jury-portal-clien
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Jury Portal Access | Peers Global',
+  title: 'Jury Portal Access',
   description: 'Confidential jury evaluation interface for Peers Global leadership selection.',
   robots: {
     index: false,

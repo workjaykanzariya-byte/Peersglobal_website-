@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { DisclaimerClient } from '@/components/legal/disclaimer-client'
 
 export const metadata: Metadata = {
-  title: 'Disclaimer | Peers Global',
+  title: 'Disclaimer',
   description:
     'Legal disclosures, general information terms, no guarantee of outcome, and member-to-member liability limitations for Peers Global.',
   keywords: [

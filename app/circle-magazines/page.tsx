@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { CircleMagazinesClient } from '@/components/circles/circle-magazines-client'
 
 export const metadata: Metadata = {
-  title: 'Circle Magazines | Peers Global',
+  title: 'Circle Magazines',
   description:
     'Every Circle publishes its own magazine — its Peers, its collaborations, its year. Read them here.',
   keywords: [

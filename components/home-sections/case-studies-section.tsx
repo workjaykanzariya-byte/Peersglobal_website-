@@ -16,13 +16,21 @@ import {
 import {
   fetchSuccessStoriesWithCount,
   SuccessStory,
-  FALLBACK_STORIES,
   buildYoutubeEmbedUrl,
 } from '@/lib/api/success-stories'
 
+function StoryCardSkeleton({ aspectClass }: { aspectClass: string }) {
+  return (
+    <div
+      className={`w-full ${aspectClass} rounded-2xl bg-slate-100 animate-pulse border border-slate-200/60`}
+      aria-hidden="true"
+    />
+  )
+}
+
 export function CaseStudiesSection() {
-  const [stories, setStories] = useState<SuccessStory[]>(FALLBACK_STORIES)
-  const [totalStoriesCount, setTotalStoriesCount] = useState<number>(FALLBACK_STORIES.length)
+  const [stories, setStories] = useState<SuccessStory[]>([])
+  const [totalStoriesCount, setTotalStoriesCount] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
   const [selectedStory, setSelectedStory] = useState<SuccessStory | null>(null)
   const [activeStoryIndex, setActiveStoryIndex] = useState<number>(0)
@@ -110,31 +118,45 @@ export function CaseStudiesSection() {
           <div className="col-span-4 grid grid-cols-2 gap-4 items-center">
             {/* Col 1 */}
             <div className="flex flex-col gap-4">
-              {leftStories.slice(0, 3).map((story, i) => (
-                <StoryCard
-                  key={story.id}
-                  story={story}
-                  index={i}
-                  onOpen={() => openStory(story, i)}
-                  aspectClass={i === 1 ? 'aspect-[3/4]' : 'aspect-square'}
-                />
-              ))}
+              {loading && stories.length === 0
+                ? [0, 1, 2].map((i) => (
+                    <StoryCardSkeleton
+                      key={`skel-l1-${i}`}
+                      aspectClass={i === 1 ? 'aspect-[3/4]' : 'aspect-square'}
+                    />
+                  ))
+                : leftStories.slice(0, 3).map((story, i) => (
+                    <StoryCard
+                      key={story.id}
+                      story={story}
+                      index={i}
+                      onOpen={() => openStory(story, i)}
+                      aspectClass={i === 1 ? 'aspect-[3/4]' : 'aspect-square'}
+                    />
+                  ))}
             </div>
 
             {/* Col 2 */}
             <div className="flex flex-col gap-4">
-              {leftStories.slice(3, 6).map((story, i) => {
-                const actualIdx = i + 3
-                return (
-                  <StoryCard
-                    key={story.id}
-                    story={story}
-                    index={actualIdx}
-                    onOpen={() => openStory(story, actualIdx)}
-                    aspectClass={i === 0 ? 'aspect-[4/5]' : 'aspect-square'}
-                  />
-                )
-              })}
+              {loading && stories.length === 0
+                ? [0, 1, 2].map((i) => (
+                    <StoryCardSkeleton
+                      key={`skel-l2-${i}`}
+                      aspectClass={i === 0 ? 'aspect-[4/5]' : 'aspect-square'}
+                    />
+                  ))
+                : leftStories.slice(3, 6).map((story, i) => {
+                    const actualIdx = i + 3
+                    return (
+                      <StoryCard
+                        key={story.id}
+                        story={story}
+                        index={actualIdx}
+                        onOpen={() => openStory(story, actualIdx)}
+                        aspectClass={i === 0 ? 'aspect-[4/5]' : 'aspect-square'}
+                      />
+                    )
+                  })}
             </div>
           </div>
 
@@ -145,11 +167,17 @@ export function CaseStudiesSection() {
             </p>
 
             {/* Stat */}
-            <h2 className="text-6xl sm:text-7xl font-bold tracking-tight text-slate-900 leading-none mb-3">
-              <span>{totalStoriesCount.toLocaleString('en-IN')}</span>
-              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-rose-600 bg-clip-text text-transparent font-extrabold ml-1">
-                +
-              </span>
+            <h2 className="text-6xl sm:text-7xl font-bold tracking-tight text-slate-900 leading-none mb-3 min-h-[72px] flex items-center justify-center">
+              {totalStoriesCount !== null ? (
+                <>
+                  <span>{totalStoriesCount.toLocaleString('en-IN')}</span>
+                  <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-rose-600 bg-clip-text text-transparent font-extrabold ml-1">
+                    +
+                  </span>
+                </>
+              ) : (
+                <span className="inline-block w-28 h-14 rounded-2xl bg-slate-100 animate-pulse" />
+              )}
             </h2>
 
             {/* Subtitle */}
@@ -179,34 +207,48 @@ export function CaseStudiesSection() {
           <div className="col-span-4 grid grid-cols-2 gap-4 items-center">
             {/* Col 3 */}
             <div className="flex flex-col gap-4">
-              {rightStories.slice(0, 3).map((story, i) => {
-                const actualIdx = half + i
-                return (
-                  <StoryCard
-                    key={story.id}
-                    story={story}
-                    index={actualIdx}
-                    onOpen={() => openStory(story, actualIdx)}
-                    aspectClass={i === 1 ? 'aspect-[4/5]' : 'aspect-square'}
-                  />
-                )
-              })}
+              {loading && stories.length === 0
+                ? [0, 1, 2].map((i) => (
+                    <StoryCardSkeleton
+                      key={`skel-r1-${i}`}
+                      aspectClass={i === 1 ? 'aspect-[4/5]' : 'aspect-square'}
+                    />
+                  ))
+                : rightStories.slice(0, 3).map((story, i) => {
+                    const actualIdx = half + i
+                    return (
+                      <StoryCard
+                        key={story.id}
+                        story={story}
+                        index={actualIdx}
+                        onOpen={() => openStory(story, actualIdx)}
+                        aspectClass={i === 1 ? 'aspect-[4/5]' : 'aspect-square'}
+                      />
+                    )
+                  })}
             </div>
 
             {/* Col 4 */}
             <div className="flex flex-col gap-4">
-              {rightStories.slice(3, 6).map((story, i) => {
-                const actualIdx = half + 3 + i
-                return (
-                  <StoryCard
-                    key={story.id}
-                    story={story}
-                    index={actualIdx}
-                    onOpen={() => openStory(story, actualIdx)}
-                    aspectClass={i === 0 ? 'aspect-[3/4]' : 'aspect-square'}
-                  />
-                )
-              })}
+              {loading && stories.length === 0
+                ? [0, 1, 2].map((i) => (
+                    <StoryCardSkeleton
+                      key={`skel-r2-${i}`}
+                      aspectClass={i === 0 ? 'aspect-[3/4]' : 'aspect-square'}
+                    />
+                  ))
+                : rightStories.slice(3, 6).map((story, i) => {
+                    const actualIdx = half + 3 + i
+                    return (
+                      <StoryCard
+                        key={story.id}
+                        story={story}
+                        index={actualIdx}
+                        onOpen={() => openStory(story, actualIdx)}
+                        aspectClass={i === 0 ? 'aspect-[3/4]' : 'aspect-square'}
+                      />
+                    )
+                  })}
             </div>
           </div>
         </div>
@@ -215,16 +257,22 @@ export function CaseStudiesSection() {
         <div className="lg:hidden flex flex-col items-center">
           {/* Top Marquee Collage of Faces */}
           <div className="w-full overflow-x-auto pb-4 scrollbar-none flex gap-3 px-2 snap-x snap-mandatory">
-            {stories.slice(0, 6).map((story, i) => (
-              <div key={story.id} className="flex-shrink-0 w-36 sm:w-44 snap-center">
-                <StoryCard
-                  story={story}
-                  index={i}
-                  onOpen={() => openStory(story, i)}
-                  aspectClass="aspect-[4/5]"
-                />
-              </div>
-            ))}
+            {loading && stories.length === 0
+              ? [0, 1, 2, 3, 4, 5].map((i) => (
+                  <div key={`skel-m-${i}`} className="flex-shrink-0 w-36 sm:w-44 snap-center">
+                    <StoryCardSkeleton aspectClass="aspect-[4/5]" />
+                  </div>
+                ))
+              : stories.slice(0, 6).map((story, i) => (
+                  <div key={story.id} className="flex-shrink-0 w-36 sm:w-44 snap-center">
+                    <StoryCard
+                      story={story}
+                      index={i}
+                      onOpen={() => openStory(story, i)}
+                      aspectClass="aspect-[4/5]"
+                    />
+                  </div>
+                ))}
           </div>
 
           {/* Center Copy */}
@@ -232,11 +280,17 @@ export function CaseStudiesSection() {
             <p className="pg-section-eyebrow brand-gradient-text mb-3">
               Verified Members Success Stories
             </p>
-            <p className="text-5xl sm:text-6xl font-extrabold text-slate-900 tracking-tight mb-2">
-              <span>{totalStoriesCount.toLocaleString('en-IN')}</span>
-              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-rose-600 bg-clip-text text-transparent font-black ml-1">
-                +
-              </span>
+            <p className="text-5xl sm:text-6xl font-extrabold text-slate-900 tracking-tight mb-2 min-h-[56px] flex items-center justify-center">
+              {totalStoriesCount !== null ? (
+                <>
+                  <span>{totalStoriesCount.toLocaleString('en-IN')}</span>
+                  <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-rose-600 bg-clip-text text-transparent font-black ml-1">
+                    +
+                  </span>
+                </>
+              ) : (
+                <span className="inline-block w-24 h-12 rounded-2xl bg-slate-100 animate-pulse" />
+              )}
             </p>
             <p className="text-xl sm:text-2xl font-semibold text-slate-700 mb-3">
               Global Stories of Success

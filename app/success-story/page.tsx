@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { SuccessStoryClient } from '@/components/stories/success-story-client'
 
 export const metadata: Metadata = {
-  title: 'Success Stories | Verified Founder Breakthroughs & Case Studies | Peers Global',
+  title: 'Success Stories | Verified Founder Breakthroughs & Case Studies',
   description:
     'Explore verified real-world success stories from Peers Global. Discover how non-transactional peer collaboration, boardroom hot seats, and strategic alliances unlocked multi-crore joint ventures and cross-border scale.',
   keywords: [

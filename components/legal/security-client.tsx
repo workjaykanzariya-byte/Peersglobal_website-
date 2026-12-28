@@ -163,13 +163,6 @@ export function SecurityClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center min-h-[440px] lg:min-h-[480px]">
             {/* Left Content */}
             <div className="lg:col-span-8 max-w-3xl space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-gradient-to-r from-[#1D4ED8]/20 via-purple-600/20 to-[#E11D48]/20 px-4 py-1.5 text-xs font-semibold tracking-wider text-white backdrop-blur-md uppercase shadow-inner">
-                <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] animate-pulse" />
-                <span className="bg-gradient-to-r from-blue-400 via-purple-300 to-rose-400 bg-clip-text text-transparent font-bold">
-                  INFRASTRUCTURE &amp; TRUST ARCHITECTURE
-                </span>
-              </div>
-
               <div className="space-y-3">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white font-serif">
                   Security &amp; Data{' '}

@@ -106,8 +106,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!profile) {
     return {
-      title: `${decodeURIComponent(username)} — Peer Member | Peers Global`,
-      description: `View ${decodeURIComponent(username)}'s verified Peer Profile on Peers Global.`,
+      title: 'Page Not Found | Peers Global',
     }
   }
 
@@ -138,24 +137,9 @@ export default async function PeerProfilePage({ params }: Props) {
     }
   }
 
-  // If identifier is 'peers' or 'peers-global-genie' or if no member matched, provide default template profile
+  // Only render a profile when a real member record exists
   if (!profile) {
-    if (identifier === 'peers' || identifier === 'peers-global-genie' || identifier === 'genie') {
-      profile = DEFAULT_GENIE_PROFILE
-    } else {
-      // Create customized dynamic profile with the requested name
-      const formattedName = decodeURIComponent(username)
-        .replace(/[-_]/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase())
-
-      profile = {
-        ...DEFAULT_GENIE_PROFILE,
-        id: identifier,
-        name: formattedName,
-        public_profile_slug: identifier,
-        bio: `${formattedName} is the Verified Peer Member at Peers Global Member Company based in Ahmedabad, India. Active verified Free Trial Peer holding a governed category seat in Peers Global Circle.`,
-      }
-    }
+    notFound()
   }
 
   return <PeerProfileClient profile={profile} username={username} />

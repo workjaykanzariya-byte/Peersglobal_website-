@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { PeersCodeClient } from '@/components/legal/peers-code-client'
 
 export const metadata: Metadata = {
-  title: 'The Peers Code | Peers Global',
+  title: 'The Peers Code',
   description:
     'Six commitments. Every Peer makes them. Every leader upholds them. Give first, show up, tell the truth, protect the room, respect every Peer, and carry the culture.',
   keywords: [

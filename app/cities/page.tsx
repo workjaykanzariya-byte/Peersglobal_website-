@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { CitiesClient } from '@/components/map/cities-client'
 
 export const metadata: Metadata = {
-  title: 'Cities | Peers Global',
+  title: 'Cities',
   description:
     'Where the community meets. Browse cities across India and internationally, view active Circle counts, and connect with local entrepreneurs.',
   keywords: [

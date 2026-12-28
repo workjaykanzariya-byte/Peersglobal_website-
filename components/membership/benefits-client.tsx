@@ -274,7 +274,7 @@ export function BenefitsClient() {
               {/* CTAs */}
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=explore_circles"
+                  href="https://unity.peersglobal.com/share?type=explore_circles"
                   target="_blank"
                   rel="noopener noreferrer"
                   size="default"
@@ -1000,7 +1000,7 @@ export function BenefitsClient() {
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <GalaxyButton
-                href="https://peersunity.com/share?type=explore_circles"
+                href="https://unity.peersglobal.com/share?type=explore_circles"
                 target="_blank"
                 rel="noopener noreferrer"
                 size="default"

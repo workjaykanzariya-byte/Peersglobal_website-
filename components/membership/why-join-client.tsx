@@ -311,7 +311,7 @@ export function WhyJoinClient() {
                     Download App
                   </GalaxyButton>
                   <GalaxyButton
-                    href="https://peersunity.com/share?type=membership" target="_blank" rel="noopener noreferrer"
+                    href="https://unity.peersglobal.com/share?type=membership" target="_blank" rel="noopener noreferrer"
                     variant="transparent-light"
                     size="default"
                     className="font-semibold"
@@ -925,7 +925,7 @@ export function WhyJoinClient() {
                   Download App
                 </GalaxyButton>
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=membership" target="_blank" rel="noopener noreferrer"
+                  href="https://unity.peersglobal.com/share?type=membership" target="_blank" rel="noopener noreferrer"
                   variant="white-gradient"
                   size="lg"
                   icon={<UserCheck className="size-4" />}

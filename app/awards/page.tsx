@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { AwardsClient } from '@/components/community/awards-client'
 
 export const metadata: Metadata = {
-  title: 'Awards & Recognition | Peers Global',
+  title: 'Awards & Recognition',
   description:
     'We recognise contribution, not size. The Peers who gave the most, the collaborations that produced the most, the Circles that changed the most lives.',
   keywords: [

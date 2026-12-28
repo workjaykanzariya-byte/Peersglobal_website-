@@ -34,7 +34,7 @@ export default function WhyPage() {
             Most entrepreneurs are told to build a network. Very few are shown how to build a circle. The difference decides how fast you grow.
           </p>
           <div className="flex flex-wrap gap-4 justify-center pt-4">
-            <Cta href="https://peersunity.com/share?type=explore_circles" variant="primary" size="lg">Find Your Circle</Cta>
+            <Cta href="https://unity.peersglobal.com/share?type=explore_circles" variant="primary" size="lg">Find Your Circle</Cta>
             <Cta href="/events" variant="onDark" size="lg">Visit a Meeting as a Guest</Cta>
           </div>
         </div>
@@ -154,7 +154,7 @@ export default function WhyPage() {
             {[
               { title: 'Ten ways to collaborate', desc: 'Referral networks give you one. We define ten, and every circle is built to deliver all of them.' },
               { title: 'Industry circles', desc: 'Eighteen circles by industry and by goal, so the room already understands your constraints.' },
-              { title: 'Our own media platform', desc: 'Member stories published on VyapaarJagat. No other community in this category can give you public credibility.' },
+              { title: 'Our own media platform', desc: 'Peer stories published on our own official journal & media channels. No other community in this category can give you public credibility.' },
               { title: 'A technology layer', desc: 'Unity keeps the circle working between meetings, so commitments do not get forgotten.' },
               { title: 'Measured in lives', desc: 'We count lives impacted, not logos on a page. Contribution is the status currency here.' },
               { title: 'Priced for real businesses', desc: '₹18,000 a year. Deliberately within reach of the business owners we were built for.' },

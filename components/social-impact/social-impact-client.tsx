@@ -459,7 +459,7 @@ export function SocialImpactClient() {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=membership"
+                  href="https://unity.peersglobal.com/share?type=membership"
                   target="_blank"
                   rel="noopener noreferrer"
                   size="md"

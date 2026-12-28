@@ -361,10 +361,6 @@ export function CandidateVotesClient() {
             {step === 'email' && (
               <form onSubmit={handleRequestOtp} className="space-y-6">
                 <div className="text-center space-y-2">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-sky-400 text-xs font-bold tracking-wide uppercase">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    Candidate Portal
-                  </div>
                   <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Track My Votes
                   </h1>

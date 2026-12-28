@@ -19,7 +19,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     title: 'Looking for business connections?',
     description: 'Find entrepreneurs who understand what you are building and turn relationships into action.',
     image: '/images/unity-creatives/Post 2.png',
-    link: 'https://peersunity.com/share?type=near_me',
+    link: 'https://unity.peersglobal.com/share?type=near_me',
   },
   {
     step: '02',
@@ -33,7 +33,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     title: 'Looking for your next collaboration?',
     description: 'Create meaningful partnerships, mutual introductions and joint opportunities without friction.',
     image: '/images/who-we-are-friends.jpg',
-    link: 'https://peersunity.com/share?type=explore_collaboration',
+    link: 'https://unity.peersglobal.com/share?type=explore_collaboration',
   },
   {
     step: '04',
@@ -221,7 +221,7 @@ export function ChoosePathwaySection() {
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
           <GalaxyButton
-            href="https://peersunity.com/share?type=explore_circles"
+            href="https://unity.peersglobal.com/share?type=explore_circles"
             target="_blank"
             rel="noopener noreferrer"
             size="lg"
@@ -262,7 +262,7 @@ export function ChoosePathwaySection() {
 
           <div className="flex items-center gap-2 shrink-0">
             <GalaxyButton
-              href="https://peersunity.com/share?type=explore_circles"
+              href="https://unity.peersglobal.com/share?type=explore_circles"
               target="_blank"
               rel="noopener noreferrer"
               size="sm"

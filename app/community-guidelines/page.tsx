@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { CommunityGuidelinesClient } from '@/components/legal/community-guidelines-client'
 
 export const metadata: Metadata = {
-  title: 'Community Guidelines | Peers Global',
+  title: 'Community Guidelines',
   description:
     'Standards for healthy rooms, category exclusivity, respectful interaction, and authentic contribution across all Circles and the Unity App.',
   keywords: [

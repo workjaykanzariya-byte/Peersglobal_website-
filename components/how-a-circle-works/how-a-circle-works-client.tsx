@@ -558,7 +558,7 @@ export function HowACircleWorksClient() {
                   Apply to Join <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
-                  href="https://peersunity.com/share?type=explore_circles"
+                  href="https://unity.peersglobal.com/share?type=explore_circles"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-slate-800 text-xs font-bold border border-slate-200 hover:bg-slate-50 transition-all shadow-xs"

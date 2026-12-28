@@ -804,68 +804,6 @@ export function AdvisoryBoardClient() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {ADVISORS.map((advisor, idx) => (
-              <div
-                key={idx}
-                className="group relative rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-xl hover:border-slate-300 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between cursor-default"
-              >
-                <div>
-                  <div className="relative h-72 sm:h-80 w-full bg-slate-950 overflow-hidden">
-                    <Image
-                      src={advisor.image}
-                      alt={advisor.name}
-                      fill
-                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent" />
-                    
-                    {/* Floating city chip */}
-                    <div className="absolute top-4 right-4 z-10">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-black/40 backdrop-blur-md text-white/90 border border-white/20 shadow-xs">
-                        {advisor.city}
-                      </span>
-                    </div>
-
-                    {/* Bottom floating badge on image */}
-                    <div className="absolute bottom-4 left-5 right-5 text-white z-10">
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight">
-                        {advisor.name}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-300 font-medium tracking-wide mt-1">
-                        {advisor.business}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-6 sm:p-7 space-y-4">
-                    <div className="space-y-2">
-                      <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] text-white px-3 py-1 rounded-full shadow-2xs">
-                        {advisor.tag}
-                      </span>
-                      <p className="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">
-                        {advisor.focus}
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-2xl bg-[#FAFBFD] border border-slate-200/80 text-xs text-slate-600 leading-relaxed font-light">
-                      <strong className="text-slate-900 font-semibold">Background: </strong>
-                      {advisor.experience}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-6 sm:px-7 pb-6 pt-2 flex items-center justify-between text-xs text-slate-500 font-medium border-t border-slate-100">
-                  <span className="text-slate-400 font-mono">Senior Advisor 0{idx + 1}</span>
-                  <span className="inline-flex items-center gap-1.5 brand-gradient-text font-bold group-hover:translate-x-1 transition-transform">
-                    <span>Advisory Voice</span>
-                    <span>&rarr;</span>
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
           <div
             className="p-6 sm:p-7 rounded-3xl text-white border border-white/10 shadow-xl relative overflow-hidden text-center max-w-3xl mx-auto space-y-1.5"
             style={{

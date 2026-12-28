@@ -1,7 +1,7 @@
 /**
  * Shared Unity Backend API URL resolution.
  * Reads from environment variables first (dev/staging/prod),
- * falling back to https://peersunity.com only when no env var is set.
+ * falling back to https://unity.peersglobal.com only when no env var is set.
  */
 function normalizeOrigin(raw?: string): string {
   return (raw || '')

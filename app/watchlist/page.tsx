@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { WatchlistClient } from '@/components/watchlist/watchlist-client'
 
 export const metadata: Metadata = {
-  title: 'The Watchlist | A Working Library for Practitioners | Peers Global',
+  title: 'The Watchlist | A Working Library for Practitioners',
   description:
     'Every resource on The Watchlist is recommended by a named Peer who has actually used it to build their own business. Real experience, honest limitations, zero paid listings.',
   keywords: [

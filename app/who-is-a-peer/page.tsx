@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { WhoIsAPeerClient } from '@/components/peer/who-is-a-peer-client'
 
 export const metadata: Metadata = {
-  title: 'Who Is a Peer? | Peers Global',
+  title: 'Who Is a Peer?',
   description:
     'A Peer leads themselves first, learns every day, does business the right way and helps others grow. See the 12 qualities of a Peer.',
   alternates: {

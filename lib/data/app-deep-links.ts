@@ -1,10 +1,10 @@
 /**
  * Official Deep Linking & App Universal Link Definitions
  * Based on Peers Unity — Master Deep-Link Testing Document
- * Base URL: https://peersunity.com
+ * Base URL: https://unity.peersglobal.com
  */
 
-export const APP_BASE_URL = 'https://peersunity.com'
+export const APP_BASE_URL = 'https://unity.peersglobal.com'
 
 /**
  * General & Feature Screen Links matching deep_link_service.dart
@@ -98,7 +98,7 @@ export type AppDeepLinkKey = keyof typeof APP_DEEP_LINKS
 
 /**
  * Direct 18 Circles Links with Highlight & Pulse in the Unity App
- * Format per Master Deep Link Doc: https://peersunity.com/share?type=discover_my_circle&circle={CircleName}
+ * Format per Master Deep Link Doc: https://unity.peersglobal.com/share?type=discover_my_circle&circle={CircleName}
  */
 export const CIRCLE_DEEP_LINKS: Record<string, string> = {
   // Industry Circles (8)

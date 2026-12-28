@@ -31,7 +31,7 @@ import {
 } from 'lucide-react'
 import { OtpSixBoxInput } from './otp-six-box-input'
 
-const API_BASE = 'https://peersunity.com/api/v1/leadership'
+const API_BASE = 'https://unity.peersglobal.com/api/v1/leadership'
 
 interface BenchLeader {
   name: string

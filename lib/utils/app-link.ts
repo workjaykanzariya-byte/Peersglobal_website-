@@ -15,14 +15,17 @@ export function isMobileDevice(): boolean {
 }
 
 /**
- * Checks whether a given URL is an app screen deep link (e.g. peersunity.com/share?...)
+ * Checks whether a given URL is an app screen deep link (e.g. unity.peersglobal.com/share?...)
  */
 export function isAppDeepLink(url?: string | null): boolean {
   if (!url || typeof url !== 'string') return false
   return (
     url.startsWith('peersunity://') ||
-    url.includes('peersunity.com/share') ||
-    url.includes('peersunity.com/app') ||
+    url.startsWith('unity.peersglobal.com://') ||
+    url.includes('unity.peersglobal.com/share') ||
+    url.includes('unity.peersglobal.com/app') ||
+    url.includes('unity.peersglobal.com/share') ||
+    url.includes('unity.peersglobal.com/app') ||
     url === '/download'
   )
 }
@@ -76,7 +79,7 @@ export function getSmartAppUrl(fallbackUrl?: string): string {
 
 /**
  * Resolves an app link based on user device:
- * - On Mobile: preserves the deep link (e.g. peersunity.com/share?type=...) so it launches the app screen directly.
+ * - On Mobile: preserves the deep link (e.g. unity.peersglobal.com/share?type=...) so it launches the app screen directly.
  * - On Laptop / PC (non-mobile): redirects to the store (Play Store on Windows/PC, App Store on Mac) so desktop users never land on the web fallback page.
  */
 export function resolveAppLink(url?: string | null): string {
@@ -119,7 +122,7 @@ export function handleSmartAppDownload(
 
   if (isMobileDevice() && targetUrl && isAppDeepLink(targetUrl)) {
     const storeUrl = getSmartAppUrl()
-    if (targetUrl.startsWith('peersunity://')) {
+    if (targetUrl.startsWith('peersunity://') || targetUrl.startsWith('unity.peersglobal.com://')) {
       let didHide = false
       const onHide = () => {
         didHide = true

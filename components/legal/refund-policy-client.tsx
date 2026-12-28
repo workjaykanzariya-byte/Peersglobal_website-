@@ -107,12 +107,6 @@ export function RefundPolicyClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center min-h-[440px] lg:min-h-[480px]">
             {/* Left Content */}
             <div className="lg:col-span-8 max-w-3xl space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wider text-white backdrop-blur-md uppercase">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-rose-300 font-bold">
-                  FINANCIAL &amp; SEAT COMMITMENT POLICY
-                </span>
-              </div>
-
               <div className="space-y-3">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white font-serif">
                   Refund &amp; Seat{' '}
@@ -139,7 +133,7 @@ export function RefundPolicyClient() {
                 </GalaxyButton>
 
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=verify_and_enter"
+                  href="https://unity.peersglobal.com/share?type=verify_and_enter"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="secondary"

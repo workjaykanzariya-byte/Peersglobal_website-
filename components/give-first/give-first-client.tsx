@@ -63,14 +63,6 @@ export function GiveFirstClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Content Column */}
             <div className="lg:col-span-7 space-y-6">
-              {/* Eyebrow badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="pg-section-eyebrow text-slate-200">
-                  How We Collaborate · The Founding Principle
-                </span>
-              </div>
-
               {/* Main Headline */}
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold tracking-tight text-white leading-[1.08]">
                 Give First. <br />

@@ -3,7 +3,7 @@ import { Suspense } from 'react'
 import { BlogsPageClient } from '@/components/blogs/blogs-page-client'
 
 export const metadata: Metadata = {
-  title: 'Blogs & Articles | Peers Global',
+  title: 'Blogs & Articles',
   description:
     'Explore the latest articles, growth guides, founder insights, and business strategies from the official Peers Global Blog.',
 }

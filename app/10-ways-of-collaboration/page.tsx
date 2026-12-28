@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState, useRef } from 'react'
 import Image from 'next/image'
@@ -286,7 +286,7 @@ export default function TenWaysOfCollaborationPage() {
               {/* CTAs */}
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=explore_circles"
+                  href="https://unity.peersglobal.com/share?type=explore_circles"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="white-gradient"
@@ -296,7 +296,7 @@ export default function TenWaysOfCollaborationPage() {
                   FIND YOUR CIRCLE
                 </GalaxyButton>
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=membership"
+                  href="https://unity.peersglobal.com/share?type=membership"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="gradient-white"
@@ -645,7 +645,7 @@ export default function TenWaysOfCollaborationPage() {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3.5 mb-9">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=explore_circles"
+                  href="https://unity.peersglobal.com/share?type=explore_circles"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="white-gradient"
@@ -655,7 +655,7 @@ export default function TenWaysOfCollaborationPage() {
                   FIND YOUR CIRCLE
                 </GalaxyButton>
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=membership"
+                  href="https://unity.peersglobal.com/share?type=membership"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="gradient-white"
@@ -708,9 +708,9 @@ export default function TenWaysOfCollaborationPage() {
                     </svg>
                   </div>
                   <div>
-                    <div className="text-base font-bold text-slate-900 leading-none">100K+</div>
+                    <div className="text-base font-bold text-slate-900 leading-none">724</div>
                     <div className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">
-                      Entrepreneurs<br />Together
+                      Peers<br />Together
                     </div>
                   </div>
                 </div>
@@ -973,7 +973,7 @@ export default function TenWaysOfCollaborationPage() {
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
             <GalaxyButton
-              href="https://peersunity.com/share?type=explore_circles"
+              href="https://unity.peersglobal.com/share?type=explore_circles"
               target="_blank"
               rel="noopener noreferrer"
               variant="white-gradient"
@@ -983,7 +983,7 @@ export default function TenWaysOfCollaborationPage() {
               FIND YOUR CIRCLE
             </GalaxyButton>
             <GalaxyButton
-              href="https://peersunity.com/share?type=membership"
+              href="https://unity.peersglobal.com/share?type=membership"
               target="_blank"
               rel="noopener noreferrer"
               variant="gradient-white"

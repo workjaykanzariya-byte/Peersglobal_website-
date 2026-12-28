@@ -46,7 +46,7 @@ export function SiteFooter() {
       links: [
         { label: 'The Idea', href: '/the-idea' },
         { label: 'Who Is a Peer?', href: '/who-is-a-peer' },
-        { label: '10 Forms of Collaboration', href: '/10-forms-of-collaboration' },
+        { label: '10 Ways of Collaboration', href: '/10-ways-of-collaboration' },
         { label: 'The Territory', href: '/the-territory' },
         { label: 'The Citizens', href: '/the-citizens' },
         { label: 'The Currency', href: '/the-currency' },
@@ -110,8 +110,6 @@ export function SiteFooter() {
         { label: 'Speed Networking', href: '/speed-networking' },
         { label: 'Awards & Recognition', href: '/awards' },
         { label: 'Podcast & Media', href: '/media' },
-        { label: 'Vyapaar Jagat TV', href: 'https://www.youtube.com/@VyapaarJagatTV', external: true },
-        { label: 'VyapaarJagat.com', href: 'https://vyapaarjagat.com', external: true },
         { label: 'Learning Hub', href: '/learning' },
         { label: 'Gallery', href: '/gallery' },
       ],
@@ -127,7 +125,7 @@ export function SiteFooter() {
         { label: 'Newsroom & Media Kit', href: '/newsroom' },
         { label: 'Brand Hub & Toolkit', href: '/brand' },
         { label: 'Partner With Us', href: '/partner' },
-        { label: 'Careers & Investors', href: '/careers' },
+        { label: 'Investors', href: '/investors' },
         { label: 'Contact Us', href: '/contact' },
       ],
     },
@@ -431,11 +429,11 @@ export function SiteFooter() {
       {/* ========================================================================= */}
       {/* 5. BACK TO TOP BUTTON                                                     */}
       {/* ========================================================================= */}
-      <div className="fixed bottom-6 left-6 z-40">
+      <div className="fixed bottom-3 left-3 sm:bottom-6 sm:left-6 z-40">
         <button
           type="button"
           onClick={scrollToTop}
-          className="group relative flex size-11 items-center justify-center rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] text-white shadow-[0_4px_14px_rgba(29,78,216,0.35)] hover:shadow-[0_8px_25px_rgba(225,29,72,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 border border-white/25 cursor-pointer"
+          className="group relative flex size-9 sm:size-11 items-center justify-center rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] text-white opacity-90 hover:opacity-100 shadow-[0_4px_14px_rgba(29,78,216,0.35)] hover:shadow-[0_8px_25px_rgba(225,29,72,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 border border-white/25 cursor-pointer"
           aria-label="Back to top"
           title="Back to top"
         >

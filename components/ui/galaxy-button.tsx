@@ -118,7 +118,7 @@ export const GalaxyButton = React.forwardRef<
           : 'galaxy-btn--gradient-white'
 
   // Smart download / app deep link detection:
-  // - On Mobile: preserves deep links (e.g. peersunity.com/share?...) so they launch the app screen directly.
+  // - On Mobile: preserves deep links (e.g. unity.peersglobal.com/share?...) so they launch the app screen directly.
   // - On Desktop / Laptop: redirects to the Play Store / App Store so users are never sent to the web fallback page.
   const textContent = extractText(children)
   const isExplicitStoreLink =

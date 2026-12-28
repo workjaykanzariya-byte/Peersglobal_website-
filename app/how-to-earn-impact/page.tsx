@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { HowToEarnImpactClient } from '@/components/currency/how-to-earn-impact-client'
 
 export const metadata: Metadata = {
-  title: 'How to Earn Impact | Peers Global',
+  title: 'How to Earn Impact',
   description:
     'Every way a Peer earns Life Impact at Peers Global, across the ten Ways of Collaboration.',
   keywords: [

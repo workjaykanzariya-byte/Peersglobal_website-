@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { GrievanceClient } from '@/components/legal/grievance-client'
 
 export const metadata: Metadata = {
-  title: 'Grievance Redressal | Peers Global',
+  title: 'Grievance Redressal',
   description:
     'Statutory grievance officer details, escalation matrix, and resolution timelines under IT Rules 2021.',
   keywords: [

@@ -5,7 +5,7 @@ import { AwardNominationForm } from '@/components/awards/award-nomination-form'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Nominate for an Award | Peers Global',
+  title: 'Nominate for an Award',
   description:
     'File an award nomination on Peers Global. Choose a master category and track, verify your email, and submit an honorary or rated award.',
   alternates: {

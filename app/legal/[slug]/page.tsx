@@ -36,11 +36,6 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
         <div className="absolute top-10 right-10 size-80 rounded-full bg-[#D4AF37]/15 blur-3xl pointer-events-none" />
 
         <div className="shell relative z-10 flex flex-col gap-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-bold text-[#0b1b3a] bg-[#D4AF37] self-start shadow-md">
-            <ShieldCheck className="size-3.5" />
-            GOVERNANCE & LEGAL POLICY
-          </div>
-
           <h1 className="display text-3xl sm:text-4xl lg:text-5xl text-white font-extrabold leading-tight tracking-tight drop-shadow-sm">
             {page.title}
           </h1>

@@ -201,7 +201,7 @@ export default function TheTerritoryPage() {
                 </GalaxyButton>
 
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=explore_circles"
+                  href="https://unity.peersglobal.com/share?type=explore_circles"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="gradient-white"
@@ -215,9 +215,9 @@ export default function TheTerritoryPage() {
               {/* Stat Band */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg pt-6 border-t border-white/15">
                 {[
-                  { icon: Users, value: '100K+', label: 'Entrepreneurs Together' },
-                  { icon: Building2, value: '500+', label: 'Cities in Progress' },
-                  { icon: Globe, value: '25+', label: 'Countries Connected' },
+                  { icon: Users, value: '724', label: 'Peers Connected' },
+                  { icon: Building2, value: '41', label: 'Active Cities' },
+                  { icon: Globe, value: '5', label: 'Countries Connected' },
                 ].map((s) => {
                   const Icon = s.icon
                   return (
@@ -451,14 +451,14 @@ export default function TheTerritoryPage() {
 
               {/* 4 Stats Metrics Strip (Matching Mockup) */}
               <div className="grid grid-cols-4 gap-2 pt-8 mt-4 border-t border-white/10 items-center">
-                {/* 100K+ */}
+                {/* 724 */}
                 <div className="flex items-center gap-2">
                   <div className="size-7 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
                     <Users className="size-3.5" />
                   </div>
                   <div>
-                    <div className="text-xs sm:text-sm font-bold text-white leading-tight">100K+</div>
-                    <div className="text-[8px] text-slate-400 font-medium leading-tight mt-0.5">Entrepreneurs Together</div>
+                    <div className="text-xs sm:text-sm font-bold text-white leading-tight">724</div>
+                    <div className="text-[8px] text-slate-400 font-medium leading-tight mt-0.5">Peers Together</div>
                   </div>
                 </div>
 
@@ -468,18 +468,18 @@ export default function TheTerritoryPage() {
                     <Building2 className="size-3.5" />
                   </div>
                   <div>
-                    <div className="text-xs sm:text-sm font-bold text-white leading-tight">500+</div>
-                    <div className="text-[8px] text-slate-400 font-medium leading-tight mt-0.5">Cities in Progress</div>
+                    <div className="text-xs sm:text-sm font-bold text-white leading-tight">41</div>
+                    <div className="text-[8px] text-slate-400 font-medium leading-tight mt-0.5">Active Cities</div>
                   </div>
                 </div>
 
-                {/* 28+ */}
+                {/* 5 */}
                 <div className="flex items-center gap-2 border-l border-white/10 pl-2">
                   <div className="size-7 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
                     <Globe className="size-3.5" />
                   </div>
                   <div>
-                    <div className="text-xs sm:text-sm font-bold text-white leading-tight">28+</div>
+                    <div className="text-xs sm:text-sm font-bold text-white leading-tight">5</div>
                     <div className="text-[8px] text-slate-400 font-medium leading-tight mt-0.5">Countries</div>
                   </div>
                 </div>
@@ -1303,7 +1303,7 @@ export default function TheTerritoryPage() {
         buttons={
           <div className="flex flex-wrap items-center gap-3.5">
             <GalaxyButton
-              href="https://peersunity.com/share?type=explore_circles"
+              href="https://unity.peersglobal.com/share?type=explore_circles"
               target="_blank"
               rel="noopener noreferrer"
               variant="white-gradient"
@@ -1313,7 +1313,7 @@ export default function TheTerritoryPage() {
               FIND YOUR CIRCLE
             </GalaxyButton>
             <GalaxyButton
-              href="https://peersunity.com/share?type=membership"
+              href="https://unity.peersglobal.com/share?type=membership"
               target="_blank"
               rel="noopener noreferrer"
               variant="gradient-white"

@@ -249,7 +249,7 @@ export function StoriesPageClient() {
                         2
                       </span>
                       <span className="bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#E11D48] bg-clip-text text-transparent font-bold">
-                        The Connection — The 10 Forms of Collaboration
+                        The Connection — The 10 Ways of Collaboration
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-600 pl-8.5 leading-relaxed font-light">
@@ -547,7 +547,7 @@ export function StoriesPageClient() {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3.5 pt-3">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=membership" target="_blank" rel="noopener noreferrer"
+                  href="https://unity.peersglobal.com/share?type=membership" target="_blank" rel="noopener noreferrer"
                   size="default"
                   className="uppercase tracking-wider font-bold"
                 >

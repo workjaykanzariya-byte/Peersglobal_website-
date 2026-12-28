@@ -13,6 +13,7 @@ export interface EcosystemMetricField {
 export interface EcosystemMetrics {
   lifeImpacted: EcosystemMetricField
   peers: EcosystemMetricField
+  circles: EcosystemMetricField
   leaders: EcosystemMetricField
   peerToPeerMeetings: EcosystemMetricField
   collaborationStories: EcosystemMetricField
@@ -110,6 +111,7 @@ export async function GET() {
   const fallbackData: EcosystemMetrics = {
     lifeImpacted: { raw: 0, display: '0', label: 'Life impacted' },
     peers: { raw: 0, display: '0', label: 'Peers' },
+    circles: { raw: 41, display: '41+', label: 'Circles' },
     leaders: { raw: 0, display: '0', label: 'Leaders' },
     peerToPeerMeetings: { raw: 0, display: '0', label: 'Peer to Peer meetings' },
     collaborationStories: { raw: 5000, display: '5000+', label: 'Collaboration stories' },
@@ -166,6 +168,12 @@ export async function GET() {
             'Peers',
             0
           )
+          const circles = parseMetricField(
+            data.circles ?? data.circlesCount ?? data.totalCircles,
+            'Circles',
+            41,
+            '41+'
+          )
           const rawLeadersInput = data.leaders ?? data.leadersCount
           const rawMeetingsInput =
             meetingsApi ?? data.peer_to_peer_meetings ?? data.peerToPeerMeetings ?? data.meetingsCount
@@ -216,6 +224,7 @@ export async function GET() {
               data: {
                 lifeImpacted,
                 peers,
+                circles,
                 leaders,
                 peerToPeerMeetings,
                 collaborationStories,

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { UnityPageClient } from '@/components/unity/unity-page-client'
 
 export const metadata: Metadata = {
-  title: 'Unity | A Global Community of Entrepreneurs in Your Pocket | Peers Global',
+  title: 'Unity | A Global Community of Entrepreneurs in Your Pocket',
   description:
     'No advertising. No strangers. No algorithm deciding what you see. Unity is where the PEERS GLOBAL community continues between meetings.',
   keywords: [

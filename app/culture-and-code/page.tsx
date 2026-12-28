@@ -315,7 +315,7 @@ export default function CultureAndCodePage() {
               {/* CTAs */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=verify_and_enter"
+                  href="https://unity.peersglobal.com/share?type=verify_and_enter"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="white-gradient"
@@ -1352,7 +1352,7 @@ export default function CultureAndCodePage() {
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <GalaxyButton
-                    href="https://peersunity.com/share?type=verify_and_enter"
+                    href="https://unity.peersglobal.com/share?type=verify_and_enter"
                     target="_blank"
                     rel="noopener noreferrer"
                     size="lg"
@@ -1416,9 +1416,9 @@ export default function CultureAndCodePage() {
         subtitle=""
         description="PEERS GLOBAL is the World's First Community of Collaboration. Enter a trusted Circle and experience culture in action."
         primaryButtonText="BECOME A PEER"
-        primaryButtonHref="https://peersunity.com/share?type=verify_and_enter"
+        primaryButtonHref="https://unity.peersglobal.com/share?type=verify_and_enter"
         secondaryButtonText="FIND YOUR CIRCLE"
-        secondaryButtonHref="https://peersunity.com/share?type=explore_circles"
+        secondaryButtonHref="https://unity.peersglobal.com/share?type=explore_circles"
       />
 
     </div>

@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -326,9 +326,9 @@ export function FindPageClient() {
               {/* Stat Band */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg pt-6 border-t border-white/15">
                 {[
-                  { icon: Target, value: '10+', label: 'Purpose Circles' },
-                  { icon: MapPin, value: '45+', label: 'Cities' },
-                  { icon: Users, value: '120+', label: 'Seats Open' },
+                  { icon: Target, value: '41+', label: 'Active Circles' },
+                  { icon: MapPin, value: '41', label: 'Cities' },
+                  { icon: Users, value: '5', label: 'Countries' },
                 ].map((s) => {
                   const Icon = s.icon
                   return (
