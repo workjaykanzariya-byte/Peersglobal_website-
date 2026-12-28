@@ -436,9 +436,11 @@ export function SuccessStoryClient() {
                       <div className="p-5 flex flex-col justify-between space-y-4 flex-1">
                         <div className="space-y-2">
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-semibold text-slate-500 truncate max-w-[180px]">
-                              {video.company || 'Peers Global Circle'}
-                            </span>
+                            {video.company ? (
+                              <span className="font-semibold text-slate-500 truncate max-w-[180px]">
+                                {video.company}
+                              </span>
+                            ) : <span />}
                             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D4ED8] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100 shrink-0">
                               Video Story
                             </span>
@@ -452,13 +454,9 @@ export function SuccessStoryClient() {
                             {videoTitle}
                           </h3>
 
-                          {video.quote ? (
+                          {video.quote && (
                             <p className="text-xs text-slate-600 line-clamp-2 italic leading-relaxed pt-0.5">
                               “{video.quote}”
-                            </p>
-                          ) : (
-                            <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
-                              Verified breakthrough and peer collaboration story.
                             </p>
                           )}
                         </div>
@@ -469,9 +467,11 @@ export function SuccessStoryClient() {
                             <div className="font-bold text-slate-900 text-xs truncate max-w-[145px]">
                               {founderName}
                             </div>
-                            <div className="text-[10.5px] text-slate-500 truncate max-w-[145px]">
-                              {video.designation || video.company || 'Founder & CEO'}
-                            </div>
+                            {(video.designation || video.company) && (
+                              <div className="text-[10.5px] text-slate-500 truncate max-w-[145px]">
+                                {video.designation || video.company}
+                              </div>
+                            )}
                           </div>
 
                           <span className="text-xs font-bold text-[#1D4ED8] group-hover:translate-x-0.5 transition-transform flex items-center gap-1 shrink-0">
@@ -537,25 +537,7 @@ export function SuccessStoryClient() {
               </button>
 
               <div className="flex items-center gap-2">
-                <button
-                  onClick={handleShare}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 hover:text-slate-950 border border-slate-200/90 hover:bg-slate-50 transition-colors shadow-2xs"
-                  title="Share this Story"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700">Link Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Share2 className="w-3.5 h-3.5 text-slate-500" />
-                      <span>Share Story</span>
-                    </>
-                  )}
-                </button>
-
-                <div className="flex items-center gap-1 pl-1">
+                <div className="flex items-center gap-1">
                   <button
                     onClick={handlePrevVideo}
                     title="Previous Story (Left Arrow)"
@@ -609,7 +591,7 @@ export function SuccessStoryClient() {
                   />
                 </div>
 
-                {/* Name, Company, Category, Bio */}
+                {/* Name, Company, Designation, Quote (only when provided by API) */}
                 <div className="space-y-1 flex-1">
                   <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-950 tracking-tight leading-snug">
                     {selectedVideo.personName && selectedVideo.personName !== 'Success Story'
@@ -617,18 +599,17 @@ export function SuccessStoryClient() {
                       : (selectedVideo.company || 'Founder Member')}
                   </h2>
                   
-                  <div className="text-sm sm:text-base font-medium text-slate-600">
-                    {selectedVideo.company ? selectedVideo.company : 'Peers Global Member Company'}
-                    {selectedVideo.designation ? ` • ${selectedVideo.designation}` : ''}
-                  </div>
+                  {(selectedVideo.company || selectedVideo.designation) && (
+                    <div className="text-sm sm:text-base font-medium text-slate-600">
+                      {[selectedVideo.company, selectedVideo.designation].filter(Boolean).join(' • ')}
+                    </div>
+                  )}
 
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#E11D48] pt-0.5">
-                    {selectedVideo.company ? `${selectedVideo.company.toUpperCase()} CIRCLE` : 'GUJARAT & NATIONAL EXECUTIVE CIRCLE'}
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl italic pt-1">
-                    &ldquo;{selectedVideo.quote || 'Connecting with peers across the globe transformed our strategic roadmap, boardroom perspective, and business outcomes.'}&rdquo;
-                  </p>
+                  {selectedVideo.quote && (
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl italic pt-1">
+                      &ldquo;{selectedVideo.quote}&rdquo;
+                    </p>
+                  )}
                 </div>
               </div>
 

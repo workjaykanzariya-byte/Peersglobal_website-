@@ -74,21 +74,17 @@ export function WhatIsSection() {
         </div>
       </div>
 
-      {/* Cinematic Showcase Video Player - 1080p High Quality */}
+      {/* Cinematic Showcase Video Player */}
       <div style={{ position: 'relative', width: '100%', maxWidth: '1200px', margin: '0 auto' }}>
         <div className="relative aspect-[16/9] w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl bg-slate-950 border border-slate-200/80">
-          <video
-            src="/videos/healthcare-catalyst-1080p.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover block"
-          >
-            <source src="/videos/healthcare-catalyst-1080p.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          <iframe
+            src="https://www.youtube.com/embed/M4J1PwVSC9Q?rel=0&modestbranding=1&playsinline=1"
+            title="Peers Global Showcase Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            loading="lazy"
+            className="w-full h-full border-0 block"
+          />
         </div>
       </div>
     </section>

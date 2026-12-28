@@ -65,10 +65,10 @@ export function normalizeStory(item: any): SuccessStory {
   return {
     id: String(item.id || Math.random().toString(36).substring(2)),
     personName: person,
-    designation: item.designation || 'Founder & CEO',
-    company: item.company || 'Peers Global Circle',
+    designation: item.designation || '',
+    company: item.company || '',
     storyTitle: rawTitle || (person && person !== 'Success Story' ? `${person} — Peer Collaboration Story` : 'Collaborative Growth Journey'),
-    quote: item.quote || 'Connecting with peers across the globe transformed our strategic roadmap and business outcomes.',
+    quote: item.quote || '',
     youtubeUrl: youtubeUrl,
     youtubeVideoId: videoId,
     youtubeEmbedUrl: embedUrl,
