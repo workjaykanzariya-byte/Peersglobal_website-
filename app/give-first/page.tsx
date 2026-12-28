@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { GiveFirstClient } from '@/components/give-first/give-first-client'
 
 export const metadata: Metadata = {
-  title: 'The Give-First Principle | Peers Global',
+  title: 'The Give-First Principle',
   description:
     'Give before you ask. The founding rule of Peers Global, why it works, and how it turns a room of strangers into a community that produces.',
   keywords: [

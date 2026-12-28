@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { InitiativesPageClient } from '@/components/initiatives/initiatives-page-client'
 
 export const metadata: Metadata = {
-  title: 'Our Initiatives | Peers Global',
+  title: 'Our Initiatives',
   description:
     'Peers Global, VyapaarJagat, Fempreneur, Greenpreneur and the 1 Million Entrepreneurs International Forum — one mission across several platforms.',
   keywords: [

@@ -31,7 +31,7 @@ export const MAIN_18_CIRCLES: CircleCategory[] = [
   // --- Part 1: Industry-Specific Circles (9) - Exactly Matching Image 2 ---
   {
     slug: 'manufacturing-engineering',
-    name: 'Manufacturing & Engineering Circles',
+    name: 'Manufacturers & Engineering Circles',
     type: 'industry',
     iconName: 'Factory',
     bgColor: 'bg-[#0D9488]', // Teal
@@ -154,7 +154,7 @@ export const MAIN_18_CIRCLES: CircleCategory[] = [
   },
   {
     slug: 'sme-ipo-goal',
-    name: 'SME IPO Goal Circles',
+    name: 'IPO Goal Circle',
     type: 'interest',
     iconName: 'TrendingUp',
     bgColor: 'bg-[#16A34A]', // Growth Green

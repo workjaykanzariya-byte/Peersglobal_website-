@@ -1,6 +1,6 @@
 /**
  * Peers Global Leadership Selection, Voting & Juror API Client
- * Production Live API: https://peersunity.com/api/v1/leadership
+ * Production Live API: https://unity.peersglobal.com/api/v1/leadership
  */
 
 import {
@@ -938,7 +938,7 @@ class LeadershipApiService {
 
   /**
    * Dual-fallback fetch mechanism:
-   * Queries Production Live API: https://peersunity.com/api/v1/leadership
+   * Queries Production Live API: https://unity.peersglobal.com/api/v1/leadership
    */
   async requestWithFallback<T = any>(
     path: string,
@@ -958,7 +958,7 @@ class LeadershipApiService {
       headers: mergedHeaders,
     }
 
-    // 1. Try Primary base URL (peersunity.com)
+    // 1. Try Primary base URL (unity.peersglobal.com)
     try {
       const primaryUrl = `${this.primaryBaseUrl}${cleanPath}`
       const res = await fetch(primaryUrl, fetchConfig)
@@ -1142,7 +1142,7 @@ class LeadershipApiService {
 
   /**
    * Fetch candidate details by slug or nomination ID for clean voting URLs (/leadership/nomination/[slug])
-   * Queries the public API: GET https://admin.peersunity.com/api/v1/leadership/public/nomination/{slug}
+   * Queries the public API: GET https://admin.unity.peersglobal.com/api/v1/leadership/public/nomination/{slug}
    */
   async getCandidateBySlug(slug: string, campaignId?: string): Promise<Candidate | null> {
     const cleanSlug = decodeURIComponent(slug).trim()
@@ -1543,7 +1543,7 @@ class LeadershipApiService {
       form_type: 'main_form_1',
     }
 
-    // 1. Submit directly to official live endpoint: POST https://peersunity.com/api/v1/leadership/public/campaigns/{id}/nominate
+    // 1. Submit directly to official live endpoint: POST https://unity.peersglobal.com/api/v1/leadership/public/campaigns/{id}/nominate
     try {
       const res = await fetch(`${this.baseUrl}/public/campaigns/${campaignId}/nominate`, {
         method: 'POST',

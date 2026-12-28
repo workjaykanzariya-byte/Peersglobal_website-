@@ -7,8 +7,8 @@ function getPostsOrigins(): string[] {
   const configured = UNITY_API_ORIGIN
   const isDeadOrDefault =
     !configured ||
-    configured === 'https://peersunity.com' ||
-    configured === 'https://dev.peersunity.com'
+    configured === 'https://unity.peersglobal.com' ||
+    configured === 'https://dev.unity.peersglobal.com'
   const list = isDeadOrDefault
     ? [PRODUCTION_POSTS_ORIGIN, configured]
     : [configured, PRODUCTION_POSTS_ORIGIN]

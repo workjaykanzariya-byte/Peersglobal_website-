@@ -35,6 +35,7 @@ import {
   HelpCircle,
 } from 'lucide-react'
 import { PeerEvent } from '@/lib/api/unity'
+import { handleSmartAppDownload } from '@/lib/utils/app-link'
 
 // ─── 8 Core Event Types from Prompt ──────────────────────────────────────────
 const EIGHT_EVENT_TYPES = [
@@ -219,7 +220,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
   useEffect(() => {
     if (events.length === 0) {
       setLoading(true)
-      fetch('https://peersunity.com/api/v1/events/all')
+      fetch('https://unity.peersglobal.com/api/v1/events/all')
         .then((res) => res.json())
         .then((json) => {
           const data = json.data || json
@@ -251,7 +252,50 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
     return Array.from(citySet)
   }, [events])
 
-  // Filtered Events
+  // Format event start time in India Standard Time (Asia/Kolkata)
+  const formatEventIst = (ev: PeerEvent) => {
+    if (ev.start_at) {
+      const parsed = new Date(ev.start_at)
+      if (!Number.isNaN(parsed.getTime())) {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        }).format(parsed)
+        return `${formatted} IST`
+      }
+    }
+    return ev.formatted_start_at || ev.date || 'Upcoming Session'
+  }
+
+  // Separate Upcoming / Live from Past events
+  const { upcomingEvents, pastEvents } = useMemo(() => {
+    const now = Date.now()
+    const upcoming: PeerEvent[] = []
+    const past: PeerEvent[] = []
+
+    filteredEvents.forEach((ev) => {
+      const statusLower = (ev.status || '').toLowerCase()
+      const startMs = ev.start_at ? new Date(ev.start_at).getTime() : NaN
+      const isPast =
+        statusLower === 'past' ||
+        statusLower === 'completed' ||
+        statusLower === 'ended' ||
+        (!Number.isNaN(startMs) && startMs < now && statusLower !== 'live' && statusLower !== 'today')
+
+      if (isPast) {
+        past.push(ev)
+      } else {
+        upcoming.push(ev)
+      }
+    })
+
+    return { upcomingEvents: upcoming, pastEvents: past }
+  }, [filteredEvents])
   const filteredEvents = useMemo(() => {
     return events.filter((ev) => {
       const matchCity =
@@ -734,61 +778,136 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
               <p className="text-sm text-slate-500">Loading events calendar...</p>
             </div>
           ) : filteredEvents.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredEvents.map((ev) => (
-                <div
-                  key={ev.event_id || ev.id || ev.title}
-                  className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
-                >
-                  <div>
-                    {(ev.image_url || ev.image) && (
-                      <div className="relative h-44 w-full overflow-hidden bg-slate-900">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={ev.image_url || ev.image}
-                          alt={ev.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
-                        <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-[10px] font-bold text-white uppercase tracking-wider">
-                          {ev.mode === 'virtual' ? 'Online' : ev.location || 'In Person'}
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="p-6 space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-semibold text-[#0062D2]">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>{ev.formatted_start_at || ev.date || 'Upcoming Session'}</span>
-                      </div>
-
-                      <h3 className="font-serif font-bold text-slate-950 text-lg leading-snug group-hover:text-[#0062D2] transition-colors">
-                        {ev.title}
-                      </h3>
-
-                      <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed font-light">
-                        {ev.description || 'Join fellow verified entrepreneurs for this curated PEERS GLOBAL gathering.'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-6 pt-0 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500">
-                      {ev.circle?.name || 'Peers Global Community'}
+            <div className="space-y-12">
+              {upcomingEvents.length > 0 && (
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                      Upcoming &amp; Live Sessions
+                    </h3>
+                    <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                      {upcomingEvents.length} Upcoming
                     </span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {upcomingEvents.map((ev) => (
+                      <div
+                        key={ev.event_id || ev.id || ev.title}
+                        className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+                      >
+                        <div>
+                          {(ev.image_url || ev.image) && (
+                            <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={ev.image_url || ev.image}
+                                alt={ev.title}
+                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                              <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-[10px] font-bold text-white uppercase tracking-wider">
+                                {ev.mode === 'virtual' ? 'Online' : ev.location || 'In Person'}
+                              </span>
+                            </div>
+                          )}
 
-                    <a
-                      href="https://unity.peersglobal.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0062D2] hover:text-[#0052B4]"
-                    >
-                      <span>Register on App</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
+                          <div className="p-6 space-y-3">
+                            <div className="flex items-center gap-2 text-xs font-semibold text-[#0062D2]">
+                              <Calendar className="w-3.5 h-3.5" />
+                              <span>{formatEventIst(ev)}</span>
+                            </div>
+
+                            <h3 className="font-serif font-bold text-slate-950 text-lg leading-snug group-hover:text-[#0062D2] transition-colors">
+                              {ev.title}
+                            </h3>
+
+                            <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed font-light">
+                              {ev.description || 'Join fellow verified entrepreneurs for this curated PEERS GLOBAL gathering.'}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="p-6 pt-0 border-t border-slate-100 flex items-center justify-between">
+                          <span className="text-xs font-semibold text-slate-500">
+                            {ev.circle?.name || 'Peers Global Community'}
+                          </span>
+
+                          <a
+                            href="https://unity.peersglobal.com/share?type=events"
+                            onClick={(e) => handleSmartAppDownload(e, 'https://unity.peersglobal.com/share?type=events')}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0062D2] hover:text-[#0052B4]"
+                          >
+                            <span>Register on App</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              ))}
+              )}
+
+              {pastEvents.length > 0 && (
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-700">
+                      Past Sessions
+                    </h3>
+                    <span className="text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">
+                      {pastEvents.length} Completed
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 opacity-90">
+                    {pastEvents.map((ev) => (
+                      <div
+                        key={`past-${ev.event_id || ev.id || ev.title}`}
+                        className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm flex flex-col justify-between group"
+                      >
+                        <div>
+                          {(ev.image_url || ev.image) && (
+                            <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={ev.image_url || ev.image}
+                                alt={ev.title}
+                                className="w-full h-full object-cover"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                              <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-[10px] font-bold text-slate-200 uppercase tracking-wider">
+                                Past Event
+                              </span>
+                            </div>
+                          )}
+
+                          <div className="p-6 space-y-3">
+                            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                              <Calendar className="w-3.5 h-3.5" />
+                              <span>{formatEventIst(ev)}</span>
+                            </div>
+
+                            <h3 className="font-serif font-bold text-slate-900 text-lg leading-snug">
+                              {ev.title}
+                            </h3>
+
+                            <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed font-light">
+                              {ev.description || 'Completed PEERS GLOBAL gathering.'}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="p-6 pt-0 border-t border-slate-100 flex items-center justify-between">
+                          <span className="text-xs font-semibold text-slate-500">
+                            {ev.circle?.name || 'Peers Global Community'}
+                          </span>
+                          <span className="text-xs font-medium text-slate-400">Completed</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             /* Guiding Fallback: Never display an empty calendar */
@@ -1011,7 +1130,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
               </GalaxyButton>
 
               <GalaxyButton
-                href="https://peersunity.com/share?type=membership"
+                href="https://unity.peersglobal.com/share?type=membership"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="transparent"

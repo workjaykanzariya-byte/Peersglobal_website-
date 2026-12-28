@@ -6,7 +6,7 @@ import { isMobileDevice, getDesktopStoreUrl, isAppDeepLink } from '@/lib/utils/a
 /**
  * Global App Link Interceptor
  * - On Mobile (iOS/Android): Does nothing; allows native deep linking to launch the app directly.
- * - On Desktop / Laptop / PC: Intercepts clicks on any app deep links (e.g. peersunity.com/share?...)
+ * - On Desktop / Laptop / PC: Intercepts clicks on any app deep links (e.g. unity.peersglobal.com/share?...)
  *   and redirects the user directly to the Google Play Store (on Windows/Linux) or Apple App Store (on Mac),
  *   preventing the user from ever seeing the web fallback ("Opening Peers Global Unity...") screen.
  */

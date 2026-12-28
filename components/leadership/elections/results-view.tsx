@@ -62,10 +62,6 @@ export function ResultsView({ initialToken }: ResultsViewProps) {
       {/* Header Banner */}
       <div className="p-7 sm:p-10 rounded-3xl bg-[#040F24] text-white border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-rose-400 text-xs font-bold uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-            Confidential Candidate Portal
-          </div>
           <h1 className="font-semibold text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">Real-Time Vote Performance</h1>
           <p className="text-xs sm:text-sm text-slate-300 font-normal">
             Secure tracking of verified member votes cast in your jurisdiction.

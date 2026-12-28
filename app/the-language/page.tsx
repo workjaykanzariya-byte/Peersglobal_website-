@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     'Life Impactor',
     'LSR Model',
     'Unity App',
-    '10 Forms of Collaboration',
+    '10 Ways of Collaboration',
   ],
 }
 
@@ -195,7 +195,7 @@ const REFERENCE_TABLE_DATA = [
     meaning: 'A trusted space for sensitive, discreet entrepreneurial conversations.',
   },
   {
-    word: '10 Forms of Collaboration',
+    word: '10 Ways of Collaboration',
     badge: 'FRAMEWORK',
     meaning: 'The principal ways Peers create measurable value for one another.',
   },
@@ -214,7 +214,7 @@ export default function TheLanguagePage() {
             '@type': 'DefinedTermSet',
             name: 'The PEERS GLOBAL Language',
             description:
-              'The core lexicon and philosophy of PEERS GLOBAL: Peer, Circle, Powerhouse, Give-First, Life Impactor, LSR, Unity, MindMeld, Confidential Forum, and the 10 Forms of Collaboration.',
+              'The core lexicon and philosophy of PEERS GLOBAL: Peer, Circle, Powerhouse, Give-First, Life Impactor, LSR, Unity, MindMeld, Confidential Forum, and the 10 Ways of Collaboration.',
             hasDefinedTerm: REFERENCE_TABLE_DATA.map((item) => ({
               '@type': 'DefinedTerm',
               name: item.word,
@@ -288,7 +288,7 @@ export default function TheLanguagePage() {
               {/* CTAs */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=verify_and_enter"
+                  href="https://unity.peersglobal.com/share?type=verify_and_enter"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="white-gradient"
@@ -892,7 +892,7 @@ export default function TheLanguagePage() {
                       </svg>
                     </div>
                     <span className="pg-section-eyebrow brand-gradient-text">
-                      10 — THE 10 FORMS OF COLLABORATION
+                      10 — THE 10 WAYS OF COLLABORATION
                     </span>
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-bold text-[#0f131a] tracking-tight">
@@ -1288,7 +1288,7 @@ export default function TheLanguagePage() {
         subtitle="Learn the language. Live the culture. Build without being alone."
         description="PEERS GLOBAL is the World's First Community of Collaboration. Discover Circles, build lasting trust, and achieve impact at scale."
         primaryButtonText="BECOME A PEER"
-        primaryButtonHref="https://peersunity.com/share?type=verify_and_enter"
+        primaryButtonHref="https://unity.peersglobal.com/share?type=verify_and_enter"
         secondaryButtonText="EXPLORE CIRCLES"
         secondaryButtonHref="/circles"
       />

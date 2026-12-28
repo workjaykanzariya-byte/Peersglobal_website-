@@ -115,7 +115,7 @@ export function WhoIsAPeerHomeSection() {
               SEE WHO IS A PEER
             </GalaxyButton>
             <GalaxyButton
-              href="https://peersunity.com/share?type=verify_and_enter"
+              href="https://unity.peersglobal.com/share?type=verify_and_enter"
               target="_blank"
               rel="noopener noreferrer"
               data-analytics="home-become-a-peer"

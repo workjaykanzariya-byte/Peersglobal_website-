@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Image from 'next/image'
@@ -125,11 +125,6 @@ export function TheIdeaClient() {
                 <Link href="/" className="hover:text-white transition-colors">Home</Link>
                 <ChevronRight className="size-3.5 text-slate-400" />
                 <span className="text-sky-300 font-semibold">The Idea</span>
-              </div>
-
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-xs uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-pulse" />
-                <span>THE PHILOSOPHY OF PEERS GLOBAL</span>
               </div>
 
               <div className="space-y-3">
@@ -1158,7 +1153,7 @@ export function TheIdeaClient() {
                   </div>
                   <div className="flex items-start gap-3 p-2.5 rounded-xl bg-white/5 border border-white/10">
                     <span className="size-2 rounded-full bg-amber-400 mt-1.5 shrink-0" />
-                    <p><strong className="text-white">10 Forms of Collaboration:</strong> Structured ways to create and compound mutual value.</p>
+                    <p><strong className="text-white">10 Ways of Collaboration:</strong> Structured ways to create and compound mutual value.</p>
                   </div>
                 </div>
               </div>

@@ -3,7 +3,7 @@ import { fetchSpeakersAndJury } from '@/lib/speakers-jury/api'
 import { SpeakersJuryClient } from '@/components/speakers-jury/speakers-jury-client'
 
 export const metadata: Metadata = {
-  title: 'Speakers & Jury | Peers Global',
+  title: 'Speakers & Jury',
   description:
     'Meet the practitioners, mentors, and independent jury members shaping masterclasses, awards, and leadership across Peers Global.',
   alternates: {

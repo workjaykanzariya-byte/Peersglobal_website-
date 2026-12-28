@@ -37,7 +37,7 @@ import {
 } from 'lucide-react'
 import { OtpSixBoxInput } from '../otp-six-box-input'
 
-const API_BASE = process.env.NEXT_PUBLIC_LEADERSHIP_API_BASE_URL || 'https://peersunity.com/api/v1/leadership'
+const API_BASE = process.env.NEXT_PUBLIC_LEADERSHIP_API_BASE_URL || 'https://unity.peersglobal.com/api/v1/leadership'
 
 export interface EvaluationCriterion {
   id: string

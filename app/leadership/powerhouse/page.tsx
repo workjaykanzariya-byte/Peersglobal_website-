@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PowerhouseClient } from '@/components/leadership/powerhouse-client'
 
 export const metadata: Metadata = {
-  title: 'The Powerhouse | Leadership Team of a Circle | Peers Global',
+  title: 'The Powerhouse | Leadership Team of a Circle',
   description:
     'The Powerhouse is the leadership team of a Peers Global Circle — three committees, three Chairs, nine Leaders. Where leadership begins here.',
   keywords: [

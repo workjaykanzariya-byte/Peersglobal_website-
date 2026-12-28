@@ -182,9 +182,6 @@ function PillarCard({ pillar }: { pillar: UniversePillar }) {
         </div>
 
         <div className="fd-meet-your-mentors__footer">
-          <p className="fd-meet-your-mentors__tagline !max-w-xl text-sm sm:text-base text-slate-600 italic">
-            &ldquo;Do not present testimonials merely as praise for PEERS GLOBAL. Present them as evidence of what becomes possible between people.&rdquo;
-          </p>
           <GalaxyButton
             href="/peer-relationships"
             size="lg"

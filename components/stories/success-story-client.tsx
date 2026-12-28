@@ -310,16 +310,16 @@ export function SuccessStoryClient() {
           {/* 4 Core Hero Stats */}
           <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
-              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">₹120+ Cr</div>
-              <div className="text-xs text-slate-500 font-medium">Collaborative Business Value</div>
+              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">5,000+</div>
+              <div className="text-xs text-slate-500 font-medium">Collaboration Stories</div>
             </div>
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
-              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">10,000+</div>
-              <div className="text-xs text-slate-500 font-medium">Verified Active Founders</div>
+              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">724</div>
+              <div className="text-xs text-slate-500 font-medium">Verified Active Peers</div>
             </div>
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
-              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">200+ Cities</div>
-              <div className="text-xs text-slate-500 font-medium">Across India &amp; 25+ Global Hubs</div>
+              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">41 Cities</div>
+              <div className="text-xs text-slate-500 font-medium">Across 5 Countries</div>
             </div>
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
               <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">100%</div>

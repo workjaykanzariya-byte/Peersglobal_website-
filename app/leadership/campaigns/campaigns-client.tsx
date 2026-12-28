@@ -129,14 +129,6 @@ export function CampaignsClient({ initialCampaigns, isLive }: CampaignsClientPro
         <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-[#E11D48]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl space-y-4">
-          {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-rose-400">
-              PEERS GLOBAL GOVERNANCE
-            </span>
-          </div>
-
           {/* Main Headline with font-serif matching homepage */}
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-white leading-tight">
             Leadership Selection &amp; Elections
@@ -188,7 +180,7 @@ export function CampaignsClient({ initialCampaigns, isLive }: CampaignsClientPro
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-xs font-bold text-emerald-700">Live API Connected</span>
           </div>
-          <div className="text-xs font-bold text-slate-900 mt-1">peersunity.com</div>
+          <div className="text-xs font-bold text-slate-900 mt-1">unity.peersglobal.com</div>
           <div className="text-[11px] text-slate-500 font-normal">Laravel 12 REST Engine</div>
         </div>
       </div>

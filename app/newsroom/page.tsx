@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { NewsroomPageClient } from '@/components/newsroom/newsroom-page-client'
 
 export const metadata: Metadata = {
-  title: 'Newsroom | Peers Global',
+  title: 'Newsroom',
   description:
     'Announcements, press releases, media coverage and the Peers Global media kit.',
   keywords: [

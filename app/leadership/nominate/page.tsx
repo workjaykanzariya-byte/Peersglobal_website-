@@ -5,7 +5,7 @@ import { NominationSingleForm } from '@/components/leadership/nomination-single-
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Apply for Leadership — File Your Nomination | Peers Global',
+  title: 'Apply for Leadership — File Your Nomination',
   description:
     'Nominate yourself for a leadership position at Peers Global. Democratic, high-trust election process for Circle Chairs, Industry Directors, Circle Leaders and Executive Directors.',
   alternates: {

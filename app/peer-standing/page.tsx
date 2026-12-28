@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { PeerStandingClient } from '@/components/currency/peer-standing-client'
 
 export const metadata: Metadata = {
-  title: 'Peer Standing | Peers Global',
+  title: 'Peer Standing',
   description:
     'Peer Standing is the recognition you earn through contribution — conferred by the entrepreneurs you helped, never purchased.',
   keywords: [

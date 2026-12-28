@@ -11,8 +11,8 @@ function getCandidateOrigins(): string[] {
   return Array.from(new Set([UNITY_API_ORIGIN, PRODUCTION_UNITY_ORIGIN].filter(Boolean)));
 }
 
-// Cache in memory for instant responses
-let localMemoryCache: SuccessStory[] = [...FALLBACK_STORIES];
+// Cache in memory for instant responses (populated only from live API)
+let localMemoryCache: SuccessStory[] = [];
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);

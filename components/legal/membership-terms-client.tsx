@@ -463,7 +463,7 @@ export function MembershipTermsClient() {
 
               <div className="flex flex-wrap items-center gap-4 pt-3">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=explore_circles"
+                  href="https://unity.peersglobal.com/share?type=explore_circles"
                   target="_blank"
                   rel="noopener noreferrer"
                   size="default"

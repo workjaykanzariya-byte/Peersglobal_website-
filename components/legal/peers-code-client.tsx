@@ -177,7 +177,7 @@ export function PeersCodeClient() {
                 </GalaxyButton>
 
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=verify_and_enter"
+                  href="https://unity.peersglobal.com/share?type=verify_and_enter"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="secondary"

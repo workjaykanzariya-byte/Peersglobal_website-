@@ -105,7 +105,7 @@ export function WhatIsPeersGlobalSection() {
           {/* Stat 2 */}
           <div className="flex flex-col items-center">
             <span className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight leading-none">
-              10,000+
+              5,000+
             </span>
             <span className="mt-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] text-slate-600">
               COLLABORATION WINS
@@ -755,7 +755,7 @@ export function CollaborationStoriesMosaicSection() {
         
         {/* Huge Stat Number (Screenshot 5) */}
         <span className="font-sans text-5xl sm:text-6xl lg:text-7xl font-semibold text-slate-900 tracking-tight leading-none">
-          10,000+
+          5,000+
         </span>
 
         {/* Title */}

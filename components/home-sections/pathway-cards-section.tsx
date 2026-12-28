@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState, useEffect } from 'react'
 import { fetchGalleryPhotos, resolveImageUrl, type ApiGalleryPhoto } from '@/lib/api/web-content'
@@ -400,16 +400,14 @@ export function PathwayCardsSection() {
                       <strong>Your Inner Board.</strong>
                     </li>
                   </ul>
-                  <p className="fd-pathway-cards__desc--sub pt-1 text-xs text-slate-300">
-                    The existing PEERS GLOBAL model describes Circles as structured groups of approximately 20–40 entrepreneurs, with category exclusivity and defined collaboration practices.
-                  </p>
+
                   <p className="fd-pathway-cards__quote pt-1">
                     &ldquo;The value of a Circle is not how many people are in the room. It is how deeply the people in the room can contribute to one another.&rdquo;
                   </p>
                 </div>
               </div>
               <div className="pt-2 flex justify-center sm:justify-start w-full">
-                <a className="fd-pathway-cards__btn" href="https://peersunity.com/share?type=explore_circles" target="_blank" rel="noopener noreferrer" aria-label="Find Your Circle">FIND YOUR CIRCLE →</a>
+                <a className="fd-pathway-cards__btn" href="https://unity.peersglobal.com/share?type=explore_circles" target="_blank" rel="noopener noreferrer" aria-label="Find Your Circle">FIND YOUR CIRCLE →</a>
               </div>
             </div>
           </div>
@@ -462,7 +460,7 @@ export function PathwayCardsSection() {
             <div className="fd-pathway-cards__body">
               <div className="fd-pathway-cards__text">
                 <div className="fd-pathway-cards__head">
-                  <p className="fd-pathway-cards__eyebrow !text-[#38BDF8]">THE 10 FORMS OF COLLABORATION</p>
+                  <p className="fd-pathway-cards__eyebrow !text-[#38BDF8]">THE 10 WAYS OF COLLABORATION</p>
                   <h2 className="fd-pathway-cards__title">
                     <span>Collaboration means more than</span>{' '}
                     <span>exchanging business cards.</span>
@@ -519,7 +517,7 @@ export function PathwayCardsSection() {
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start gap-3 pt-2 w-full">
-                <a className="fd-pathway-cards__btn" href="https://peersunity.com/share?type=explore_circles" target="_blank" rel="noopener noreferrer" aria-label="Find Your Circle">Find Your Circle</a>
+                <a className="fd-pathway-cards__btn" href="https://unity.peersglobal.com/share?type=explore_circles" target="_blank" rel="noopener noreferrer" aria-label="Find Your Circle">Find Your Circle</a>
                 <a
                   className="animated-glow-btn group inline-flex p-[1.5px] rounded-full transition-all"
                   href="/start-a-circle"
@@ -872,9 +870,6 @@ export function PathwayCardsSection() {
                 </ul>
 
                 <div className="flex flex-col gap-1 pt-1">
-                  <p className="fd-pathway-cards__desc--sub text-xs text-slate-300">
-                    <strong className="text-white font-medium">The thought that brings the section together:</strong>
-                  </p>
                   <p className="fd-pathway-cards__quote pt-0.5">
                     &ldquo;You may join for what you need today. You may stay for what you are able to create together tomorrow.&rdquo;
                   </p>

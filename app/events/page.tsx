@@ -3,7 +3,7 @@ import { EventsPageClient } from '@/components/events/events-page-client'
 import { fetchEvents } from '@/lib/api/unity'
 
 export const metadata: Metadata = {
-  title: 'Events | Membership is an Ongoing Journey | Peers Global',
+  title: 'Events | Membership is an Ongoing Journey',
   description:
     'Throughout the year, PEERS GLOBAL creates opportunities to meet beyond the regular Circle rhythm. Monthly Circle Meetings, Mega Networking, MindMeld, Retreats, Family Meetups, Awards and Summits.',
   keywords: [

@@ -3,7 +3,7 @@ import { PeerProfileClient } from '@/components/peers/peer-profile-client'
 import { PeerMemberProfile } from '@/lib/api/members'
 
 export const metadata: Metadata = {
-  title: 'Peers Global Genie — Verified Peer Member | Peers Global',
+  title: 'Peers Global Genie — Verified Peer Member',
   description:
     'Peers Global Genie is the Verified Peer Member at Peers Global Member Company based in Ahmedabad, India.',
   openGraph: {

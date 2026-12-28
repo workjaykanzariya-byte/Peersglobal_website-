@@ -295,7 +295,7 @@ export function SitemapClient() {
                 </GalaxyButton>
 
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=explore_circles"
+                  href="https://unity.peersglobal.com/share?type=explore_circles"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="transparent"

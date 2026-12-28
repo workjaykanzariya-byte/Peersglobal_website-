@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { GalleryPageClient } from '@/components/gallery/gallery-page-client'
 
 export const metadata: Metadata = {
-  title: 'Gallery | Peers Global',
+  title: 'Gallery',
   description:
     'Circle meetings, conclaves, summits and celebrations across the Peers Global community.',
   keywords: [

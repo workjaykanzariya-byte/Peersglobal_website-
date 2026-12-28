@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { OurStoryClient } from '@/components/our-story/our-story-client'
 
 export const metadata: Metadata = {
-  title: 'Our Story | Peers Global',
+  title: 'Our Story',
   description:
     'How Peers Global began, what it has become, and where it is going. The story of a community built so entrepreneurs would not have to build alone.',
   keywords: [

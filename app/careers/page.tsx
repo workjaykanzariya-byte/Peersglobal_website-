@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { CareersClient } from '@/components/company/careers-client'
 
 export const metadata: Metadata = {
-  title: 'Careers | Peers Global',
+  title: 'Careers',
   description:
     'Building the infrastructure for how entrepreneurs collaborate. Explore open engineering, community operations, media, and design roles at our Ahmedabad headquarters.',
   keywords: [

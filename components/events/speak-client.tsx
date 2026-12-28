@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -194,14 +194,6 @@ export function SpeakClient() {
           <div className="fd-hero__wrapper !max-w-3xl">
             <div className="fd-hero__stack">
               <div className="fd-hero__group">
-                {/* Gradient Pill Label */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-900/60 via-indigo-900/50 to-rose-900/60 backdrop-blur-md border border-white/20 shadow-lg">
-                  <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] animate-pulse" />
-                  <span className="pg-section-eyebrow bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FB7185] bg-clip-text text-transparent">
-                    CONTRIBUTING FROM THE STAGE
-                  </span>
-                </div>
-
                 {/* Main Headline with Gradient Brand Accent */}
                 <h1 className="fd-hero__headline !text-3xl sm:!text-5xl lg:!text-[54px] !leading-[1.12] font-bold tracking-tight text-white">
                   Speak at{' '}

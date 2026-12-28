@@ -139,7 +139,7 @@ export function SiteHeader() {
             aria-label="Primary Navigation"
             onMouseEnter={keepMenuOpen}
             onMouseLeave={handleMouseLeave}
-            className="relative hidden lg:flex items-center gap-1 xl:gap-1.5 h-full py-2"
+            className="relative hidden xl:flex items-center gap-1 xl:gap-1.5 h-full py-2"
           >
             {/* Smooth Sliding Pill Indicator */}
             <span
@@ -310,7 +310,7 @@ export function SiteHeader() {
           {/* Right Side Actions: DESKTOP ONLY DOWNLOAD BUTTON & MOBILE MENU BUTTON */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* BECOME A LEADER CTA: Desktop */}
-            <div className="hidden lg:inline-flex items-center">
+            <div className="hidden xl:inline-flex items-center">
               <GalaxyButton
                 href="/leadership/nominate"
                 variant="gradient-white"
@@ -321,8 +321,8 @@ export function SiteHeader() {
               </GalaxyButton>
             </div>
 
-            {/* LOTTIE ANIMATED DOWNLOAD ICON CTA: Desktop (lg:), hidden on mobile view */}
-            <div className="hidden lg:inline-flex items-center shrink-0">
+            {/* LOTTIE ANIMATED DOWNLOAD ICON CTA: Desktop (xl:), hidden on mobile/tablet view */}
+            <div className="hidden xl:inline-flex items-center shrink-0">
               <LottieDownloadButton />
             </div>
 
@@ -333,7 +333,7 @@ export function SiteHeader() {
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-menu"
-              className="p-2 -mr-1 rounded-lg text-[#0F131A] hover:bg-black/[0.04] active:bg-black/[0.08] transition-colors focus:outline-none flex items-center justify-center shrink-0 cursor-pointer lg:hidden"
+              className="p-2 -mr-1 rounded-lg text-[#0F131A] hover:bg-black/[0.04] active:bg-black/[0.08] transition-colors focus:outline-none flex items-center justify-center shrink-0 cursor-pointer xl:hidden"
             >
               {mobileMenuOpen ? (
                 <svg
@@ -378,7 +378,7 @@ export function SiteHeader() {
       {mobileMenuOpen ? (
         <div
           id="mobile-nav-menu"
-          className="lg:hidden fixed inset-x-0 top-16 sm:top-20 bottom-0 z-[100] bg-white flex flex-col justify-between overflow-y-auto overscroll-contain px-5 py-6 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200"
+          className="xl:hidden fixed inset-x-0 top-16 sm:top-20 bottom-0 z-[100] bg-white flex flex-col justify-between overflow-y-auto overscroll-contain px-5 py-6 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200"
           style={{ height: 'calc(100dvh - 4rem)' }}
         >
           <div>

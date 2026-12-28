@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ApplyToLeadClient } from '@/components/leadership/apply-to-lead-client'
 
 export const metadata: Metadata = {
-  title: 'Apply to Lead | Peers Global',
+  title: 'Apply to Lead',
   description:
     'Leadership begins when contribution becomes responsibility. Apply to lead a Circle, an Industry or an entire ecosystem with PEERS GLOBAL.',
   keywords: [

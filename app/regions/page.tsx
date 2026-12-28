@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { DistrictsRegionsClient } from '@/components/map/districts-regions-client'
 
 export const metadata: Metadata = {
-  title: 'Districts & Regions | Peers Global',
+  title: 'Districts & Regions',
   description:
     'Cities that grow together. How Peers Global organizes territorial regions to help entrepreneurs unlock cross-city trade, supply chains, and joint ventures.',
   keywords: [

@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { PrivacyPolicyClient } from '@/components/legal/privacy-policy-client'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Peers Global',
+  title: 'Privacy Policy',
   description:
     'Information collection, DPDP Act 2023 compliance, data retention, and privacy safeguards for Peers Global members.',
   keywords: [

@@ -173,7 +173,7 @@ export function TiersClient() {
                   Download App
                 </GalaxyButton>
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=membership"
+                  href="https://unity.peersglobal.com/share?type=membership"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="white-gradient"
@@ -393,7 +393,7 @@ export function TiersClient() {
 
               <div className="pt-4 border-t border-slate-100">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=membership"
+                  href="https://unity.peersglobal.com/share?type=membership"
                   target="_blank"
                   rel="noopener noreferrer"
                   size="default"
@@ -401,9 +401,7 @@ export function TiersClient() {
                 >
                   Apply for Membership
                 </GalaxyButton>
-                <p className="text-[10px] text-slate-400 text-center mt-2.5 opacity-0 select-none">
-                  Alignment spacer
-                </p>
+
               </div>
             </div>
 
@@ -465,7 +463,7 @@ export function TiersClient() {
 
               <div className="pt-4 border-t border-white/10">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=membership"
+                  href="https://unity.peersglobal.com/share?type=membership"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="transparent-light"
@@ -505,11 +503,9 @@ export function TiersClient() {
 
               <div className="pt-4 border-t border-slate-100">
                 <p className="text-[11px] text-slate-500 font-medium">
-                  Global collaboration across 25+ countries.
+                  Global collaboration across 5 countries.
                 </p>
-                <p className="text-[10px] text-slate-400 mt-2.5 opacity-0 select-none">
-                  Alignment Spacer
-                </p>
+
               </div>
             </div>
 
@@ -635,11 +631,11 @@ export function TiersClient() {
             </p>
           </div>
 
-          {/* Deliverables Grid + Grand Total Card */}
+          {/* Deliverables Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-            {/* Left 8 Cols: Value Grid */}
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Full Width: Value Grid */}
+            <div className="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {RECEIVE_ROWS.map((row, idx) => (
                 <div
                   key={idx}
@@ -658,42 +654,6 @@ export function TiersClient() {
                   </span>
                 </div>
               ))}
-            </div>
-
-            {/* Right 4 Cols: Grand Summary Card */}
-            <div className="lg:col-span-4 rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 text-white p-7 sm:p-8 shadow-xl flex flex-col justify-between min-h-[380px] border border-slate-800">
-              <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-[#FDE68A]/15 to-[#D97706]/15 border border-[#F59E0B]/40 text-[#FBBF24] text-xs font-semibold uppercase tracking-wider mb-6">
-                  <Award className="size-3.5" />
-                  Value Multiplier
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-400 font-light mb-1">
-                  Guaranteed Delivered Value
-                </p>
-                <div className="text-3xl sm:text-4xl font-bold text-white font-mono tracking-tight mb-4">
-                  ₹2,00,000+
-                </div>
-
-                <div className="h-px w-full bg-slate-800 my-4" />
-
-                <p className="text-xs text-slate-300 font-light leading-relaxed">
-                  You receive roughly <strong className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFF0A5] to-[#F6D365] font-semibold">6x to 7x return</strong> in direct event and leadership infrastructure for an investment of ~₹33,000–₹40,000 all-in.
-                </p>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-slate-800/80">
-                <Link
-                  href="/membership"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] hover:opacity-95 text-white font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all group uppercase tracking-wider"
-                >
-                  <span>Claim Your Seat</span>
-                  <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <p className="text-[11px] text-slate-400 text-center mt-3 font-light">
-                  Direct peer vetting • No sales pitches
-                </p>
-              </div>
             </div>
 
           </div>
@@ -815,7 +775,7 @@ export function TiersClient() {
 
               <div className="pt-4 border-t border-slate-100">
                 <Link
-                  href="/terms"
+                  href="/membership-terms"
                   className="text-xs font-bold text-[#0062D2] hover:text-[#0052B4] inline-flex items-center gap-1.5 uppercase tracking-wider"
                 >
                   <span>Read Full Membership Terms</span>
@@ -913,7 +873,7 @@ export function TiersClient() {
 
               <div className="relative z-10 flex flex-col gap-3">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=membership"
+                  href="https://unity.peersglobal.com/share?type=membership"
                   target="_blank"
                   rel="noopener noreferrer"
                   size="default"

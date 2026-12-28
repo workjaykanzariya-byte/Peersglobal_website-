@@ -149,7 +149,7 @@ export function EventDetailClient({ event }: EventDetailClientProps) {
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <Link href="/community" className="hover:text-blue-600 transition-colors">
+            <Link href="/events" className="hover:text-blue-600 transition-colors">
               Community Life
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />

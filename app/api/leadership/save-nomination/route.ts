@@ -146,7 +146,7 @@ export async function POST(req: Request) {
     let liveNominationId = candidateId
 
     // 1. Submit to Live Production Backend API
-    // PRIMARY ENDPOINT for Admin Panel: POST https://peersunity.com/api/v1/leadership/public/nominations
+    // PRIMARY ENDPOINT for Admin Panel: POST https://unity.peersglobal.com/api/v1/leadership/public/nominations
     try {
       const documentsList = (Array.isArray(documents) && documents.length > 0)
         ? documents

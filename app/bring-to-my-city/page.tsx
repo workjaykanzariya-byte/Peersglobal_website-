@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { BringToMyCityClient } from '@/components/circles/bring-to-my-city-client'
 
 export const metadata: Metadata = {
-  title: 'Bring Peers Global to Your City | Peers Global',
+  title: 'Bring Peers Global to Your City',
   description:
     'No Circle in your city yet? Tell us. The entrepreneurs who bring this community to a new city are the ones who shape it there.',
   keywords: [

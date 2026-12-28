@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { SocialImpactClient } from '@/components/social-impact/social-impact-client'
 
 export const metadata: Metadata = {
-  title: 'Foundation & Social Impact | Peers Global',
+  title: 'Foundation & Social Impact',
   description:
     'How Peers Global creates impact through its foundation: entrepreneurs helping entrepreneurs, employment created, businesses sustained, and communities strengthened.',
   keywords: [

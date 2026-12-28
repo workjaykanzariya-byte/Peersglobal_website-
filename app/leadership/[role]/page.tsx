@@ -55,10 +55,6 @@ export default async function LeadershipRolePage({
 
         <div className="shell relative z-20 max-w-3xl text-center flex flex-col items-center">
           <div className="flex flex-col items-center gap-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/15 px-4 py-1.5 backdrop-blur-md">
-              <span className="size-2 rounded-full bg-[#D4AF37]" aria-hidden />
-              <span className="text-xs font-medium text-[#D4AF37]">{r.code} · Stage {r.stage}</span>
-            </div>
             <h1 className="display text-4xl text-white sm:text-5xl lg:text-6xl tracking-tight">
               {r.name}
             </h1>

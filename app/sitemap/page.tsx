@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { SitemapClient } from '@/components/legal/sitemap-client'
 
 export const metadata: Metadata = {
-  title: 'Sitemap | Peers Global',
+  title: 'Sitemap',
   description:
     'Comprehensive directory of all chapters, portals, pillars, governance frameworks, and resources across Peers Global.',
   keywords: [

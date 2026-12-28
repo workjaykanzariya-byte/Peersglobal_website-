@@ -47,14 +47,6 @@ export function CirclesSection() {
                 <Tag tone="blue" className="px-2.5 py-1 text-[11px] font-semibold">
                   Industry Circle
                 </Tag>
-                {c.seatsOpen > 0 ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                    <span className="size-1.5 rounded-full bg-emerald-500 animate-ping" />
-                    {c.seatsOpen} seats open
-                  </span>
-                ) : (
-                  <Tag tone="neutral">Waitlist</Tag>
-                )}
               </div>
 
               <div>
@@ -91,14 +83,6 @@ export function CirclesSection() {
                 <Tag tone="gold" className="px-2.5 py-1 text-[11px] font-semibold">
                   Purpose-led Circle
                 </Tag>
-                {c.seatsOpen > 0 ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 dark:text-amber-400">
-                    <span className="size-1.5 rounded-full bg-amber-500 animate-ping" />
-                    {c.seatsOpen} seats open
-                  </span>
-                ) : (
-                  <Tag tone="neutral">Waitlist</Tag>
-                )}
               </div>
 
               <div>

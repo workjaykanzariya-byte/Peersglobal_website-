@@ -961,7 +961,7 @@ export function IndustryPageClient() {
         subtitle="Now discover the people who understand it—and the people you may be able to help along the way."
         description="Your industry gives you a context. Your Circle gives you relationships. Your contribution gives those relationships meaning. Peers are Partners in Business and Friends in Life."
         primaryButtonText="FIND YOUR CIRCLE"
-        primaryButtonHref="https://peersunity.com/share?type=explore_circles"
+        primaryButtonHref="https://unity.peersglobal.com/share?type=explore_circles"
         secondaryButtonText=""
       />
 

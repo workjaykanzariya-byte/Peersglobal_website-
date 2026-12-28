@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { InsightsPageClient } from '@/components/insights/insights-page-client'
 
 export const metadata: Metadata = {
-  title: 'Insights | Written by Entrepreneurs Who Have Done the Thing | Peers Global',
+  title: 'Insights | Written by Entrepreneurs Who Have Done the Thing',
   description:
     'There is a difference between knowing something and having lived it. Practical writing on Business Growth, Collaboration, Leadership, Community, and Founder’s Desk.',
   keywords: [

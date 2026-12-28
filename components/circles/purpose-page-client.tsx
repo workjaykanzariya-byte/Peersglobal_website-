@@ -1200,7 +1200,7 @@ export function PurposePageClient() {
                 <div className="pt-2 flex flex-col gap-3">
                   <div>
                     <GalaxyButton
-                      href="https://peersunity.com/share?type=explore_circles"
+                      href="https://unity.peersglobal.com/share?type=explore_circles"
                       target="_blank"
                       rel="noopener noreferrer"
                       size="lg"

@@ -340,7 +340,7 @@ export function ContactPageClient() {
                 <div className="flex items-center gap-6 text-xs text-slate-300 pt-2 border-t border-white/15 w-full max-w-lg">
                   <div className="flex items-center gap-1.5 font-medium">
                     <CheckCircle2 className="w-4 h-4 [stroke:url(#contactBrandGrad)]" />
-                    <span>24–48h Secretariat SLA</span>
+                    <span>&lt; 24h Secretariat SLA</span>
                   </div>
                   <div className="flex items-center gap-1.5 font-medium">
                     <Sparkles className="w-4 h-4 [stroke:url(#contactBrandGrad)]" />

@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
 import { ClosingCtaSection } from '@/components/site/ClosingCtaSection'
+import { handleSmartAppDownload } from '@/lib/utils/app-link'
 import {
   Factory,
   Building2,
@@ -412,9 +413,9 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
               {/* Stat Band */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg pt-6 border-t border-white/15">
                 {[
-                  { icon: Building2, value: totalCircles > 18 ? `${totalCircles}+` : '250+', label: 'Live Circles' },
-                  { icon: MapPin, value: totalCities > 12 ? `${totalCities}+` : '45+', label: 'Active Cities' },
-                  { icon: Users, value: `${totalSeatsOpen > 0 ? totalSeatsOpen : '350+'}`, label: 'Seats Open' },
+                  { icon: Building2, value: '41+', label: 'Live Circles' },
+                  { icon: MapPin, value: totalCities > 0 ? `${totalCities}` : '41', label: 'Active Cities' },
+                  { icon: Globe, value: '5', label: 'Countries' },
                 ].map((s) => {
                   const Icon = s.icon
                   return (
@@ -1507,7 +1508,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                   return (
                     <div
                       key={category.slug}
-                      onClick={() => handleOpenCategoryModal(category)}
+                      onClick={(e) => handleSmartAppDownload(e, 'unity.peersglobal.com://circles')}
                       className="group relative p-[1.5px] rounded-[28px] bg-slate-200/90 hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:via-[#6366F1] hover:to-[#E11D48] shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
                     >
                       <div className="relative w-full h-full bg-white rounded-[26.5px] p-6 sm:p-7 flex flex-col items-center justify-center text-center min-h-[190px] sm:min-h-[210px]">
@@ -1581,7 +1582,7 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                   return (
                     <div
                       key={category.slug}
-                      onClick={() => handleOpenCategoryModal(category)}
+                      onClick={(e) => handleSmartAppDownload(e, 'unity.peersglobal.com://circles')}
                       className="group relative p-[1.5px] rounded-[28px] bg-slate-200/90 hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:via-[#6366F1] hover:to-[#E11D48] shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
                     >
                       <div className="relative w-full h-full bg-white rounded-[26.5px] p-6 sm:p-7 flex flex-col items-center justify-center text-center min-h-[190px] sm:min-h-[210px]">
@@ -1783,10 +1784,10 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
             {/* Close Button */}
             <button
               onClick={() => setSelectedCategoryForModal(null)}
-              className="absolute top-5 right-5 size-9 rounded-full bg-gradient-to-br from-blue-500/10 via-indigo-500/10 to-rose-500/15 hover:from-blue-500/20 hover:via-indigo-500/20 hover:to-rose-500/25 border border-blue-200/60 shadow-xs flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
+              className="absolute top-5 right-5 size-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 shadow-xs flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
               aria-label="Close modal"
             >
-              <X className="size-5 stroke-[url(#brandIconGrad)] stroke-[2.5] text-[#1D4ED8] group-hover:rotate-90 transition-transform duration-200" />
+              <X className="size-5 stroke-[2.5] text-slate-700 group-hover:text-slate-950 group-hover:rotate-90 transition-transform duration-200" />
             </button>
 
             {/* Header: Category Badge + Title */}
@@ -1912,9 +1913,6 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                               {circle.name}
                             </h4>
                           </div>
-                          <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 shrink-0">
-                            {circle.seatsOpen || 30} Seats Open
-                          </span>
                         </div>
 
                         <p className="text-xs text-slate-600 leading-relaxed mb-3 line-clamp-2">

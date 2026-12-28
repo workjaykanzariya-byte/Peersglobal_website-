@@ -137,14 +137,6 @@ export function OurStoryClient() {
                 <span className="bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent font-semibold">Our Story</span>
               </div>
 
-              {/* Eyebrow Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-900/60 via-indigo-900/50 to-rose-900/60 backdrop-blur-md border border-white/20 shadow-lg">
-                <span className="inline-block size-2 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] animate-pulse" />
-                <span className="pg-section-eyebrow bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] bg-clip-text text-transparent">
-                  OUR STORY &amp; FOUNDATION
-                </span>
-              </div>
-
               {/* H1 Heading */}
               <div className="space-y-3">
                 <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-semibold text-white tracking-tight leading-[1.14]">
@@ -614,79 +606,6 @@ export function OurStoryClient() {
               </div>
             </div>
 
-          </div>
-
-        </div>
-      </section>
-
-      {/* =========================================================================
-          5. THE JOURNEY SO FAR (TIMELINE)
-          ========================================================================= */}
-      <section id="journey-so-far" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-white border-b border-cool-grey-250/80">
-        <div className="max-w-7xl mx-auto space-y-14">
-          
-          <div className="max-w-3xl space-y-3">
-            <div className="flex items-center gap-2.5">
-              <span className="pg-section-eyebrow brand-gradient-text">
-                ACCURATE MEMORY &amp; MILESTONES
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-slate-950 tracking-tight leading-tight">
-              The Journey So Far
-            </h2>
-            <p className="text-sm sm:text-base text-cool-grey-600 font-normal leading-relaxed">
-              A story becomes meaningful when it can be remembered accurately. That is why the PEERS GLOBAL story should be told through a dated timeline—not reconstructed later from memory.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {VERIFIED_TIMELINE.map((item, idx) => (
-              <div
-                key={item.tag}
-                className="group relative p-[1.5px] rounded-3xl bg-slate-200/90 hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:via-[#6366F1] hover:to-[#E11D48] shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between cursor-pointer"
-                tabIndex={0}
-                role="article"
-              >
-                <div className="relative w-full h-full bg-white rounded-[22.5px] p-7 sm:p-8 flex flex-col justify-between space-y-6">
-                  <div className="space-y-4">
-                    {/* Header */}
-                    <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
-                      <span className="text-[11px] font-mono font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-gradient-to-r from-blue-50 to-rose-50 border border-slate-200/80 brand-gradient-text shadow-2xs">
-                        {item.tag}
-                      </span>
-                      <span className="text-xs font-mono font-bold text-slate-400">
-                        MILESTONE #{String(idx + 1).padStart(2, '0')}
-                      </span>
-                    </div>
-
-                    {/* Title & Desc */}
-                    <div className="space-y-2">
-                      <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-950 group-hover:bg-gradient-to-r group-hover:from-[#1D4ED8] group-hover:to-[#E11D48] group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300 leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-cool-grey-600 font-normal leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Bottom Highlight */}
-                  <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs font-semibold group-hover:brand-gradient-text text-slate-700 transition-colors">
-                      <span className="size-2 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] shrink-0" />
-                      <span className="brand-gradient-text font-bold">{item.highlight}</span>
-                    </div>
-                    <ChevronRight className="size-4 text-slate-400 group-hover:text-[#E11D48] group-hover:translate-x-1.5 transition-all duration-300" />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50/50 via-white to-rose-50/50 border border-slate-200/90 shadow-2xs text-center">
-            <span className="text-xs font-mono font-bold tracking-wider brand-gradient-text uppercase">
-              [ALL DATES, MILESTONES AND CLAIMS TO BE VERIFIED BEFORE PUBLICATION]
-            </span>
           </div>
 
         </div>

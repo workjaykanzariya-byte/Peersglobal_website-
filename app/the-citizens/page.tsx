@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import '@/app/sections.css'
 import { ClosingCtaSection } from '@/components/site/ClosingCtaSection'
@@ -194,7 +194,7 @@ export default function TheCitizensPage() {
               {/* CTAs */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <GalaxyButton
-                  href="https://peersunity.com/share?type=verify_and_enter"
+                  href="https://unity.peersglobal.com/share?type=verify_and_enter"
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="white-gradient"
@@ -217,7 +217,7 @@ export default function TheCitizensPage() {
               {/* Stat Band */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg pt-6 border-t border-white/15">
                 {[
-                  { icon: Users, value: '10,000+', label: 'Active Citizens' },
+                  { icon: Users, value: '724', label: 'Active Peers' },
                   { icon: Award, value: '7 Stages', label: 'Leadership Pathway' },
                   { icon: Globe, value: '100%', label: 'Entrepreneur-Led' },
                 ].map((s) => {
@@ -397,7 +397,7 @@ export default function TheCitizensPage() {
                 </div>
 
                 <Link
-                  href="https://peersunity.com/share?type=verify_and_enter"
+                  href="https://unity.peersglobal.com/share?type=verify_and_enter"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full rounded-full bg-[#0062D2] hover:bg-[#0052B4] text-white py-3 text-sm font-semibold shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2"
@@ -1008,7 +1008,7 @@ export default function TheCitizensPage() {
         subtitle="Build Your Business. Build Your Relationships. Build Your Circle."
         description="Peers Global — World's First Community of Collaboration. Peers are Partners in Business and Friends in Life."
         primaryButtonText="BECOME A PEER"
-        primaryButtonHref="https://peersunity.com/share?type=verify_and_enter"
+        primaryButtonHref="https://unity.peersglobal.com/share?type=verify_and_enter"
         secondaryButtonText="START A CIRCLE"
         secondaryButtonHref="/leadership"
       />

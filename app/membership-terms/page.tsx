@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { MembershipTermsClient } from '@/components/legal/membership-terms-client'
 
 export const metadata: Metadata = {
-  title: 'Membership Terms | Peers Global',
+  title: 'Membership Terms',
   description:
     'Rights, category exclusivity, attendance obligations, and formal covenants governing membership in Peers Global Circles.',
   keywords: [

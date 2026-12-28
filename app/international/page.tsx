@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { InternationalExpansionClient } from '@/components/map/international-expansion-client'
 
 export const metadata: Metadata = {
-  title: 'International | Peers Global',
+  title: 'International',
   description:
     'Designed in Bharat. Built for the world. Explore our international presence across Dubai, Singapore, London, and global cross-border trade circles.',
   keywords: [

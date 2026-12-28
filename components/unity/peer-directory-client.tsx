@@ -35,17 +35,17 @@ import { handleSmartAppDownload } from '@/lib/utils/app-link'
 const STATS = [
   {
     icon: Users2,
-    value: '10,000+',
-    label: 'Entrepreneurs',
+    value: '724',
+    label: 'Peers',
   },
   {
     icon: Layers,
-    value: '200+',
+    value: '41+',
     label: 'Circles',
   },
   {
     icon: MapPin,
-    value: '75+',
+    value: '41',
     label: 'Cities',
   },
   {

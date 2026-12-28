@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { LifeImpactScoreClient } from '@/components/currency/life-impact-score-client'
 
 export const metadata: Metadata = {
-  title: 'Life Impact Score | Peers Global',
+  title: 'Life Impact Score',
   description:
     'Your Life Impact Score is the record of what you have given to other entrepreneurs — logged in the Unity App and confirmed by the Peer who received it.',
   keywords: [

@@ -6,7 +6,7 @@ import { WinnerCard } from '@/components/leadership/elections/winner-card'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
 
 export const metadata: Metadata = {
-  title: 'Election Winners Showcase | Peers Global',
+  title: 'Election Winners Showcase',
   description: 'Officially published leadership election winners across Circles, Districts, and State directorates.',
 }
 
@@ -49,13 +49,6 @@ export default async function GlobalWinnersPage() {
           <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-[#E11D48]/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl mx-auto space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-rose-400">
-                PEERS GLOBAL HONOR ROLL
-              </span>
-            </div>
-
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
               Leadership Election Winners
             </h1>

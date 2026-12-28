@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { PeerToPeerClient } from '@/components/peer-to-peer/peer-to-peer-client'
 
 export const metadata: Metadata = {
-  title: 'Peer-to-Peer Meetings | Peers Global',
+  title: 'Peer-to-Peer Meetings',
   description:
     'The one-to-one meeting between two Peers is where most real collaboration at Peers Global begins. How they work and why they matter.',
   keywords: [
