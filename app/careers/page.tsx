@@ -1,5 +1,8 @@
 import { Metadata } from 'next'
-import { CareersClient } from '@/components/company/careers-client'
+import { CareersClient, type CareerRole } from '@/components/company/careers-client'
+import { UNITY_API_ORIGIN } from '@/lib/config/unity-api'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Careers',
@@ -25,6 +28,29 @@ export const metadata: Metadata = {
   },
 }
 
-export default function CareersPage() {
-  return <CareersClient />
+async function fetchCareerRoles(): Promise<CareerRole[]> {
+  const origins = Array.from(
+    new Set([UNITY_API_ORIGIN, 'https://unity.peersglobal.com'].filter(Boolean))
+  )
+  for (const origin of origins) {
+    try {
+      const res = await fetch(`${origin}/api/v1/public/web-careers`, {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+      })
+      if (!res.ok) continue
+      const json = await res.json().catch(() => null)
+      if (Array.isArray(json?.data?.roles)) {
+        return json.data.roles
+      }
+    } catch {
+      // try next origin
+    }
+  }
+  return []
+}
+
+export default async function CareersPage() {
+  const initialRoles = await fetchCareerRoles()
+  return <CareersClient initialRoles={initialRoles} />
 }

@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -67,46 +67,20 @@ const CULTURE_POINTS = [
   }
 ]
 
-const OPEN_ROLES = [
-  {
-    title: 'City Community Operations Lead',
-    location: 'Ahmedabad / On-site',
-    team: 'Community Governance & Chapters',
-    responsibleFor: 'Orchestrating monthly Circle meetings, training founder committees, and upholding cultural consistency across industrial chapter clusters.',
-    lookingFor: '3+ years experience in community management, executive operations, or stakeholder relations with a deep empathy for MSME entrepreneurs.',
-    successLooksLike: 'Thriving, zero-conflict Circles with high attendance density and verified collaborative outcomes.',
-    closingDate: 'Rolling Basis'
-  },
-  {
-    title: 'Senior Mobile Engineer (Flutter / React Native)',
-    location: 'Ahmedabad / Hybrid',
-    team: 'Technology & Digital Infrastructure',
-    responsibleFor: 'Architecting and scaling the Unity Mobile App, real-time collaboration chats, hot-seat queues, and the Peers Coin contribution ledger.',
-    lookingFor: '4+ years building high-performance mobile applications with offline sync, clean state architecture, and enterprise security.',
-    successLooksLike: 'Lightning-fast, intuitive digital experience trusted by hundreds of high-growth business owners daily.',
-    closingDate: 'Open'
-  },
-  {
-    title: 'Senior Producer & Video Director — Vyapaar Jagat TV',
-    location: 'Ahmedabad / On-site',
-    team: 'Media & Storytelling',
-    responsibleFor: 'Directing, shooting, and producing documentary-grade episodes, candid talks, and conclave stage broadcasts chronicling authentic founder journeys.',
-    lookingFor: 'Demonstrated portfolio in long-form business journalism, broadcast production, or documentary filmmaking with masterful narrative sense.',
-    successLooksLike: 'Captivating visual storytelling that honors honest entrepreneurial grit without manufactured hype.',
-    closingDate: 'Rolling Basis'
-  },
-  {
-    title: 'Senior Brand & Publication Designer',
-    location: 'Ahmedabad / Hybrid',
-    team: 'Brand & Editorial Design',
-    responsibleFor: 'Designing Circle Magazines, annual Coffee Table Books, conclave identity systems, and premium digital interface tokens.',
-    lookingFor: 'Exquisite typography taste, editorial layout mastery (InDesign / Figma), and a strong portfolio in print and digital elegance.',
-    successLooksLike: 'A world-class visual standard that gives Indian MSME achievements the dignity and prestige they deserve.',
-    closingDate: 'Open'
-  }
-]
+export interface CareerRole {
+  id: string
+  title: string
+  team: string
+  location: string
+  closing_date?: string | null
+  responsible_for: string
+  looking_for: string
+  success_looks_like: string
+}
 
-export function CareersClient() {
+export function CareersClient({ initialRoles = [] }: { initialRoles?: CareerRole[] }) {
+  const [roles, setRoles] = useState<CareerRole[]>(initialRoles)
+  const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -121,14 +95,79 @@ export function CareersClient() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  React.useEffect(() => {
+    let mounted = true
+    fetch('/api/web-careers', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (mounted && Array.isArray(json?.data?.roles)) {
+          setRoles(json.data.roles)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      mounted = false
+    }
+  }, [])
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setTimeout(() => {
-      setIsSubmitting(false)
+    setSubmitError(null)
+
+    try {
+      const payload = {
+        ...(selectedRoleId ? { role_id: selectedRoleId } : {}),
+        work_type: formData.workType.trim() || 'General Interest',
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        ...(formData.currentRole.trim() ? { current_role: formData.currentRole.trim() } : {}),
+        ...(formData.experienceArea ? { experience_area: formData.experienceArea } : {}),
+        ...(formData.location.trim() ? { location: formData.location.trim() } : {}),
+        ...(formData.whyPeers.trim() ? { why_peers: formData.whyPeers.trim() } : {}),
+        ...(formData.contribution.trim() ? { contribution: formData.contribution.trim() } : {}),
+        ...(formData.portfolioOrLinkedin.trim() ? { portfolio_or_linkedin: formData.portfolioOrLinkedin.trim() } : {}),
+      }
+
+      const res = await fetch('/api/web-careers/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const json = await res.json().catch(() => ({}))
+
+      if (!res.ok || json?.success === false) {
+        const fieldErrors = json?.errors
+          ? Object.values(json.errors as Record<string, string[] | string>)
+              .flat()
+              .join(' ')
+          : ''
+        setSubmitError(fieldErrors || json?.message || 'Please check the required fields and try again.')
+        return
+      }
+
       setSubmitted(true)
-    }, 1000)
+      setSelectedRoleId(null)
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        currentRole: '',
+        experienceArea: 'Community & Operations',
+        location: '',
+        whyPeers: '',
+        contribution: '',
+        workType: '',
+        portfolioOrLinkedin: '',
+      })
+    } catch {
+      setSubmitError('Network error while submitting your application. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -549,9 +588,32 @@ export function CareersClient() {
           </div>
 
           <div className="space-y-6">
-            {OPEN_ROLES.map((role, idx) => (
+            {roles.length === 0 ? (
+              <div className="p-8 sm:p-10 rounded-3xl bg-[#FAFBFD] border border-slate-200/90 text-center space-y-3">
+                <h3 className="text-lg sm:text-xl font-serif font-bold text-slate-900">
+                  No Open Positions Right Now
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+                  No open roles right now — submit a general application below.
+                </p>
+                <div className="pt-2">
+                  <GalaxyButton
+                    href="#general-application"
+                    onClick={() => {
+                      setSelectedRoleId(null)
+                      setFormData((prev) => ({ ...prev, workType: 'General Interest' }))
+                    }}
+                    variant="primary"
+                    size="sm"
+                  >
+                    Submit General Interest
+                  </GalaxyButton>
+                </div>
+              </div>
+            ) : (
+            roles.map((role, idx) => (
               <div
-                key={idx}
+                key={role.id || idx}
                 className="group p-4 sm:p-8 rounded-3xl bg-[#FAFBFD] border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 space-y-5 sm:space-y-6"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200/80 pb-5">
@@ -574,14 +636,17 @@ export function CareersClient() {
                       </span>
                       <span className="hidden sm:inline">&bull;</span>
                       <span className="whitespace-nowrap text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-                        Closing Date: {role.closingDate}
+                        Closing Date: {role.closing_date || 'Rolling Basis'}
                       </span>
                     </div>
                   </div>
 
                   <GalaxyButton
                     href="#general-application"
-                    onClick={() => setFormData((prev) => ({ ...prev, workType: role.title }))}
+                    onClick={() => {
+                      setSelectedRoleId(role.id)
+                      setFormData((prev) => ({ ...prev, workType: role.title }))
+                    }}
                     variant="primary"
                     size="sm"
                     className="w-full sm:w-auto justify-center whitespace-nowrap self-stretch sm:self-start lg:self-auto shrink-0"
@@ -595,25 +660,26 @@ export function CareersClient() {
                     <span className="text-[11px] font-mono font-bold text-slate-900 uppercase tracking-wider block border-b border-slate-100 pb-1.5">
                       What you will be responsible for:
                     </span>
-                    <p className="text-slate-600 leading-relaxed font-normal">{role.responsibleFor}</p>
+                    <p className="text-slate-600 leading-relaxed font-normal">{role.responsible_for}</p>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-white border border-slate-200/80 space-y-1.5 shadow-2xs">
                     <span className="text-[11px] font-mono font-bold brand-gradient-text uppercase tracking-wider block border-b border-slate-100 pb-1.5">
                       What we are looking for:
                     </span>
-                    <p className="text-slate-600 leading-relaxed font-normal">{role.lookingFor}</p>
+                    <p className="text-slate-600 leading-relaxed font-normal">{role.looking_for}</p>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-white border border-slate-200/80 space-y-1.5 shadow-2xs">
                     <span className="text-[11px] font-mono font-bold text-emerald-700 uppercase tracking-wider block border-b border-slate-100 pb-1.5">
                       What success looks like:
                     </span>
-                    <p className="text-slate-600 leading-relaxed font-normal">{role.successLooksLike}</p>
+                    <p className="text-slate-600 leading-relaxed font-normal">{role.success_looks_like}</p>
                   </div>
                 </div>
               </div>
-            ))}
+            ))
+            )}
           </div>
         </div>
       </section>
@@ -948,6 +1014,12 @@ export function CareersClient() {
                         className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/70 border border-slate-200 focus:bg-white focus:outline-none focus:border-[#1D4ED8] text-slate-900 text-xs sm:text-sm transition-all"
                       />
                     </div>
+
+                    {submitError && (
+                      <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                        {submitError}
+                      </div>
+                    )}
 
                     {/* Submit Bar */}
                     <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
