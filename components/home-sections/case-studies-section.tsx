@@ -39,10 +39,16 @@ export function CaseStudiesSection() {
     let isMounted = true
     async function loadStories() {
       try {
-        const { stories: data, totalCount } = await fetchSuccessStoriesWithCount(12)
+        const [{ stories: data, totalCount }, postsRes] = await Promise.all([
+          fetchSuccessStoriesWithCount(12),
+          fetch('/api/posts?page=1&per_page=1', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : { total: 0 }))
+            .catch(() => ({ total: 0 })),
+        ])
+        const postsTotal = Number(postsRes?.total || 0)
         if (isMounted && Array.isArray(data) && data.length > 0) {
           setStories(data)
-          setTotalStoriesCount(totalCount)
+          setTotalStoriesCount(totalCount + postsTotal)
         }
       } catch (err) {
         console.warn('Failed to load dynamic success stories, using fallback:', err)
