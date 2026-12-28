@@ -1,8 +1,97 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { Volume2, VolumeX } from 'lucide-react'
+
+const VIDEO_ID = 'M4J1PwVSC9Q'
 
 export function WhatIsSection() {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const playerRef = useRef<any>(null)
+  const [isMuted, setIsMuted] = useState(true)
+
+  useEffect(() => {
+    let destroyed = false
+
+    const initPlayer = () => {
+      if (destroyed || !containerRef.current || !(window as any).YT?.Player) return
+      playerRef.current = new (window as any).YT.Player(containerRef.current, {
+        width: '100%',
+        height: '100%',
+        videoId: VIDEO_ID,
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          loop: 1,
+          playlist: VIDEO_ID,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          rel: 0,
+          playsinline: 1,
+          modestbranding: 1,
+          origin: typeof window !== 'undefined' ? window.location.origin : undefined,
+        },
+        events: {
+          onReady: (e: any) => {
+            try {
+              e.target.mute()
+              e.target.playVideo()
+            } catch {}
+          },
+          onStateChange: (e: any) => {
+            const YTState = (window as any).YT?.PlayerState
+            if (YTState && e.data === YTState.ENDED) {
+              try {
+                e.target.seekTo(0, true)
+                e.target.playVideo()
+              } catch {}
+            }
+          },
+        },
+      })
+    }
+
+    if ((window as any).YT?.Player) {
+      initPlayer()
+    } else {
+      const existingScript = document.querySelector('script[src="https://www.youtube.com/iframe_api"]')
+      if (!existingScript) {
+        const tag = document.createElement('script')
+        tag.src = 'https://www.youtube.com/iframe_api'
+        document.head.appendChild(tag)
+      }
+      const prevReady = (window as any).onYouTubeIframeAPIReady
+      ;(window as any).onYouTubeIframeAPIReady = () => {
+        if (typeof prevReady === 'function') prevReady()
+        initPlayer()
+      }
+    }
+
+    return () => {
+      destroyed = true
+      try {
+        playerRef.current?.destroy?.()
+      } catch {}
+    }
+  }, [])
+
+  const toggleMute = () => {
+    const nextMuted = !isMuted
+    setIsMuted(nextMuted)
+    const p = playerRef.current
+    if (!p) return
+    try {
+      if (nextMuted) {
+        p.mute()
+      } else {
+        p.unMute()
+        p.setVolume(100)
+        p.playVideo()
+      }
+    } catch {}
+  }
   return (
     <section className="fd-what-is-mindvalley" id="fd-what-is-mindvalley">
       <div className="fd-what-is-mindvalley__inner">
@@ -74,17 +163,21 @@ export function WhatIsSection() {
         </div>
       </div>
 
-      {/* Cinematic Showcase Video Player */}
+      {/* Cinematic Showcase Video Player (Continuous Autoplay Loop, Clean Framing) */}
       <div style={{ position: 'relative', width: '100%', maxWidth: '1200px', margin: '0 auto' }}>
         <div className="relative aspect-[16/9] w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl bg-slate-950 border border-slate-200/80">
-          <iframe
-            src="https://www.youtube.com/embed/M4J1PwVSC9Q?rel=0&modestbranding=1&playsinline=1"
-            title="Peers Global Showcase Video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            loading="lazy"
-            className="w-full h-full border-0 block"
-          />
+          <div className="w-full h-full pointer-events-none scale-[1.03]">
+            <div ref={containerRef} className="w-full h-full" />
+          </div>
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+            className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/75 hover:bg-slate-950/90 text-white text-xs font-medium backdrop-blur-md border border-white/20 transition-all cursor-pointer shadow-lg"
+          >
+            {isMuted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
+            <span>{isMuted ? 'Unmute' : 'Mute'}</span>
+          </button>
         </div>
       </div>
     </section>

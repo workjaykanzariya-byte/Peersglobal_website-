@@ -18,6 +18,7 @@ import {
   ArrowUpRight,
   Share2,
   Check,
+  FileText,
 } from 'lucide-react'
 import {
   SuccessStory as VideoStory,
@@ -25,6 +26,7 @@ import {
   fetchSuccessStories,
   buildYoutubeEmbedUrl,
 } from '@/lib/api/success-stories'
+import type { PostItem } from '@/lib/posts/types'
 
 // Clean YouTube video title helper
 function cleanVideoTitle(raw: string): string {
@@ -64,12 +66,15 @@ function getFallbackVideoTitle(story: VideoStory): string {
 export function SuccessStoryClient() {
   const [videoStories, setVideoStories] = useState<VideoStory[]>(FALLBACK_STORIES)
   const [loadingVideos, setLoadingVideos] = useState(true)
+  const [posts, setPosts] = useState<PostItem[]>([])
+  const [activeTab, setActiveTab] = useState<'videos' | 'posts'>('videos')
   const [selectedVideo, setSelectedVideo] = useState<VideoStory | null>(null)
   const [activeVideoIndex, setActiveVideoIndex] = useState<number>(0)
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [copied, setCopied] = useState(false)
   const [videoTitles, setVideoTitles] = useState<Record<string, string>>({})
   const [visibleCount, setVisibleCount] = useState<number>(9)
+  const [visiblePostsCount, setVisiblePostsCount] = useState<number>(9)
 
   const handleShare = () => {
     if (typeof window !== 'undefined' && navigator.clipboard) {
@@ -79,14 +84,22 @@ export function SuccessStoryClient() {
     }
   }
 
-  // Load all dynamic video stories from backend API
+  // Load all dynamic video stories and published Peers Journal posts from backend API
   useEffect(() => {
     let isMounted = true
     async function loadData() {
       try {
-        const data = await fetchSuccessStories(0)
+        const [data, postsRes] = await Promise.all([
+          fetchSuccessStories(0),
+          fetch('/api/posts?page=1&per_page=50', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : { posts: [] }))
+            .catch(() => ({ posts: [] })),
+        ])
         if (isMounted && Array.isArray(data) && data.length > 0) {
           setVideoStories(data)
+        }
+        if (isMounted && Array.isArray(postsRes?.posts)) {
+          setPosts(postsRes.posts)
         }
       } catch (err) {
         console.warn('Using fallback success stories:', err)
@@ -237,15 +250,32 @@ export function SuccessStoryClient() {
     })
   }, [videoStories, searchQuery, videoTitles])
 
+  // Filtered Written Stories / Posts
+  const filteredPosts = useMemo(() => {
+    if (!searchQuery.trim()) return posts
+    const q = searchQuery.toLowerCase()
+    return posts.filter(
+      (p) =>
+        p.title.toLowerCase().includes(q) ||
+        (p.excerpt || '').toLowerCase().includes(q) ||
+        (p.category?.name || '').toLowerCase().includes(q)
+    )
+  }, [posts, searchQuery])
+
   // Reset pagination to 9 whenever search query changes
   useEffect(() => {
     setVisibleCount(9)
+    setVisiblePostsCount(9)
   }, [searchQuery])
 
   // Slice stories according to visibleCount (starts with 9)
   const visibleStories = useMemo(() => {
     return filteredVideoStories.slice(0, visibleCount)
   }, [filteredVideoStories, visibleCount])
+
+  const visiblePosts = useMemo(() => {
+    return filteredPosts.slice(0, visiblePostsCount)
+  }, [filteredPosts, visiblePostsCount])
 
   return (
     <div className="min-h-screen bg-[#FAFBFD] text-slate-900 font-sans selection:bg-rose-100 selection:text-[#E11D48]">
@@ -334,14 +364,34 @@ export function SuccessStoryClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             
-            {/* Counter Label */}
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#1D4ED8]/20">
-                <Play className="w-3 h-3 fill-current" />
-                {visibleCount < filteredVideoStories.length
-                  ? `Showing ${Math.min(visibleCount, filteredVideoStories.length)} of ${filteredVideoStories.length} Videos`
-                  : `${filteredVideoStories.length} Video Case Studies`}
-              </span>
+            {/* Tab Switcher + Counter Label */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex p-1 rounded-full bg-slate-100 border border-slate-200/90 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('videos')}
+                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    activeTab === 'videos'
+                      ? 'bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] text-white shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Play className="w-3 h-3 fill-current" />
+                  <span>Video Stories</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('posts')}
+                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    activeTab === 'posts'
+                      ? 'bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] text-white shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <FileText className="w-3 h-3" />
+                  <span>Posts</span>
+                </button>
+              </div>
               {searchQuery && (
                 <span className="text-xs text-slate-500 font-medium">
                   matching &ldquo;<span className="text-slate-900 font-semibold">{searchQuery}</span>&rdquo;
@@ -376,6 +426,7 @@ export function SuccessStoryClient() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
 
         {/* ── VIDEO CASE STUDIES WALL ── */}
+        {activeTab === 'videos' ? (
         <section id="video-stories" className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
             <div>
@@ -508,6 +559,116 @@ export function SuccessStoryClient() {
             </>
           )}
         </section>
+        ) : (
+        /* ── WRITTEN STORIES (PEERS JOURNAL POSTS) ── */
+        <section id="written-stories" className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider brand-gradient-text">
+                Peers Journal
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-950 mt-1">
+                Written Stories &amp; Member Features
+              </h2>
+              <p className="text-sm text-slate-600 mt-1">
+                In-depth stories and founder breakthroughs published in the Peers Journal.
+              </p>
+            </div>
+            <span className="text-xs font-mono font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200 shrink-0">
+              Showing {Math.min(visiblePostsCount, filteredPosts.length)} of {filteredPosts.length} Stories
+            </span>
+          </div>
+
+          {filteredPosts.length === 0 ? (
+            <div className="p-12 text-center bg-white rounded-3xl border border-slate-200/80 space-y-3">
+              <FileText className="w-8 h-8 text-slate-400 mx-auto" />
+              <h3 className="text-base font-bold text-slate-900">No written stories found</h3>
+              <p className="text-xs text-slate-500">Try searching for a different keyword or topic.</p>
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {visiblePosts.map((post) => {
+                  const dateLabel = post.published_at
+                    ? new Date(post.published_at).toLocaleDateString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                      })
+                    : ''
+                  return (
+                    <Link
+                      key={post.id}
+                      href={`/posts/${post.slug}`}
+                      className="group bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1"
+                    >
+                      <div className="relative aspect-video w-full bg-slate-100 overflow-hidden">
+                        {post.featured_image ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={post.featured_image}
+                            alt={post.featured_image_alt || post.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-rose-50 text-slate-400">
+                            <FileText className="w-10 h-10" />
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="p-5 flex flex-col justify-between space-y-4 flex-1">
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D4ED8] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
+                              {post.category?.name || 'Community'}
+                            </span>
+                            {dateLabel && (
+                              <span className="text-slate-500 font-medium">{dateLabel}</span>
+                            )}
+                          </div>
+
+                          <h3 className="text-base sm:text-[17px] font-serif font-bold text-slate-950 group-hover:text-[#1D4ED8] transition-colors leading-snug line-clamp-2">
+                            {post.title}
+                          </h3>
+
+                          {post.excerpt && (
+                            <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                              {post.excerpt}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="pt-3 border-t border-slate-100 flex items-center justify-end text-xs">
+                          <span className="text-xs font-bold text-[#1D4ED8] group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
+                            Read Story <ArrowUpRight className="w-3.5 h-3.5" />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  )
+                })}
+              </div>
+
+              {visiblePostsCount < filteredPosts.length && (
+                <div className="pt-10 flex flex-col items-center justify-center space-y-3">
+                  <GalaxyButton
+                    onClick={() => setVisiblePostsCount((prev) => prev + 9)}
+                    size="lg"
+                    icon={false}
+                  >
+                    Load More Stories
+                  </GalaxyButton>
+                  <p className="text-xs text-slate-500 font-medium">
+                    Showing {Math.min(visiblePostsCount, filteredPosts.length)} of {filteredPosts.length} written stories
+                  </p>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+        )}
 
       </div>
 
