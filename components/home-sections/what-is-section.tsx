@@ -1,8 +1,20 @@
 'use client'
 
-import React from 'react'
+import React, { useRef, useState } from 'react'
+import { Volume2, VolumeX } from 'lucide-react'
 
 export function WhatIsSection() {
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const [isMuted, setIsMuted] = useState(true)
+
+  const toggleMute = () => {
+    const nextMuted = !isMuted
+    setIsMuted(nextMuted)
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func: nextMuted ? 'mute' : 'unMute', args: [] }),
+      '*'
+    )
+  }
   return (
     <section className="fd-what-is-mindvalley" id="fd-what-is-mindvalley">
       <div className="fd-what-is-mindvalley__inner">
@@ -74,17 +86,26 @@ export function WhatIsSection() {
         </div>
       </div>
 
-      {/* Cinematic Showcase Video Player */}
+      {/* Cinematic Showcase Video Player (Continuous Autoplay Loop, Clean Framing) */}
       <div style={{ position: 'relative', width: '100%', maxWidth: '1200px', margin: '0 auto' }}>
         <div className="relative aspect-[16/9] w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl bg-slate-950 border border-slate-200/80">
           <iframe
-            src="https://www.youtube.com/embed/M4J1PwVSC9Q?rel=0&modestbranding=1&playsinline=1"
+            ref={iframeRef}
+            src="https://www.youtube.com/embed/M4J1PwVSC9Q?autoplay=1&mute=1&loop=1&playlist=M4J1PwVSC9Q&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1&modestbranding=1&enablejsapi=1"
             title="Peers Global Showcase Video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
+            allow="autoplay; encrypted-media; picture-in-picture"
             loading="lazy"
-            className="w-full h-full border-0 block"
+            className="w-full h-full border-0 block pointer-events-none scale-[1.03]"
           />
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+            className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/75 hover:bg-slate-950/90 text-white text-xs font-medium backdrop-blur-md border border-white/20 transition-all cursor-pointer shadow-lg"
+          >
+            {isMuted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
+            <span>{isMuted ? 'Sound Off' : 'Sound On'}</span>
+          </button>
         </div>
       </div>
     </section>
