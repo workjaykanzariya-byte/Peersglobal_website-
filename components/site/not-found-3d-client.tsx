@@ -201,9 +201,10 @@ export function NotFound3DClient() {
       `}</style>
 
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-          {/* Left Copy & 404 Mark */}
-          <div className="lg:col-span-5 text-center lg:text-left flex flex-col items-center lg:items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
+          {/* Left Copy & 404 Mark (uses display:contents on mobile so 3D stage sits above description) */}
+          <div className="contents lg:flex lg:flex-col lg:items-start lg:col-span-5 lg:text-left">
+            <div className="order-1 lg:order-none text-center lg:text-left flex flex-col items-center lg:items-start">
             <div
               className="flex items-center justify-center lg:justify-start font-sans font-extrabold leading-none tracking-[-0.04em] text-[#0F172A] text-[clamp(88px,13vw,184px)] select-none"
               style={{ perspective: '700px' }}
@@ -240,8 +241,10 @@ export function NotFound3DClient() {
               <span className="block brand-gradient-text">Couldn&apos;t Be Found</span>
             </h1>
 
-            <div className="h-1 w-20 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] mt-6 mb-5" />
+            <div className="h-1 w-20 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#E11D48] mt-6 lg:mb-5" />
+            </div>
 
+            <div className="order-3 lg:order-none text-center lg:text-left flex flex-col items-center lg:items-start">
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-[44ch] mb-8">
               The page you&apos;re looking for isn&apos;t here, but you&apos;re still part of a community that believes in meaningful connections and never building alone.
             </p>
@@ -261,10 +264,11 @@ export function NotFound3DClient() {
                 Join Circle
               </GalaxyButton>
             </div>
+            </div>
           </div>
 
           {/* Right 3D WebGL Emblem Stage */}
-          <div className="lg:col-span-7">
+          <div className="order-2 lg:order-none lg:col-span-7">
             <div
               ref={stageRef}
               aria-hidden="true"

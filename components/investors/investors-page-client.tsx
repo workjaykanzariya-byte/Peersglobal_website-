@@ -1069,7 +1069,7 @@ export function InvestorsPageClient() {
             </GalaxyButton>
             <GalaxyButton
               href="/our-story"
-              variant="transparent"
+              variant="gradient-white"
               size="md"
             >
               Read Our Story
