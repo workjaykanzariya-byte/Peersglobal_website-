@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { FloatingWhatsApp } from '@/components/site/FloatingWhatsApp'
+import { SpeedNetworkingPopup } from '@/components/site/SpeedNetworkingPopup'
 import { GlobalAppLinkInterceptor } from '@/components/site/global-app-link-interceptor'
 import { AnimatedBorderSync } from '@/components/site/animated-border-sync'
 
@@ -30,6 +31,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <main id="main">{children}</main>
       <SiteFooter />
       <FloatingWhatsApp />
+      <SpeedNetworkingPopup />
     </>
   )
 }
