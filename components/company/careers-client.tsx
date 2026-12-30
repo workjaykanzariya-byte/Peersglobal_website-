@@ -80,6 +80,7 @@ export interface CareerRole {
 
 export function CareersClient({ initialRoles = [] }: { initialRoles?: CareerRole[] }) {
   const [roles, setRoles] = useState<CareerRole[]>(initialRoles)
+  const [showAllRoles, setShowAllRoles] = useState(false)
   const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     name: '',
@@ -611,7 +612,8 @@ export function CareersClient({ initialRoles = [] }: { initialRoles?: CareerRole
                 </div>
               </div>
             ) : (
-            roles.map((role, idx) => (
+            <>
+            {(showAllRoles ? roles : roles.slice(0, 2)).map((role, idx) => (
               <div
                 key={role.id || idx}
                 className="group p-4 sm:p-8 rounded-3xl bg-[#FAFBFD] border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 space-y-5 sm:space-y-6"
@@ -660,25 +662,43 @@ export function CareersClient({ initialRoles = [] }: { initialRoles?: CareerRole
                     <span className="text-[11px] font-mono font-bold text-slate-900 uppercase tracking-wider block border-b border-slate-100 pb-1.5">
                       What you will be responsible for:
                     </span>
-                    <p className="text-slate-600 leading-relaxed font-normal">{role.responsible_for}</p>
+                    <p className="text-slate-600 leading-relaxed font-normal whitespace-pre-line">{role.responsible_for}</p>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-white border border-slate-200/80 space-y-1.5 shadow-2xs">
                     <span className="text-[11px] font-mono font-bold brand-gradient-text uppercase tracking-wider block border-b border-slate-100 pb-1.5">
                       What we are looking for:
                     </span>
-                    <p className="text-slate-600 leading-relaxed font-normal">{role.looking_for}</p>
+                    <p className="text-slate-600 leading-relaxed font-normal whitespace-pre-line">{role.looking_for}</p>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-white border border-slate-200/80 space-y-1.5 shadow-2xs">
                     <span className="text-[11px] font-mono font-bold text-emerald-700 uppercase tracking-wider block border-b border-slate-100 pb-1.5">
                       What success looks like:
                     </span>
-                    <p className="text-slate-600 leading-relaxed font-normal">{role.success_looks_like}</p>
+                    <p className="text-slate-600 leading-relaxed font-normal whitespace-pre-line">{role.success_looks_like}</p>
                   </div>
                 </div>
               </div>
-            ))
+            ))}
+
+            {!showAllRoles && roles.length > 2 && (
+              <div className="pt-4 flex flex-col items-center justify-center space-y-2.5">
+                <GalaxyButton
+                  type="button"
+                  onClick={() => setShowAllRoles(true)}
+                  variant="primary"
+                  size="md"
+                  icon={false}
+                >
+                  Load More Roles ({roles.length - 2} More)
+                </GalaxyButton>
+                <p className="text-xs text-slate-500 font-medium">
+                  Showing 2 of {roles.length} open opportunities
+                </p>
+              </div>
+            )}
+            </>
             )}
           </div>
         </div>
