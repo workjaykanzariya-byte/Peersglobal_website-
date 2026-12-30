@@ -341,20 +341,12 @@ export function PathwayCardsSection() {
         <article className="fd-pathway-cards__block fd-pathway-cards__block--mind" id="our-philosophy" style={{ '--card-index': 0 } as React.CSSProperties}>
           <div className="fd-pathway-cards__left">
             <div className="fd-pathway-cards__hero overflow-hidden relative rounded-2xl bg-slate-950 shadow-lg border border-slate-800/60 group">
-              <video
-                className="w-full h-full object-cover rounded-2xl pointer-events-none"
-                src="/videos/circle-inner-board.mp4"
-                poster="/videos/circle-inner-board-poster.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                disablePictureInPicture
-              >
-                <source src="/videos/circle-inner-board.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/circle-inner-board.jpg"
+                alt="Peers Global Circle — Your Inner Board"
+                className="w-full h-full object-cover rounded-2xl"
+              />
             </div>
             <div className="fd-pathway-cards__body">
               <div className="fd-pathway-cards__text">
