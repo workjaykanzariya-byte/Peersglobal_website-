@@ -29,13 +29,11 @@ export function HeroSection() {
           <div className="fd-hero__stack">
             <div className="fd-hero__group">
               <h1 className="fd-hero__headline !text-3xl sm:!text-5xl lg:!text-[52px] !leading-[1.14] font-semibold tracking-tight text-white">
-                <span className="brand-gradient-text">Welcome</span> to Peer Advisory Community
+                <span className="brand-gradient-text">Welcome</span> to the World of Entrepreneurship!
               </h1>
 
               <p className="fd-hero__sub !text-base sm:!text-xl text-slate-200 font-normal !leading-relaxed">
-                World&apos;s First Community of Collaboration
-                <br />
-                Designed in Bharat, Built for the World
+                The World&apos;s First Community of Collaboration – A Curated Platform for Growing Business Leaders.
               </p>
 
               <p className="text-sm sm:text-base text-white/95 font-medium italic border-l-2 border-[#E11D48] pl-3 py-0.5">
