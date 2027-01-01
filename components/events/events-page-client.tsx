@@ -272,30 +272,7 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
     return ev.formatted_start_at || ev.date || 'Upcoming Session'
   }
 
-  // Separate Upcoming / Live from Past events
-  const { upcomingEvents, pastEvents } = useMemo(() => {
-    const now = Date.now()
-    const upcoming: PeerEvent[] = []
-    const past: PeerEvent[] = []
-
-    filteredEvents.forEach((ev) => {
-      const statusLower = (ev.status || '').toLowerCase()
-      const startMs = ev.start_at ? new Date(ev.start_at).getTime() : NaN
-      const isPast =
-        statusLower === 'past' ||
-        statusLower === 'completed' ||
-        statusLower === 'ended' ||
-        (!Number.isNaN(startMs) && startMs < now && statusLower !== 'live' && statusLower !== 'today')
-
-      if (isPast) {
-        past.push(ev)
-      } else {
-        upcoming.push(ev)
-      }
-    })
-
-    return { upcomingEvents: upcoming, pastEvents: past }
-  }, [filteredEvents])
+  // Filtered Events
   const filteredEvents = useMemo(() => {
     return events.filter((ev) => {
       const matchCity =
@@ -320,6 +297,31 @@ export function EventsPageClient({ initialEvents = [] }: EventsPageClientProps) 
       return matchCity && matchType && matchSearch
     })
   }, [events, selectedCity, selectedType, searchTerm])
+
+  // Separate Upcoming / Live from Past events
+  const { upcomingEvents, pastEvents } = useMemo(() => {
+    const now = Date.now()
+    const upcoming: PeerEvent[] = []
+    const past: PeerEvent[] = []
+
+    filteredEvents.forEach((ev) => {
+      const statusLower = (ev.status || '').toLowerCase()
+      const startMs = ev.start_at ? new Date(ev.start_at).getTime() : NaN
+      const isPast =
+        statusLower === 'past' ||
+        statusLower === 'completed' ||
+        statusLower === 'ended' ||
+        (!Number.isNaN(startMs) && startMs < now && statusLower !== 'live' && statusLower !== 'today')
+
+      if (isPast) {
+        past.push(ev)
+      } else {
+        upcoming.push(ev)
+      }
+    })
+
+    return { upcomingEvents: upcoming, pastEvents: past }
+  }, [filteredEvents])
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index)
