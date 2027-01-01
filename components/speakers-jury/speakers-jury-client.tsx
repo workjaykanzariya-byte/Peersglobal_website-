@@ -263,9 +263,9 @@ export function SpeakersJuryClient({
           {/* View Switcher Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
             {[
-              { key: 'all', label: `All (${initialSpeakers.length + initialJury.length})` },
-              { key: 'speakers', label: `Speakers (${initialSpeakers.length})` },
-              { key: 'jury', label: `Jury (${initialJury.length})` },
+              { key: 'all', label: 'All' },
+              { key: 'speakers', label: 'Speakers' },
+              { key: 'jury', label: 'Jury' },
             ].map((tab) => (
               <button
                 key={tab.key}
