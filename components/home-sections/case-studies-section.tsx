@@ -39,16 +39,29 @@ export function CaseStudiesSection() {
     let isMounted = true
     async function loadStories() {
       try {
-        const [{ stories: data, totalCount }, postsRes] = await Promise.all([
+        const [{ stories: data, totalCount }, postsRes, metricsRes, activityRes] = await Promise.all([
           fetchSuccessStoriesWithCount(12),
           fetch('/api/posts?page=1&per_page=1', { cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : { total: 0 }))
             .catch(() => ({ total: 0 })),
+          fetch('/api/ecosystem-metrics', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null),
+          fetch('/api/web-activity-counts', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null),
         ])
         const postsTotal = Number(postsRes?.total || 0)
+        const businessDealsCount = Number(
+          metricsRes?.data?.businessDeals?.raw ?? metricsRes?.data?.business_deals?.raw ?? 0
+        )
+        const testimonialsCount = Number(activityRes?.data?.testimonials?.raw ?? 0)
+        const referralsCount = Number(activityRes?.data?.referrals?.raw ?? 0)
         if (isMounted && Array.isArray(data) && data.length > 0) {
           setStories(data)
-          setTotalStoriesCount(totalCount + postsTotal)
+          setTotalStoriesCount(
+            totalCount + postsTotal + businessDealsCount + testimonialsCount + referralsCount
+          )
         }
       } catch (err) {
         console.warn('Failed to load dynamic success stories, using fallback:', err)
