@@ -710,7 +710,7 @@ export default function TenWaysOfCollaborationPage() {
                     </svg>
                   </div>
                   <div>
-                    <div className="text-base font-bold text-slate-900 leading-none">{stats.peers.display}</div>
+                    <div className="text-base font-bold text-slate-900 leading-none">{stats.peers.value}</div>
                     <div className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">
                       Peers<br />Together
                     </div>
