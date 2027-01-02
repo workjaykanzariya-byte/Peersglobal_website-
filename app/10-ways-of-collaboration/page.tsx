@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useRef } from 'react'
+import { useEcosystemStats } from '@/lib/hooks/use-ecosystem-stats'
 import Image from 'next/image'
 import Link from 'next/link'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
@@ -166,6 +167,7 @@ const COLLABORATION_WAYS: CollaborationWay[] = [
 ]
 
 export default function TenWaysOfCollaborationPage() {
+  const { stats } = useEcosystemStats()
   const [selectedWay, setSelectedWay] = useState<CollaborationWay | null>(null)
   const [isMuted, setIsMuted] = useState(true)
   const [isPlaying, setIsPlaying] = useState(true)
@@ -708,7 +710,7 @@ export default function TenWaysOfCollaborationPage() {
                     </svg>
                   </div>
                   <div>
-                    <div className="text-base font-bold text-slate-900 leading-none">724</div>
+                    <div className="text-base font-bold text-slate-900 leading-none">{stats.peers.display}</div>
                     <div className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">
                       Peers<br />Together
                     </div>

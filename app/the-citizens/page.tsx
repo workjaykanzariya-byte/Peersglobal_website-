@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import '@/app/sections.css'
 import { ClosingCtaSection } from '@/components/site/ClosingCtaSection'
+import { EcosystemStatValue } from '@/components/site/EcosystemStatValue'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
 import {
   ArrowRight,
@@ -217,7 +218,7 @@ export default function TheCitizensPage() {
               {/* Stat Band */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg pt-6 border-t border-white/15">
                 {[
-                  { icon: Users, value: '724', label: 'Active Peers' },
+                  { icon: Users, value: <EcosystemStatValue statKey="peers" />, label: 'Active Peers' },
                   { icon: Award, value: '7 Stages', label: 'Leadership Pathway' },
                   { icon: Globe, value: '100%', label: 'Entrepreneur-Led' },
                 ].map((s) => {

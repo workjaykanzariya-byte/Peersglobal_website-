@@ -27,6 +27,7 @@ import {
   buildYoutubeEmbedUrl,
 } from '@/lib/api/success-stories'
 import type { PostItem } from '@/lib/posts/types'
+import { useEcosystemStats } from '@/lib/hooks/use-ecosystem-stats'
 
 // Clean YouTube video title helper
 function cleanVideoTitle(raw: string): string {
@@ -64,6 +65,7 @@ function getFallbackVideoTitle(story: VideoStory): string {
 }
 
 export function SuccessStoryClient() {
+  const { stats } = useEcosystemStats()
   const [videoStories, setVideoStories] = useState<VideoStory[]>(FALLBACK_STORIES)
   const [loadingVideos, setLoadingVideos] = useState(true)
   const [posts, setPosts] = useState<PostItem[]>([])
@@ -337,19 +339,27 @@ export function SuccessStoryClient() {
             strategic alliances, and boardroom hot seats unlock multi-crore partnerships and lifelong growth.
           </p>
 
-          {/* 4 Core Hero Stats */}
+          {/* 4 Core Hero Stats (Synced with live Home ecosystem metrics) */}
           <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
-              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">5,000+</div>
+              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">
+                {stats.collaborationStories.display}
+              </div>
               <div className="text-xs text-slate-500 font-medium">Collaboration Stories</div>
             </div>
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
-              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">724</div>
+              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">
+                {stats.peers.display}
+              </div>
               <div className="text-xs text-slate-500 font-medium">Verified Active Peers</div>
             </div>
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
-              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">41 Cities</div>
-              <div className="text-xs text-slate-500 font-medium">Across 5 Countries</div>
+              <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">
+                {stats.presenceInCities.display} Cities
+              </div>
+              <div className="text-xs text-slate-500 font-medium">
+                Across {stats.countries.display} Countries
+              </div>
             </div>
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
               <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">100%</div>
