@@ -60,6 +60,7 @@ const STATIC_ROUTES = [
   '/membership/faq',
   '/who-belongs-here',
   '/apply',
+  '/peer-regestration-details',
   '/contact',
   '/support',
   '/faqs',
