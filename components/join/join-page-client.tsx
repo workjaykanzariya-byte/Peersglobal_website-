@@ -2,10 +2,10 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { AlertCircle, Camera, User } from 'lucide-react'
+import { AlertCircle, Apple, Camera, CheckCircle2, User } from 'lucide-react'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
 import { MAIN_18_CIRCLES } from '@/lib/data/main-18-circles'
-import { getSmartAppUrl } from '@/lib/utils/app-link'
+import { SITE } from '@/lib/data/site'
 
 export interface MainCategoryOption {
   id: number | string
@@ -51,6 +51,7 @@ export function JoinPageClient({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
   const [error, setError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submittedMessage, setSubmittedMessage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -193,8 +194,13 @@ export function JoinPageClient({
 
     setIsSubmitting(true)
     try {
-      await submitRegistration()
-      window.location.href = getSmartAppUrl()
+      const result = await submitRegistration()
+      setSubmittedMessage(
+        typeof result?.message === 'string' && result.message.trim()
+          ? result.message
+          : 'Thank you. Your details have been received.'
+      )
+      setIsSubmitting(false)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not send your details. Please try again.')
       setIsSubmitting(false)
@@ -210,7 +216,63 @@ export function JoinPageClient({
           {/* Top signature gradient accent matching voting form */}
           <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48]" />
 
-          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+          {submittedMessage ? (
+            <div className="py-6 text-center space-y-6">
+              <div className="mx-auto size-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+                <CheckCircle2 className="size-8 text-emerald-600" />
+              </div>
+
+              <div className="space-y-2">
+                <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                  Registration <span className="brand-gradient-text">Submitted</span>
+                </h1>
+                <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                  {submittedMessage}
+                </p>
+              </div>
+
+              <div className="pt-2 border-t border-slate-100 space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Download the Peers Global Unity App
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3.5">
+                  <a
+                    href={SITE.appStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="app-badge-btn"
+                    aria-label="Download on the Apple App Store"
+                  >
+                    <Apple className="size-5.5 fill-white shrink-0" />
+                    <div className="text-left">
+                      <span className="app-badge-sub">Download on the</span>
+                      <span className="app-badge-title">App Store</span>
+                    </div>
+                  </a>
+
+                  <a
+                    href={SITE.playStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="app-badge-btn"
+                    aria-label="Get it on Google Play"
+                  >
+                    <svg className="size-5.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                      <path d="M3.6 2.4C3.4 2.6 3.2 2.9 3.2 3.4V20.6C3.2 21.1 3.4 21.4 3.6 21.6L12.7 12L3.6 2.4Z" fill="#2196F3" />
+                      <path d="M16.3 8.4L13.8 10.9L12.7 12L13.8 13.1L16.3 15.6L20.4 13.3C21.6 12.6 21.6 11.4 20.4 10.7L16.3 8.4Z" fill="#FFC107" />
+                      <path d="M12.7 12L3.6 21.6C3.9 21.8 4.3 21.8 4.8 21.5L16.3 15.6L12.7 12Z" fill="#4CAF50" />
+                      <path d="M12.7 12L16.3 8.4L4.8 2.5C4.3 2.2 3.9 2.2 3.6 2.4L12.7 12Z" fill="#F44336" />
+                    </svg>
+                    <div className="text-left">
+                      <span className="app-badge-sub">GET IT ON</span>
+                      <span className="app-badge-title">Google Play</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
             {/* Honeypot spam trap */}
             <div className="hidden" aria-hidden="true">
               <label htmlFor="peer-reg-website">Website</label>
@@ -446,6 +508,7 @@ export function JoinPageClient({
               </GalaxyButton>
             </div>
           </form>
+          )}
         </div>
       </div>
     </div>
