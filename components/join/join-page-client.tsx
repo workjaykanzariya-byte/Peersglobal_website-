@@ -18,7 +18,7 @@ const FALLBACK_CATEGORIES: MainCategoryOption[] = MAIN_18_CIRCLES.map((c, idx) =
 }))
 
 const PEER_REGISTRATION_ENDPOINT =
-  'https://unity.peersglobal.com/api/v1/public/peer-registrations'
+  'https://dev.unity.peersglobal.com/api/v1/public/peer-registrations'
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024
 const ALLOWED_PHOTO_TYPES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp'])
 const CONSENT_TEXT =
