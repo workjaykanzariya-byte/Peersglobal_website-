@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { AlertCircle, Camera, User } from 'lucide-react'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
 import { MAIN_18_CIRCLES } from '@/lib/data/main-18-circles'
@@ -15,6 +16,13 @@ const FALLBACK_CATEGORIES: MainCategoryOption[] = MAIN_18_CIRCLES.map((c, idx) =
   id: idx + 1,
   name: c.name,
 }))
+
+const PEER_REGISTRATION_ENDPOINT =
+  'https://unity.peersglobal.com/api/v1/public/peer-registrations'
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024
+const ALLOWED_PHOTO_TYPES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp'])
+const CONSENT_TEXT =
+  'I agree to share my registration details with Peers Global in accordance with the Privacy Policy.'
 
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)
@@ -36,7 +44,11 @@ export function JoinPageClient({
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('')
+  const [photoFile, setPhotoFile] = useState<File | null>(null)
   const [photoPreview, setPhotoPreview] = useState<string | null>(null)
+  const [consent, setConsent] = useState(false)
+  const [websiteTrap, setWebsiteTrap] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
   const [error, setError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -67,14 +79,27 @@ export function JoinPageClient({
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
-    if (!file.type.startsWith('image/')) {
-      setError('Please select a valid image file (JPG, PNG, or WebP).')
+    if (!ALLOWED_PHOTO_TYPES.has(file.type)) {
+      setError('Please select a valid image file (JPG, PNG, or WEBP).')
+      if (fileInputRef.current) fileInputRef.current.value = ''
+      return
+    }
+    if (file.size > MAX_PHOTO_BYTES) {
+      setError('Profile photo must be 5 MB or smaller.')
+      if (fileInputRef.current) fileInputRef.current.value = ''
       return
     }
     setError(null)
+    setFieldErrors((prev) => {
+      if (!prev.photo) return prev
+      const next = { ...prev }
+      delete next.photo
+      return next
+    })
     if (photoPreview && photoPreview.startsWith('blob:')) {
       URL.revokeObjectURL(photoPreview)
     }
+    setPhotoFile(file)
     setPhotoPreview(URL.createObjectURL(file))
   }
 
@@ -82,40 +107,98 @@ export function JoinPageClient({
     if (photoPreview && photoPreview.startsWith('blob:')) {
       URL.revokeObjectURL(photoPreview)
     }
+    setPhotoFile(null)
     setPhotoPreview(null)
     if (fileInputRef.current) {
       fileInputRef.current.value = ''
     }
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  async function submitRegistration() {
+    const body = new FormData()
+    body.append('full_name', name.trim())
+    body.append('company_name', companyName.trim())
+    body.append('email', email.trim())
+    body.append('phone', phone.trim())
+    body.append('circle_category', selectedCategory)
+    if (photoFile) body.append('photo', photoFile)
+    if (consent) {
+      body.append('consent', '1')
+      body.append('consent_text', CONSENT_TEXT)
+    }
+    body.append('website', websiteTrap)
+
+    const page = new URLSearchParams(window.location.search)
+    if (page.get('ref')) body.append('ref', page.get('ref')!)
+    for (const key of ['source', 'medium', 'campaign']) {
+      const value = page.get(`utm_${key}`)
+      if (value) body.append(`utm[${key}]`, value)
+    }
+
+    const response = await fetch(PEER_REGISTRATION_ENDPOINT, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body,
+    })
+    const result = await response.json().catch(() => ({}))
+
+    if (!response.ok) {
+      if (response.status === 422 && result.errors && typeof result.errors === 'object') {
+        setFieldErrors(result.errors as Record<string, string[]>)
+        const firstGroup = Object.values(result.errors)[0]
+        const firstMsg = Array.isArray(firstGroup) ? firstGroup[0] : null
+        throw new Error(firstMsg || result.message || 'Please check the highlighted fields.')
+      }
+      if (response.status === 429) {
+        throw new Error('Too many attempts from your address. Please try again in a minute.')
+      }
+      throw new Error(result.message || 'Could not send your details. Please try again.')
+    }
+
+    return result
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
+    setFieldErrors({})
 
-    if (!name.trim()) {
-      setError('Please enter your full name.')
+    const trimmedName = name.trim()
+    if (!trimmedName || trimmedName.length > 150) {
+      setError('Please enter your full name (up to 150 characters).')
       return
     }
-    if (!companyName.trim()) {
-      setError('Please enter your company name.')
+    const trimmedCompany = companyName.trim()
+    if (!trimmedCompany || trimmedCompany.length > 150) {
+      setError('Please enter your company name (up to 150 characters).')
       return
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Please enter a valid email address.')
       return
     }
-    if (!phone.trim() || phone.replace(/\D/g, '').length < 8) {
-      setError('Please enter a valid phone number.')
+    const phoneDigits = phone.replace(/\D/g, '')
+    if (!phone.trim() || phoneDigits.length < 8 || phoneDigits.length > 15) {
+      setError('Please enter a valid phone number (8 to 15 digits).')
       return
     }
     if (!selectedCategory) {
       setError('Please select your Circle category.')
       return
     }
+    if (!consent) {
+      setError('Please agree to the Privacy Policy before submitting.')
+      return
+    }
 
     setIsSubmitting(true)
-    const downloadUrl = getSmartAppUrl()
-    window.location.href = downloadUrl
+    try {
+      await submitRegistration()
+      window.location.href = getSmartAppUrl()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not send your details. Please try again.')
+      setIsSubmitting(false)
+    }
   }
 
   const initials = getInitials(name)
@@ -127,7 +210,21 @@ export function JoinPageClient({
           {/* Top signature gradient accent matching voting form */}
           <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#1D4ED8] via-[#6366F1] to-[#E11D48]" />
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+            {/* Honeypot spam trap */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="peer-reg-website">Website</label>
+              <input
+                id="peer-reg-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={websiteTrap}
+                onChange={(e) => setWebsiteTrap(e.target.value)}
+              />
+            </div>
+
             {/* Centered Header */}
             <div className="text-center space-y-2">
               <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
@@ -193,10 +290,13 @@ export function JoinPageClient({
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
                 onChange={handlePhotoChange}
                 className="hidden"
               />
+              {fieldErrors.photo?.[0] && (
+                <p className="text-xs text-rose-600 font-medium">{fieldErrors.photo[0]}</p>
+              )}
             </div>
 
             {/* Full Name */}
@@ -208,12 +308,16 @@ export function JoinPageClient({
                 id="peer-reg-name"
                 type="text"
                 required
+                maxLength={150}
                 autoComplete="name"
                 placeholder="e.g. Hardik Parmar"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8]"
               />
+              {fieldErrors.full_name?.[0] && (
+                <p className="text-xs text-rose-600 font-medium">{fieldErrors.full_name[0]}</p>
+              )}
             </div>
 
             {/* Company Name */}
@@ -225,12 +329,16 @@ export function JoinPageClient({
                 id="peer-reg-company"
                 type="text"
                 required
+                maxLength={150}
                 autoComplete="organization"
                 placeholder="e.g. Acme Industries Pvt. Ltd."
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8]"
               />
+              {fieldErrors.company_name?.[0] && (
+                <p className="text-xs text-rose-600 font-medium">{fieldErrors.company_name[0]}</p>
+              )}
             </div>
 
             {/* Email */}
@@ -248,6 +356,9 @@ export function JoinPageClient({
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8]"
               />
+              {fieldErrors.email?.[0] && (
+                <p className="text-xs text-rose-600 font-medium">{fieldErrors.email[0]}</p>
+              )}
             </div>
 
             {/* Phone */}
@@ -265,6 +376,9 @@ export function JoinPageClient({
                 onChange={(e) => setPhone(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8]"
               />
+              {fieldErrors.phone?.[0] && (
+                <p className="text-xs text-rose-600 font-medium">{fieldErrors.phone[0]}</p>
+              )}
             </div>
 
             {/* 18 Main Categories Dropdown */}
@@ -281,11 +395,42 @@ export function JoinPageClient({
               >
                 <option value="">Choose Industry or Interest Circle...</option>
                 {categories.map((cat) => (
-                  <option key={cat.id} value={String(cat.id)}>
+                  <option key={cat.id} value={cat.name}>
                     {cat.name}
                   </option>
                 ))}
               </select>
+              {fieldErrors.circle_category?.[0] && (
+                <p className="text-xs text-rose-600 font-medium">{fieldErrors.circle_category[0]}</p>
+              )}
+            </div>
+
+            {/* Privacy Consent Checkbox */}
+            <div className="pt-1 text-left">
+              <label htmlFor="peer-reg-consent" className="flex items-start gap-2.5 cursor-pointer select-none">
+                <input
+                  id="peer-reg-consent"
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 size-4 rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8]/20 cursor-pointer shrink-0"
+                />
+                <span className="text-xs text-slate-600 leading-relaxed">
+                  I agree to share my registration details with Peers Global in accordance with the{' '}
+                  <Link
+                    href="/privacy-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#1D4ED8] hover:underline"
+                  >
+                    Privacy Policy
+                  </Link>
+                  . *
+                </span>
+              </label>
+              {fieldErrors.consent?.[0] && (
+                <p className="text-xs text-rose-600 font-medium mt-1">{fieldErrors.consent[0]}</p>
+              )}
             </div>
 
             {/* Submit Button */}
@@ -297,7 +442,7 @@ export function JoinPageClient({
                 size="lg"
                 className="w-full justify-center"
               >
-                {isSubmitting ? 'Redirecting to App...' : 'Submit Details'}
+                {isSubmitting ? 'Submitting...' : 'Submit Details'}
               </GalaxyButton>
             </div>
           </form>
