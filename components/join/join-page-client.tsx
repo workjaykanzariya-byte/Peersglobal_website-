@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
-import { AlertCircle, Camera, Smartphone, User } from 'lucide-react'
+import { AlertCircle, Camera, User } from 'lucide-react'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
 import { MAIN_18_CIRCLES } from '@/lib/data/main-18-circles'
 import { getSmartAppUrl } from '@/lib/utils/app-link'
@@ -270,7 +270,7 @@ export function JoinPageClient({
             {/* 18 Main Categories Dropdown */}
             <div className="space-y-1.5 text-left">
               <label htmlFor="peer-reg-category" className="text-xs font-semibold text-slate-700 block">
-                Select Circle Category (18 Main Categories) *
+                Select Circle Category *
               </label>
               <select
                 id="peer-reg-category"
@@ -289,7 +289,7 @@ export function JoinPageClient({
             </div>
 
             {/* Submit Button */}
-            <div className="pt-2 space-y-3">
+            <div className="pt-2">
               <GalaxyButton
                 type="submit"
                 disabled={isSubmitting}
@@ -299,10 +299,6 @@ export function JoinPageClient({
               >
                 {isSubmitting ? 'Redirecting to App...' : 'Submit Details'}
               </GalaxyButton>
-              <p className="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1.5">
-                <Smartphone className="size-3.5 text-[#1D4ED8]" />
-                <span>Redirects to download the Peers Global Unity App</span>
-              </p>
             </div>
           </form>
         </div>
