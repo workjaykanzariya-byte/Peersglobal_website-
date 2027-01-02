@@ -273,9 +273,9 @@ export function CircleMapClient() {
               {/* Stat Band */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg pt-6 border-t border-white/15">
                 {[
-                  { icon: Building2, value: stats.circles.display, label: 'Live Circles' },
-                  { icon: MapPin, value: stats.presenceInCities.display, label: 'Active Cities' },
-                  { icon: Globe, value: stats.countries.display, label: 'Countries' },
+                  { icon: Building2, value: stats.circles.value, label: 'Live Circles' },
+                  { icon: MapPin, value: stats.presenceInCities.value, label: 'Active Cities' },
+                  { icon: Globe, value: stats.countries.value, label: 'Countries' },
                 ].map((s) => {
                   const Icon = s.icon
                   return (
@@ -626,7 +626,7 @@ export function CircleMapClient() {
               </p>
 
               <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-2xl">
-                Explore the map. Discover the community. Find where you belong across {stats.presenceInCities.display} cities and {stats.countries.display} countries.
+                Explore the map. Discover the community. Find where you belong across {stats.presenceInCities.value} cities and {stats.countries.value} countries.
               </p>
             </div>
 

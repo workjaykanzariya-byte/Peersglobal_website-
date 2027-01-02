@@ -1,13 +1,13 @@
 'use client'
 
 import React from 'react'
-import { useEcosystemStats, type EcosystemStats } from '@/lib/hooks/use-ecosystem-stats'
+import { useEcosystemStats, type EcosystemStatsData } from '@/lib/hooks/use-ecosystem-stats'
 
 export function EcosystemStatValue({
   statKey,
 }: {
-  statKey: keyof EcosystemStats
+  statKey: keyof EcosystemStatsData
 }) {
   const { stats } = useEcosystemStats()
-  return <>{stats[statKey].display}</>
+  return <>{stats[statKey].value}</>
 }

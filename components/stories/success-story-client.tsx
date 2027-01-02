@@ -343,22 +343,22 @@ export function SuccessStoryClient() {
           <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
               <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">
-                {stats.collaborationStories.display}
+                {stats.collaborationStories.value}
               </div>
               <div className="text-xs text-slate-500 font-medium">Collaboration Stories</div>
             </div>
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
               <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">
-                {stats.peers.display}
+                {stats.peers.value}
               </div>
               <div className="text-xs text-slate-500 font-medium">Verified Active Peers</div>
             </div>
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">
               <div className="text-2xl sm:text-3xl font-serif font-bold brand-gradient-text">
-                {stats.presenceInCities.display} Cities
+                {stats.presenceInCities.value} Cities
               </div>
               <div className="text-xs text-slate-500 font-medium">
-                Across {stats.countries.display} Countries
+                Across {stats.countries.value} Countries
               </div>
             </div>
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-center space-y-1">

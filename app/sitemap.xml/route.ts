@@ -61,6 +61,7 @@ const STATIC_ROUTES = [
   '/who-belongs-here',
   '/apply',
   '/contact',
+  '/support',
   '/faqs',
   '/gallery',
   '/initiatives',
