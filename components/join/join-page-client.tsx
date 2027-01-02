@@ -32,6 +32,7 @@ export function JoinPageClient({
     initialCategories.length > 0 ? initialCategories : FALLBACK_CATEGORIES
   )
   const [name, setName] = useState('')
+  const [companyName, setCompanyName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('')
@@ -93,6 +94,10 @@ export function JoinPageClient({
 
     if (!name.trim()) {
       setError('Please enter your full name.')
+      return
+    }
+    if (!companyName.trim()) {
+      setError('Please enter your company name.')
       return
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -207,6 +212,23 @@ export function JoinPageClient({
                 placeholder="e.g. Hardik Parmar"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8]"
+              />
+            </div>
+
+            {/* Company Name */}
+            <div className="space-y-1.5 text-left">
+              <label htmlFor="peer-reg-company" className="text-xs font-semibold text-slate-700 block">
+                Company Name *
+              </label>
+              <input
+                id="peer-reg-company"
+                type="text"
+                required
+                autoComplete="organization"
+                placeholder="e.g. Acme Industries Pvt. Ltd."
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8]"
               />
             </div>
