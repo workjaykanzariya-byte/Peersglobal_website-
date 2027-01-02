@@ -523,16 +523,9 @@ export function CirclesPageClient({ dynamicCities }: { dynamicCities: string[] }
                   <p className="font-serif text-xl sm:text-2xl text-[#0F172A] font-bold leading-snug mb-4">
                     Imagine having a room of entrepreneurs who understand what you are building, what you are struggling with, and what you are trying to achieve.
                   </p>
-                  <p className="text-xs text-slate-600 mb-6 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     Not a collection of contacts. Not a list of names. A group of people who can become part of your entrepreneurial journey.
                   </p>
-                  <Link
-                    href="/the-idea"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold brand-gradient-text hover:opacity-80 tracking-wider uppercase"
-                  >
-                    <span>EXPLORE THE IDEA</span>
-                    <ArrowRight className="size-3.5 stroke-[url(#brandIconGrad)]" />
-                  </Link>
                 </div>
               </div>
             </div>
