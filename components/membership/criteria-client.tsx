@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -530,9 +530,6 @@ export function CriteriaClient() {
 
                     <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between text-[11px] text-slate-500 font-medium">
                       <span className="text-slate-400">Phase {step.num} of 06</span>
-                      <span className="inline-flex items-center gap-1 font-semibold brand-gradient-text opacity-0 group-hover:opacity-100 transition-opacity">
-                        Details &rarr;
-                      </span>
                     </div>
                   </div>
                 </div>

@@ -3923,11 +3923,13 @@ p.body,
     padding: 2px;
     background: conic-gradient(
       from var(--pg-border-angle, 0deg),
-      transparent 0deg,
+      rgba(29, 78, 216, 0.22) 0deg,
       #1D4ED8 25deg,
-      #6366F1 55deg,
-      #E11D48 90deg,
-      transparent 125deg
+      #6366F1 60deg,
+      #E11D48 95deg,
+      rgba(225, 29, 72, 0.22) 130deg,
+      rgba(99, 102, 241, 0.18) 245deg,
+      rgba(29, 78, 216, 0.22) 360deg
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
