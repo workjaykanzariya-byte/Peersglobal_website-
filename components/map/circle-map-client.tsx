@@ -26,6 +26,7 @@ import {
 } from 'lucide-react'
 import { ACTIVE_CITIES } from '@/lib/data/site'
 import { CIRCLES } from '@/lib/data/circles'
+import { useEcosystemStats } from '@/lib/hooks/use-ecosystem-stats'
 
 interface CityMapInfo {
   name: string
@@ -162,6 +163,7 @@ const LIVE_CITIES: CityMapInfo[] = [
 ]
 
 export function CircleMapClient() {
+  const { stats } = useEcosystemStats()
   const [activeRegionTab, setActiveRegionTab] = useState<'all' | 'india' | 'international'>('all')
   const [searchQuery, setSearchQuery] = useState('')
 
@@ -271,9 +273,9 @@ export function CircleMapClient() {
               {/* Stat Band */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg pt-6 border-t border-white/15">
                 {[
-                  { icon: Building2, value: '41+', label: 'Live Circles' },
-                  { icon: MapPin, value: '41', label: 'Active Cities' },
-                  { icon: Globe, value: '5', label: 'Countries' },
+                  { icon: Building2, value: stats.circles.display, label: 'Live Circles' },
+                  { icon: MapPin, value: stats.presenceInCities.display, label: 'Active Cities' },
+                  { icon: Globe, value: stats.countries.display, label: 'Countries' },
                 ].map((s) => {
                   const Icon = s.icon
                   return (
@@ -624,7 +626,7 @@ export function CircleMapClient() {
               </p>
 
               <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-2xl">
-                Explore the map. Discover the community. Find where you belong across 41 cities and 5 countries.
+                Explore the map. Discover the community. Find where you belong across {stats.presenceInCities.display} cities and {stats.countries.display} countries.
               </p>
             </div>
 

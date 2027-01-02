@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ClosingCtaSection } from '@/components/site/ClosingCtaSection'
+import { EcosystemStatValue } from '@/components/site/EcosystemStatValue'
 import { GalaxyButton } from '@/components/ui/galaxy-button'
 import { SmartAppLink } from '@/components/ui/smart-app-link'
 import {
@@ -215,9 +216,9 @@ export default function TheTerritoryPage() {
               {/* Stat Band */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg pt-6 border-t border-white/15">
                 {[
-                  { icon: Users, value: '724', label: 'Peers Connected' },
-                  { icon: Building2, value: '41', label: 'Active Cities' },
-                  { icon: Globe, value: '5', label: 'Countries Connected' },
+                  { icon: Users, value: <EcosystemStatValue statKey="peers" />, label: 'Peers Connected' },
+                  { icon: Building2, value: <EcosystemStatValue statKey="presenceInCities" />, label: 'Active Cities' },
+                  { icon: Globe, value: <EcosystemStatValue statKey="countries" />, label: 'Countries Connected' },
                 ].map((s) => {
                   const Icon = s.icon
                   return (
@@ -457,7 +458,7 @@ export default function TheTerritoryPage() {
                     <Users className="size-3.5" />
                   </div>
                   <div>
-                    <div className="text-xs sm:text-sm font-bold text-white leading-tight">724</div>
+                    <div className="text-xs sm:text-sm font-bold text-white leading-tight"><EcosystemStatValue statKey="peers" /></div>
                     <div className="text-[8px] text-slate-400 font-medium leading-tight mt-0.5">Peers Together</div>
                   </div>
                 </div>
